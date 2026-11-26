@@ -1,0 +1,106 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "6bd233123e279459",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "mobile is not one of the parameters documented for this endpoint.",
+      "field": "mobile",
+      "issue_code": "UNDOCUMENTED_FIELD",
+      "provided_value": "mobile",
+      "rule_id": "PAYLOAD.UNDOCUMENTED_FIELD",
+      "solution": "Please confirm whether mobile is needed. If it is required for your integration, tell us and we will check the documentation.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "RESPONSE",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "On UAT, response type 2137 \"Suspicious Response Received\" is returned for pattern mobile numbers such as 9999999999, including the example in our documentation.",
+      "field": "initiator_id",
+      "issue_code": "TRANSACTION_ERROR_STATUS",
+      "provided_value": "9999999999",
+      "rule_id": "RESPONSE.UAT_PATTERN_NUMBER",
+      "solution": "Please test with a real-looking, non-sequential 10-digit mobile number instead.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "RESPONSE",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "0",
+      "explanation": "The API responded with transaction status 2137. Suspicious Response Received",
+      "field": "status",
+      "issue_code": "TRANSACTION_ERROR_STATUS",
+      "provided_value": "2137",
+      "rule_id": "RESPONSE.TRANSACTION_STATUS",
+      "solution": "Please review the corrections above and retry; if the same status persists, share the full response so we can investigate.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

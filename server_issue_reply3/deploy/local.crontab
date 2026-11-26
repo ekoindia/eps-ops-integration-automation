@@ -1,0 +1,52 @@
+# ── server_issue_reply3 ─────────────────────────────────────────────────────
+#
+# NOT INSTALLED, and deliberately so. This file is a definition sitting on
+# disk for whenever the owner decides to schedule the service; `crontab -l`
+# is empty and no LaunchAgent is loaded. Runs happen only when a person types
+#
+#     ./scripts/cron_run.sh
+#
+# Install it with:  crontab deploy/local.crontab
+#
+# Diagnoses partner API tickets in eps.support@eko.co.in and SENDS the replies
+# that pass every deterministic gate. The owner reversed the draft-only
+# architecture on 2026-09-09; there is no human reading the reply any more.
+#
+# WHAT THAT MEANS FOR INSTALLING THIS FILE: with SEND_REPLIES=1 in .env, every
+# line below can mail a partner unattended. With SEND_REPLIES unset -- the code
+# default -- each run diagnoses, gates and logs, and delivers nothing. Install
+# the crontab first, read a day of runs.log, and arm the switch after.
+#
+# The send path is confined rather than absent: one Gmail method, one interface
+# method, one call site, all held by tests/unit/test_send_boundary.py, and a
+# reply is delivered only after `sendgate.should_send` returns SEND_ALLOWED and
+# the idempotency claim is granted.
+#
+# 24x7, every 90 minutes. That needs TWO lines, and the reason is worth
+# stating: cron's minute field only reaches 59, so "every 90 minutes" cannot be
+# written as a step. A 90-minute cadence repeats on a 3-HOUR cycle -- :07 on one
+# hour, :37 an hour and a half later -- so the pattern is two entries whose
+# hours interleave. 16 runs a day:
+#
+#   00:07  01:37  03:07  04:37  06:07  07:37  09:07  10:37
+#   12:07  13:37  15:07  16:37  18:07  19:37  21:07  22:37
+#
+# The wrap is correct too: 22:37 -> 00:07 is 90 minutes.
+#
+# Why :07/:37 and not :00/:30 -- server_creds_share's rack cron owns
+# :00/:15/:30/:45 between 09:00 and 19:00. The two share the eps.support
+# mailbox and its Gmail quota, and the single 3scale admin account. The
+# .cron.lock guard only excludes processes on the SAME machine, so a rack run
+# is invisible from here; staggering is what keeps them apart.
+#
+# No CRON_TZ: macOS cron does not honour it. This Mac is Asia/Kolkata, so these
+# are IST. Confirm with `date` before assuming.
+#
+# HEADED=0 because a developer-key lookup starts Chromium through
+# server_creds_share, whose local .env has HEADED=1. Without this an unattended
+# run opens a browser window on the desktop.
+#
+# Logs: data/logs/runs.log (the readable one), pipeline.log, cron.log.
+# Inspect: crontab -l      Remove: crontab -r
+7  0,3,6,9,12,15,18,21 * * * cd /Users/souryagupta/Desktop/RedHat_automation/redhat-api-automation/server_issue_reply3 && HEADED=0 /bin/bash ./scripts/cron_run.sh
+37 1,4,7,10,13,16,19,22 * * * cd /Users/souryagupta/Desktop/RedHat_automation/redhat-api-automation/server_issue_reply3 && HEADED=0 /bin/bash ./scripts/cron_run.sh

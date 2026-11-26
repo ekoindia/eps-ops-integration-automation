@@ -1,0 +1,34 @@
+From: Shridhar.Pai@ksoftwareconsulting.example
+Message-ID: <bbps_pay_bill_response_only@partner.example>
+Subject: BWSSB (Water) BBPS Bill Payment failing - "Biller server is down"
+
+Hi Eko Team,
+
+We are facing a consistent failure when paying BWSSB (Water) utility bills via
+your BBPS Bill Payment API. The Fetch Bill call works correctly and returns the
+bill details and amount. However, the subsequent Pay Bill call always fails with
+the following response:
+
+  response_type_id: 208
+  status: 208
+  message: utility.payment.failed HGPay/Biller server is down!!!
+
+This happens every time, even when the payment is attempted within seconds of a
+fresh bill fetch, using the exact amount returned by the fetch response.
+
+Sample failed transactions for your reference:
+
+  16-Sep-2026 10:46   client_ref_id vr1789535267933   Eko TID 3576444828
+  16-Sep-2026 10:43   client_ref_id vr1789535267933   Eko TID 3576444762
+  16-Sep-2026 10:38   client_ref_id vr1789535267933   Eko TID 3576444655
+
+  Initiator ID: 9000023811
+  Operator: BWSSB - Water (operator code 161)
+
+Could you please confirm whether the BWSSB biller is currently down at your end,
+and let us know when it will be available? Also, please advise if there is
+anything additional required from our side to complete these payments
+successfully.
+
+Thanks and regards,
+Shridhar

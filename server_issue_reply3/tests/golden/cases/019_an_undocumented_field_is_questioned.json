@@ -1,0 +1,68 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "ed6761e8215cca25",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "pan_holder_dob is not one of the parameters documented for this endpoint.",
+      "field": "pan_holder_dob",
+      "issue_code": "UNDOCUMENTED_FIELD",
+      "provided_value": "pan_holder_dob",
+      "rule_id": "PAYLOAD.UNDOCUMENTED_FIELD",
+      "solution": "Please confirm whether pan_holder_dob is needed. If it is required for your integration, tell us and we will check the documentation.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

@@ -1,0 +1,101 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "5866815c94aaac7d",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "RESPONSE",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "200",
+      "explanation": "The API returned HTTP 403. Forbidden — incorrect secret-key or timestamp.",
+      "field": "http_status",
+      "issue_code": "HTTP_ERROR_STATUS",
+      "provided_value": "403",
+      "rule_id": "RESPONSE.HTTP_STATUS",
+      "solution": "Please apply the corrections listed above and retry the request.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "ACCESS",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The response is a gateway refusal rather than an API response, which on production usually means the calling server's IP address is not on the allowlist for your account.",
+      "field": "calling_ip",
+      "issue_code": "IP_NOT_WHITELISTED",
+      "provided_value": "403",
+      "rule_id": "ACCESS.IP_WHITELIST",
+      "solution": "Please confirm the public IP address your production server calls from. If it has changed, or was not provided at onboarding, send it to us and we will add it to your account.",
+      "status": "UNCONFIRMED"
+    }
+  ],
+  "missing_information": [
+    "calling_ip: could not be confirmed from available evidence"
+  ],
+  "rules_version": "1"
+}

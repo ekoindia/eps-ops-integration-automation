@@ -1,0 +1,379 @@
+{
+  "_source": "Derived from the documentation snapshot by scripts/derive_field_expectations.py. Do not hand-write entries: re-derive and review.",
+  "_gate": "An entry fires only when reviewed is true. The script proposes from example values and prose; that is exactly how an invented constraint reaches a partner. user_code's example is all digits while CSPCode is char(16) and lettered codes are real -- a digits check there would call a valid code malformed.",
+  "fields": [
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "aadhar",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "aadhar"
+      ],
+      "length": 12,
+      "example": "123456789012",
+      "why": "documented as 12-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "address_as_per_proof",
+      "reviewed": true,
+      "shape": "lookup_id",
+      "path": [
+        "address_as_per_proof",
+        "state_id"
+      ],
+      "lookup_api": "Get States",
+      "why": "the object's description names the API supplying its state_id"
+    },
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "ifsc",
+      "reviewed": true,
+      "shape": "length",
+      "path": [
+        "ifsc"
+      ],
+      "length": 11,
+      "example": "SBIN0007515",
+      "why": "documented as exactly 11 characters"
+    },
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "office_address",
+      "reviewed": true,
+      "shape": "lookup_id",
+      "path": [
+        "office_address",
+        "state_id"
+      ],
+      "lookup_api": "Get States",
+      "why": "the object's description names the API supplying its state_id"
+    },
+    {
+      "endpoint": "/admin/network/agent/{user_code}/aeps-fingpay/activate",
+      "field": "shop_type",
+      "reviewed": true,
+      "shape": "lookup_id",
+      "path": [
+        "shop_type"
+      ],
+      "lookup_api": "Get Shop Types",
+      "why": "the description names the API that supplies this value"
+    },
+    {
+      "endpoint": "/customer/collection/aeps-fingpay/balance-enquiry/{customer_id}",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/customer/collection/aeps-fingpay/cash-withdrawl/{customer_id}",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/customer/collection/aeps-fingpay/mini-statement/{customer_id}",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/customer/payment/dmt-fino",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "9155927131",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/dmt-fino/otp",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "9123456789",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/dmt-fino/sender/{customer_id}/otp",
+      "field": "aadhar",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "aadhar"
+      ],
+      "length": 12,
+      "example": "234567890123",
+      "why": "documented as 12-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/dmt-fino/sender/{customer_id}/recipient",
+      "field": "recipient_mobile",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "recipient_mobile"
+      ],
+      "length": 10,
+      "example": "9002331157",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-digikhata",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "8999999992",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-digikhata",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.63,77.22",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-digikhata/otp",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "8000037988",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-digikhata/sender/{customer_id}/aadhaar/otp",
+      "field": "aadhar",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "aadhar"
+      ],
+      "length": 12,
+      "example": "123456789012",
+      "why": "documented as 12-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-digikhata/sender/{customer_id}/recipient",
+      "field": "recipient_mobile",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "recipient_mobile"
+      ],
+      "length": 10,
+      "example": "9000047777",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-levin",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "8999999992",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-levin",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.63,77.22",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-levin/otp",
+      "field": "customer_id",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "customer_id"
+      ],
+      "length": 10,
+      "example": "9444444444",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-levin/sender/{customer_id}/aadhaar/otp",
+      "field": "aadhar",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "aadhar"
+      ],
+      "length": 12,
+      "example": "123456789012",
+      "why": "documented as 12-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/ppi-levin/sender/{customer_id}/recipient",
+      "field": "recipient_mobile",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "recipient_mobile"
+      ],
+      "length": 10,
+      "example": "9000047777",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/customer/payment/upi/validate-vpa",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/tools/kyc/digilocker/document",
+      "field": "reference_id",
+      "reviewed": false,
+      "shape": "lookup_id",
+      "path": [
+        "reference_id"
+      ],
+      "lookup_api": "Create DigiLocker URL",
+      "why": "the description names the API that supplies this value",
+      "note": "REJECTED on review. An opaque batch id returned by a previous call, not an id from a lookup table. The numeric check rests only on the example happening to be digits, and the documentation does not state a shape -- the same reasoning that kept modelname out."
+    },
+    {
+      "endpoint": "/tools/kyc/mobile/otp",
+      "field": "mobile",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "mobile"
+      ],
+      "length": 10,
+      "example": "9002336768",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/tools/kyc/mobile/otp/verify",
+      "field": "mobile",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "mobile"
+      ],
+      "length": 10,
+      "example": "9002336768",
+      "why": "documented as 10-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/tools/kyc/touras/din-verification",
+      "field": "din_number",
+      "reviewed": true,
+      "shape": "digits",
+      "path": [
+        "din_number"
+      ],
+      "length": 8,
+      "example": "06731826",
+      "why": "documented as 8-digit, and the example is all digits"
+    },
+    {
+      "endpoint": "/user/collection/aeps-fingpay/kyc/biometric",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/user/collection/aeps-fingpay/kyc/biometric/daily",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/user/collection/aeps-fingpay/kyc/otp",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    },
+    {
+      "endpoint": "/user/collection/aeps-fingpay/kyc/otp/verify",
+      "field": "latlong",
+      "reviewed": true,
+      "shape": "latlong",
+      "path": [
+        "latlong"
+      ],
+      "example": "28.6139,77.2090",
+      "why": "the example is two comma-separated decimals"
+    }
+  ],
+  "_reviewed": "Reviewed by hand on 2026-09-02, entry by entry. 10 of 11 distinct checks approved. Rejected: reference_id (see its note). Kept out by the derivation itself and worth not reintroducing: client_ref_id (partner-generated; its digit-shaped example is a coincidence, real ones look like ACT1788282800442944), the eKYC aadhar (base64 RSA ciphertext; its '12-digit' prose describes the plaintext), bank_code (example 'HDFC' is not numeric), user_code (CSPCode is char(16) and lettered codes are real), otp and fssai ('typically 14 digits' is the documentation declining to commit)."
+}

@@ -1,0 +1,18 @@
+From: ops@apextrading.example
+Message-ID: <bbps_path_only@partner.example>
+Subject: Request & Response _APEX TRADING COMPANY_42290001
+
+Hi Team,
+
+Our BBPS bill fetch keeps failing. Details below.
+
+- Request: GET /ekoicici/v1/customer/payment/bbps/bill?initiator_id=9962981729&phone_operator_code=164&utility_acc_no=3287820071
+
+- Response: 461
+
+Eko Code 42290001
+
+Please check and revert.
+
+Regards,
+Integration Team

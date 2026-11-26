@@ -1,0 +1,142 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "UNCONFIRMED"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "ab62ccc7a2721374",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "CONFIGURATION",
+      "category": "PARTNER",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "Production credentials are issued per partner, and this thread does not contain an identifier we could match to your account, so the credentials in the request could not be checked.",
+      "field": "partner",
+      "issue_code": "PARTNER_NOT_IDENTIFIED",
+      "provided_value": null,
+      "rule_id": "PARTNER.RESOLUTION",
+      "solution": "Please share your Eko code (CSP code); the initiator_id you are sending, and we will verify the request against your account.",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "No expected developer key is configured for production, so it could not be checked.",
+      "field": "developer_key",
+      "issue_code": "CREDENTIAL_NOT_CONFIGURED",
+      "provided_value": "ffffffffffffffffffffffffffffffff",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "solution": "Please raise this with the support team for manual verification.",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "No expected initiator ID is configured for production, so it could not be checked.",
+      "field": "initiator_id",
+      "issue_code": "CREDENTIAL_NOT_CONFIGURED",
+      "provided_value": "9876543210",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "solution": "Please raise this with the support team for manual verification.",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key could not be verified because we do not hold the Authenticator Key.",
+      "field": "secret_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": "sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=",
+      "rule_id": "AUTH.SECRET_KEY",
+      "solution": "Please share the full request headers, including the secret-key-timestamp used to generate the secret-key.",
+      "status": "UNCONFIRMED"
+    }
+  ],
+  "missing_information": [
+    "partner: could not be confirmed from available evidence",
+    "developer_key: could not be confirmed from available evidence",
+    "initiator_id: could not be confirmed from available evidence",
+    "secret_key: could not be confirmed from available evidence"
+  ],
+  "rules_version": "1"
+}

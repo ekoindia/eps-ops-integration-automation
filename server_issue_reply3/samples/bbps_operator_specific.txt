@@ -1,0 +1,42 @@
+From: rahul@coinbridge.example
+Message-ID: <bbps_operator_specific@partner.example>
+Subject: BBPS Fetch Bill failing for BESCOM only _COINBRIDGE SOLUTIONS_37659001
+
+Hi Team,
+
+We are live on production. BBPS Fetch Bill works fine for BWSSB but for BESCOM
+(operator_id 56) it fails on every single real account we try. Same code, same
+credentials, only the operator changes.
+
+Eko Code: 37659001
+
+This one works:
+
+curl --location 'https://api.eko.in:25002/ekoicici/v3/customer/payment/bbps/bill?initiator_id=7042769383&phone_operator_code=62&utility_acc_no=1234567890&confirmation_mobile_no=9903457748&sender_name=Ramesh&category=8&client_ref_id=20260904001&source_ip=182.50.60.4' \
+--header 'developer_key: 0000111122223333444455556666aaaa' \
+--header 'secret-key: bm90YXJlYWxzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1757000000000' \
+--header 'Content-Type: application/json'
+
+This one always fails:
+
+curl --location 'https://api.eko.in:25002/ekoicici/v3/customer/payment/bbps/bill?initiator_id=7042769383&phone_operator_code=56&utility_acc_no=9876543210&confirmation_mobile_no=9903457748&sender_name=Ramesh&category=8&client_ref_id=20260904002&source_ip=182.50.60.4' \
+--header 'developer_key: 0000111122223333444455556666aaaa' \
+--header 'secret-key: bm90YXJlYWxzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1757000000000' \
+--header 'Content-Type: application/json'
+
+Response we get for BESCOM:
+
+{
+  "response_status_id": 1,
+  "response_type_id": 1468,
+  "message": "Bill fetch failed",
+  "status": 1468,
+  "data": {}
+}
+
+Please check why BESCOM is failing on every account.
+
+Regards,
+Ops

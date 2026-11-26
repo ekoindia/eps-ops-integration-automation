@@ -1,0 +1,68 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "b5b268d314f187d4",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "CONFIGURATION",
+      "category": "URL",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "staging.eko.in",
+      "explanation": "The request is being sent to the host api.eko.in, which is not the staging host.",
+      "field": "host",
+      "issue_code": "WRONG_HOST",
+      "provided_value": "api.eko.in",
+      "rule_id": "URL.HOST",
+      "solution": "Please send the request to staging.eko.in.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

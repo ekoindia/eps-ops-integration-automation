@@ -1,0 +1,57 @@
+From: tech@acmeservices.example
+Message-ID: <bulk_audit_three_calls@partner.example>
+Subject: Issues Encountered During Production API Testing _ACME SERVICES_24450001
+
+Hi Team,
+
+We are testing three production APIs and all three are behaving unexpectedly.
+Our Eko Code is 24450001. Details for each are below.
+
+1) Get Wallet Balance - always returns status 97
+
+postman request 'https://api.eko.in:25002/ekoicici/v1/user/account/balance?initiator_id=9000000000&user_code=37659001' \
+  --header 'developer_key: ffffffffffffffffffffffffffffffff' \
+  --header 'secret-key: d3JvbmdzaWduYXR1cmU=' \
+  --header 'secret-key-timestamp: 1756700000000'
+
+Response:
+
+{
+  "response_status_id": 1,
+  "status": 97,
+  "message": "invalid_params",
+  "invalid_params": "initiator_id",
+  "data": {}
+}
+
+2) Get User's Services - empty response, no body at all
+
+curl --location --request GET 'https://api.eko.in:25002/ekoicici/v1/user/account/services?initiator_id=9000000000&user_code=37659001' \
+--header 'developer_key: ffffffffffffffffffffffffffffffff' \
+--header 'secret-key: d3JvbmdzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1756700000000'
+
+RESPONSE : 204 - NO CONTENT
+
+3) Onboard Sender - rejected with status 21
+
+curl --location --request POST 'https://api.eko.in:25002/ekoicici/v1/customer/payment/dmt-fino/sender/9911223344' \
+--header 'developer_key: ffffffffffffffffffffffffffffffff' \
+--header 'secret-key: d3JvbmdzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1756700000000' \
+--header 'Content-Type: application/x-www-form-urlencoded' \
+--data 'initiator_id=9000000000&name=Rajesh Kumar&residence_address=12 MG Road Pune 411001'
+
+Response:
+
+{
+  "response_status_id": -1,
+  "status": 21,
+  "message": "Invalid parameters",
+  "data": {}
+}
+
+Please check all three and let us know what we are doing wrong.
+
+Regards,
+ACME Integration Team

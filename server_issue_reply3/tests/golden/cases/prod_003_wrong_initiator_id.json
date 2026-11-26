@@ -1,0 +1,80 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "INVALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "c0fc56f9437bbc0f",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "VERIFIED",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "9876543210",
+      "explanation": "The initiator ID being used is incorrect.",
+      "field": "initiator_id",
+      "issue_code": "WRONG_INITIATOR_ID",
+      "provided_value": "9000000000",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "solution": "Please use the production initiator ID 9876543210.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

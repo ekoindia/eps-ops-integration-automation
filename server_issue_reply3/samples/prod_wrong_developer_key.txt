@@ -1,0 +1,27 @@
+From: tech@acmeservices.example
+Message-ID: <prod_wrong_developer_key@partner.example>
+Subject: Production API failing after go-live _ACME SERVICES_24450001
+
+Hi Team,
+
+We went live yesterday and the PAN Advanced call is failing in production.
+Our Eko Code is 24450001.
+
+This is the exact request our server sends:
+
+curl --location --request GET 'https://api.eko.in/ekoicici/v3/tools/kyc/pan-advanced' \
+--header 'developer_key: ffffffffffffffffffffffffffffffff' \
+--header 'secret-key: d3JvbmdzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1756700000000' \
+--header 'Content-Type: application/json' \
+--data '{
+  "initiator_id": "9000000000",
+  "user_code": "37659001",
+  "pan": "ABCDE1234F",
+  "name": "Rajesh Kumar"
+}'
+
+Please check urgently, this is blocking live transactions.
+
+Regards,
+ACME Integration Team

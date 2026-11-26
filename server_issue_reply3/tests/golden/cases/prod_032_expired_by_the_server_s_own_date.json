@@ -1,0 +1,99 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "INVALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "919de90ed8784ee8",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key-timestamp 1756700000000 is 01 Sep 2025, 09:43:20 IST (04:13:20 GMT), and our server answered this request at 01 Sep 2025, 09:46:32 IST (04:16:32 GMT) — 3 min 12 s later. A secret-key-timestamp, and the secret-key generated from it, are valid for 2 minutes, so this request had already expired when it reached us.",
+      "field": "secret_key_timestamp",
+      "issue_code": "TIMESTAMP_EXPIRED",
+      "provided_value": "1756700000000",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "solution": "Please generate a new secret-key-timestamp and a new secret-key immediately before sending each request, and send the request straight away — within 2 minutes. Do not store, reuse or queue them, and make sure your server clock is correct.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "RESPONSE",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "200",
+      "explanation": "The API returned HTTP 401.",
+      "field": "http_status",
+      "issue_code": "HTTP_ERROR_STATUS",
+      "provided_value": "401",
+      "rule_id": "RESPONSE.HTTP_STATUS",
+      "solution": "Please apply the corrections listed above and retry the request.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

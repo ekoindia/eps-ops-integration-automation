@@ -1,0 +1,44 @@
+# ---- secrets: never commit ------------------------------------------------
+.env
+.env.*
+!.env.example
+.secrets/
+
+# ---- runtime state & data --------------------------------------------------
+data/
+*.lock
+.*.lock
+
+# ---- python ----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- logs ------------------------------------------------------------------
+logs/
+*.log
+
+# ---- os / editor -----------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- canonical EPS knowledge: deliberately NOT ignored ---------------------
+# knowledge/eps_bundle.json is the pinned @ekoindia/eps-context bundle every
+# verdict is measured against. It lived under the ignored data/ until Phase 0,
+# which meant the one artifact that decides what a partner is told could not be
+# diffed, reviewed or reverted -- and twelve test modules that load it by path
+# could not run on a fresh clone without a network fetch. It is committed, and
+# tests/unit/test_snapshot_pin.py fails if a later rule re-ignores it.

@@ -1,0 +1,31 @@
+From: dev@partner.example
+Message-ID: <console_log_headers@partner.example>
+Subject: Regarding error in Biometric EKYC
+
+Hi Team,
+
+Our Eko Code is 37659001. The activate call keeps failing, here is the
+console log from our server:
+
+4|Rajesh  | [activateUserService] Payload: {
+4|Rajesh  |   client_ref_id: 'ACT1788282800442944',
+4|Rajesh  |   user_code: '37659001',
+4|Rajesh  |   service_code: '43',
+4|Rajesh  |   initiator_id: '9000000000',
+4|Rajesh  |   devicenumber: '10720775',
+4|Rajesh  |   modelname: 'MANTRA'
+4|Rajesh  | }
+4|Rajesh  | --- EKO API REQUEST ---
+4|Rajesh  | [Eko Request Headers]:
+{"developer_key":"ffffffffffffffffffffffffffffffff","secret-key":"d3JvbmdzaWduYXR1cmU=","secret-key-timestamp":"1788282800444"}
+4|Rajesh  | [Eko HTTP PUT] Target URL:
+https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced
+4|Rajesh  | [Eko HTTP PUT Response Status]: 200 OK
+4|Rajesh  | [Eko HTTP PUT Response Body]:
+{"response_status_id":1,"data":{"last_used_okekey":"","reason":""},"response_type_id":461,"message":"Failed!Please
+try after some time","status":461}
+
+check the activate api is giving this error
+
+Regards,
+Tech Ember Integration Team

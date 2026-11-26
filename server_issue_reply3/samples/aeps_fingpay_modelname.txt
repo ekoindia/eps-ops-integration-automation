@@ -1,0 +1,40 @@
+From: dev.salim.city@gmail.com
+Message-ID: <aeps_fingpay_modelname@partner.example>
+Subject: UAT Blocked: Getting 461 "Incorrect model name" for activate-aeps-fingpay
+
+Hi Eko Integration / Support Team,
+
+Hope you are doing well.
+
+We are currently integrating the AePS Fingpay Agent Onboarding API in your
+Sandbox/UAT environment. Our request headers, signatures, and payload structure
+are working perfectly (we are receiving an HTTP 200 OK response). However, we
+are completely stuck on a validation error from the API itself.
+
+The response we keep getting is: {"response_status_id": 1, "invalid_params":
+{"modelname": "Incorrect model name"}, "response_type_id": -1, "message":
+"Failed!Please try after some time", "status": 461}
+
+We have strictly followed your API documentation and tested with the exact
+strings provided in your examples. We have tried passing: "Morpho 1300E3"
+
+   - "Mantra MFS100"
+   - "MANTRA_MFS100"
+   - "Mantra MFS110"
+
+We are also using "SN1234567890" as the dummy devicenumber. Unfortunately, none
+of these are being accepted by the Sandbox environment.
+
+Could you please let us know the exact mock string for modelname that is
+currently whitelisted to pass this step in your Staging environment?
+Alternatively, could you check if there's an upstream issue with Fingpay's
+device validation in UAT?
+
+Looking forward to your quick help so we can unblock this and move towards
+production.
+
+Thanks and regards,
+
+Salim Mondal
+9000090240
+DEMO WEB PVT LTD.

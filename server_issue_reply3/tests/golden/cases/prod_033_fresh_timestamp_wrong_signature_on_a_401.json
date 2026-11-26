@@ -1,0 +1,99 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "INVALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "354cb602631a5ff6",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key does not match the signature generated from your Authenticator Key and the secret-key-timestamp 1756700000000 that was sent with it.",
+      "field": "secret_key",
+      "issue_code": "SECRET_KEY_NOT_DERIVED",
+      "provided_value": "RnePfxfgkxaq7BBWCv5WGz/POolqI4rLfJL0rsx1fOI=",
+      "rule_id": "AUTH.SECRET_KEY",
+      "solution": "Please regenerate the secret-key using the same timestamp you send in the secret-key-timestamp header, following https://eps.eko.in/docs/how-auth-works. The two must be generated together for each request.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "RESPONSE",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "200",
+      "explanation": "The API returned HTTP 401.",
+      "field": "http_status",
+      "issue_code": "HTTP_ERROR_STATUS",
+      "provided_value": "401",
+      "rule_id": "RESPONSE.HTTP_STATUS",
+      "solution": "Please apply the corrections listed above and retry the request.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

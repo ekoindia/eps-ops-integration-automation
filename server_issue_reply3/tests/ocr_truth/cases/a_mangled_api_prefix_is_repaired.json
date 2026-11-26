@@ -1,0 +1,7 @@
+{
+  "name": "a_mangled_api_prefix_is_repaired",
+  "truth": "POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff00001111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"ABCDE1234F\", \"name\": \"Rajesh Kumar\"}\n",
+  "read": "POST https://api.eko.in:25002/ekoicilc/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff00001111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"ABCDE1234F\", \"name\": \"Rajesh Kumar\"}\n",
+  "expect_abstentions": [],
+  "notes": "G2, the most common misread in the cache: `ekoicici` read as `ekoicilc`, 6 wrong of 17 sightings. Zero permitted difference -- the segment comes from a closed set of two names, so this one is repairable outright and the partner must see exactly the reply the correct read produces."
+}

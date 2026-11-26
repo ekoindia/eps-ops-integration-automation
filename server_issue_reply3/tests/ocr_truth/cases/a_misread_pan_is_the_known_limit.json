@@ -1,0 +1,7 @@
+{
+  "name": "a_misread_pan_is_the_known_limit",
+  "truth": "POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff00001111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"B5WPN9346P\", \"name\": \"Rajesh Kumar\"}\n",
+  "read": "POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff00001111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"XYZPN9346Q\", \"name\": \"Rajesh Kumar\"}\n",
+  "expect_abstentions": [],
+  "notes": "The limit, recorded as a case so it cannot be forgotten. `S`/`5` in a PAN is undetectable: no PAN validator exists anywhere in this project, and one built from shape alone would pass both spellings. So the decisions match -- which is the *good* half, no false accusation either way -- while the misread itself is simply invisible. A PAN comes from no closed set we hold, so there is nothing to snap it to."
+}

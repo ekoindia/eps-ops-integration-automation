@@ -1,0 +1,40 @@
+From: Techglow Solutions <techglowsolutions@gmail.com>
+To: eps.support@eko.co.in
+Subject: Regarding error in Biometric EKYC
+Date: Mon, 1 Sep 2026 14:20:00 +0530
+Message-ID: <CAF9x2p8biometric-ekyc@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+
+Dear Team,
+
+We are integrating the AePS Biometric eKYC API in production and it keeps
+failing. Our Eko Code is 41930001.
+
+Below is the exact request our server is sending:
+
+curl --location --request POST 'https://api.eko.in/ekoicici/v3/user/collection/aeps-fingpay/kyc/biometric' \
+--header 'developer_key: d905ea5446aeaced2d0f4162d8f3bd41' \
+--header 'secret-key: pmQv7Bkacy20FMWbzZXHYx3pYBmZ/gSbKpU4jlvi/CE=' \
+--header 'secret-key-timestamp: 1788249600000' \
+--header 'Content-Type: application/json' \
+--data '{
+  "initiator_id": "9812345678",
+  "user_code": "37659001",
+  "piddata": "<?xml version=\"1.0\"?><Pid ts=\"2026-09-01T13:58:11\" ver=\"2.0\" wadh=\"AE8vRSt3TWpDcUJRZW5jcnlwdA==\" env=\"P\"><Data type=\"X\">…</Data></Pid>"
+}'
+
+And this is the response we receive:
+
+{
+  "response_status_id": 1,
+  "data": { "reason": "Authentication Failed. Invalid Biometric data." },
+  "response_type_id": -1,
+  "message": "Failed!Please try after some time",
+  "status": 461
+}
+
+The agent has already completed the OTP steps. Please check and do the needful,
+this is blocking our go-live.
+
+Regards,
+Techglow Solutions Integration Team

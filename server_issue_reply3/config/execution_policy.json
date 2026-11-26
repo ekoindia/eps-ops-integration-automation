@@ -1,0 +1,916 @@
+{
+  "_comment": [
+    "Which EPS endpoints reply3 may call ITSELF, to put the real response in a reply.",
+    "",
+    "The single source of this decision. Read by app/execution/policy.py; nothing else decides it.",
+    "",
+    "EXECUTABLE means ALL of: billing == \"FREE\" (exact string), side_effect == \"NONE\" (exact",
+    "string), reviewed == true, and the environment is listed. Anything else is never called --",
+    "including every endpoint missing from this file. Nothing is inferred from the method.",
+    "",
+    "billing / billing_why / name / section come from EPS_API_Billing_Map.html via",
+    "scripts/import_billing_map.py. That script never touches side_effect, environments,",
+    "retry_safe, reviewed or why -- those are a person's review of what the call DOES.",
+    "",
+    "side_effect was PROPOSED on 2026-09-23. The owner approved it the same day: the 28 FREE,",
+    "side_effect NONE (read-only GET) entries are reviewed:true. Everything else stays reviewed:false,",
+    "including the two UNKNOWN entries (bbps/bill, mobile/otp/validate-token) awaiting a decision.",
+    "Production is listed only for lookups that return no customer data.",
+    "For CHARGED entries side_effect records what the call DOES besides costing a fee (reviewed 2026-09-23). The gate never calls a CHARGED entry whatever it says; scripts/probe_staging.py reads it to decide what its manual survey may touch (NONE only).",
+    "lookups that return no customer data."
+  ],
+  "source": "EPS_API_Billing_Map.html (bundle 4b18a8ba, verified on master_tag_v1)",
+  "entries": {
+    "GET /customer/payment/bbps/bill": {
+      "side_effect": "UNKNOWN",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Fetch BBPS Bill",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": false,
+      "why": "a live fetch from the biller -- confirm it has no side effect at the biller"
+    },
+    "GET /customer/payment/bbps/categories": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get BBPS Categories",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /customer/payment/bbps/locations": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get BBPS Locations",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /customer/payment/bbps/operator/{operator_id}/parameters": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Operator Parameters",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /customer/payment/bbps/operators": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get BBPS Operators",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /customer/payment/bbps/operators/190/district-discome": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get District Discome (UPPCL)",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /customer/payment/bbps/recharge/{customer_mobile}/operator": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Operator Code and Circle",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /customer/payment/bbps/recharge/{customer_mobile}/operator/plans": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Recharge Plans",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /customer/payment/dmt-fino/sender/{customer_id}": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Onboarding / OTP / list step — no priced product",
+      "name": "Get Sender Profile",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /customer/payment/dmt-fino/sender/{customer_id}/recipients": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Onboarding / OTP / list step — no priced product",
+      "name": "Get Recipients",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /tools/catalog/service-codes": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get All Services",
+      "section": "User & Agent Management",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /tools/kyc/bank-account/bulk/status": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Check Bulk Bank Account Verification Status",
+      "section": "Bank Account Verification",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /tools/kyc/digilocker/status": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "DigiLocker Verification Status",
+      "section": "DigiLocker Integration",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /tools/kyc/mobile/otp/validate-token": {
+      "side_effect": "UNKNOWN",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Validate OTP-Verification-Token",
+      "section": "Mobile/OTP Verification",
+      "retry_safe": false,
+      "why": "validating may consume the token -- confirm before allowing"
+    },
+    "GET /tools/kyc/pan/bulk/status": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Check Bulk PAN Verification Status",
+      "section": "PAN Verification",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /tools/reference/bank/{bank_code}": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Bank Details",
+      "section": "Bank & IFSC",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /tools/reference/banks": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get List of Banks",
+      "section": "Bank & IFSC",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /tools/reference/banks/ifsc/{ifsc}": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get IFSC Details",
+      "section": "Bank & IFSC",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /tools/reference/transaction/{transaction-reference}": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Transaction Inquiry",
+      "section": "Transactions & Refunds",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /user/account/balance": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Wallet Balance",
+      "section": "User & Agent Management",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /user/account/services": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get User's Services",
+      "section": "User & Agent Management",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "GET /user/collection/aeps-fingpay/get-Mcc-Category": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Shop Types",
+      "section": "AePS Cashout",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /user/collection/aeps-fingpay/get-states": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging",
+        "production"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get States",
+      "section": "AePS Cashout",
+      "retry_safe": true,
+      "why": "reference lookup, returns no customer data",
+      "show_data": true
+    },
+    "GET /user/payment/aeps/settlement/accounts": {
+      "side_effect": "NONE",
+      "environments": [
+        "staging"
+      ],
+      "reviewed": true,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Get Settlement Bank Accounts",
+      "section": "AePS Cashout",
+      "retry_safe": true,
+      "why": "read-only, but returns partner or customer data -- staging only until reviewed for production"
+    },
+    "POST /customer/collection/aeps-fingpay/balance-enquiry/{customer_id}": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS financial txn — wallet/commission + SMS charge",
+      "name": "AePS Balance Enquiry",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "AePS transaction on a real customer's account; sends an SMS"
+    },
+    "POST /customer/collection/aeps-fingpay/cash-withdrawl/{customer_id}": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS financial txn — wallet/commission + SMS charge",
+      "name": "AePS Cash Withdrawal",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "AePS cash withdrawal from a real customer's account, with an SMS"
+    },
+    "POST /customer/collection/aeps-fingpay/mini-statement/{customer_id}": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS financial txn — wallet/commission + SMS charge",
+      "name": "AePS Mini Statement",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "AePS transaction on a real customer's account; sends an SMS"
+    },
+    "POST /customer/payment/bbps": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "Bill payment — wallet debit + fee",
+      "name": "Pay BBPS Bill",
+      "section": "Bharat Bill Payment System (BBPS)",
+      "retry_safe": false,
+      "why": "moves money -- a transfer, payment, wallet load or settlement"
+    },
+    "POST /customer/payment/dmt-fino": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "Money transfer — wallet debit + fee",
+      "name": "Initiate Transfer",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "moves money -- a transfer, payment, wallet load or settlement"
+    },
+    "POST /customer/payment/dmt-fino/otp": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Onboarding / OTP / list step — no priced product",
+      "name": "Send Transaction OTP",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "sends an OTP to a real phone"
+    },
+    "POST /customer/payment/dmt-fino/sender/{customer_id}": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Onboarding / OTP / list step — no priced product",
+      "name": "Onboard Sender",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "POST /customer/payment/dmt-fino/sender/{customer_id}/recipient": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Onboarding / OTP / list step — no priced product",
+      "name": "Add Recipient",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "POST /customer/payment/refund/{tid}": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Refund/reversal — reverses the original charge",
+      "name": "Initiate Refund",
+      "section": "Transactions & Refunds",
+      "retry_safe": false,
+      "why": "reverses a transaction"
+    },
+    "POST /customer/payment/refund/{tid}/otp": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Refund/reversal — reverses the original charge",
+      "name": "Get Refund OTP",
+      "section": "Transactions & Refunds",
+      "retry_safe": false,
+      "why": "sends an OTP to a real phone"
+    },
+    "POST /customer/payment/upi/validate-vpa": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "VPA verification — VPA_VERIFICATION 727",
+      "name": "UPI ID (VPA) Verification",
+      "section": "UPI ID (VPA) Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/advance-employment": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Employee Verification (Advance)",
+      "section": "Employee Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/bank-acc-verify-pennyless": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Bank Account Verification (Pennyless)",
+      "section": "Bank Account Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/bank-account/bulk": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Bulk Bank Account Verification",
+      "section": "Bank Account Verification",
+      "retry_safe": false,
+      "why": "submits a batch job"
+    },
+    "POST /tools/kyc/bank-account/sync": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Bank Account Verification",
+      "section": "Bank Account Verification",
+      "retry_safe": false,
+      "why": "penny drop: transfers Rs 1 to the account being verified"
+    },
+    "POST /tools/kyc/cin": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "CIN Verification",
+      "section": "CIN Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/digilocker": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Create DigiLocker URL",
+      "section": "DigiLocker Integration",
+      "retry_safe": false,
+      "why": "creates a DigiLocker consent session"
+    },
+    "POST /tools/kyc/digilocker/document": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Get DigiLocker Document",
+      "section": "DigiLocker Integration",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/driving-license": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Driving License Verification",
+      "section": "Driving Licence Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/fetch-pan": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Fetch PAN Details",
+      "section": "PAN Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/gstin": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "GST Verification",
+      "section": "GST Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/gstin-with-pan": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Fetch GSTINs by PAN",
+      "section": "GST Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/ip": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "IP Verification",
+      "section": "IP Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/mobile/otp": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Send OTP",
+      "section": "Mobile/OTP Verification",
+      "retry_safe": false,
+      "why": "sends an OTP to a real phone"
+    },
+    "POST /tools/kyc/name-match": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Name Match API",
+      "section": "Name Match",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/pan-advanced": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "PAN Advanced",
+      "section": "PAN Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/pan-lite": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "PAN Lite",
+      "section": "PAN Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/pan/bulk": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Bulk PAN Verification",
+      "section": "PAN Verification",
+      "retry_safe": false,
+      "why": "submits a batch job"
+    },
+    "POST /tools/kyc/passport": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Passport Application Validation",
+      "section": "Passport Application Validation",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/reverse-geocoding": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Reverse Geocoding",
+      "section": "Reverse Geocoding",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/touras/check-email": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Email Verification",
+      "section": "Email Verification",
+      "retry_safe": false,
+      "why": "paid read-only check of the domain's mail setup; sends no mail. Never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/touras/din-verification": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "DIN Verification",
+      "section": "DIN Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/touras/e-challan": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "E-Challan Verification",
+      "section": "E-Challan Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/touras/fetch-fssai": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "FSSAI License Verification",
+      "section": "FSSAI License Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/touras/itr-compliance": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "ITR Compliance Check",
+      "section": "ITR Compliance Check",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/vehicle-rc": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Vehicle & RC Verification",
+      "section": "Vehicle & RC Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /tools/kyc/voter-id": {
+      "side_effect": "NONE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Voter ID Verification",
+      "section": "Voter ID Verification",
+      "retry_safe": false,
+      "why": "paid read-only verification; never called automatically because it is CHARGED"
+    },
+    "POST /user/collection/aeps-fingpay/kyc/otp": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS 2FA/daily KYC — FINGPAY_DAILY_KYC 747 (config-gated)",
+      "name": "Send OTP (eKYC)",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "sends an OTP to a real phone"
+    },
+    "POST /user/network/eps-agent": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Onboard User",
+      "section": "User & Agent Management",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "POST /user/payment/aeps/settlement": {
+      "side_effect": "MONEY",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "Fund settlement — IMPS/NEFT/RTGS transfer fee",
+      "name": "Initiate Settlement",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "moves money -- a transfer, payment, wallet load or settlement"
+    },
+    "POST /user/payment/aeps/settlement/account": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Reference/status lookup — no wallet or accounting call",
+      "name": "Add Settlement Bank Account",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "PUT /admin/network/agent/{user_code}/aeps-fingpay/activate": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Admin service activation — no per-call fee",
+      "name": "Activate AePS Fingpay for Agent",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "PUT /admin/network/agent/{user_code}/service/{service_code}/activate": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Admin service activation — no per-call fee",
+      "name": "Activate Service for User",
+      "section": "User & Agent Management",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "PUT /admin/network/agent/{user_code}/service/{service_code}/deactivate": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "FREE",
+      "billing_why": "Admin service activation — no per-call fee",
+      "name": "Deactivate Service for User",
+      "section": "User & Agent Management",
+      "retry_safe": false,
+      "why": "creates, activates or changes a record"
+    },
+    "PUT /customer/payment/dmt-fino/sender/{customer_id}/otp": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "Sender eKYC / PAN validation — priced product (DMT_CUSTOMER_EKYC 874 / DMT_CUSTOMER_PAN_VALIDATION 968)",
+      "name": "Sender eKYC (Biometric)",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "sends an OTP to a real phone"
+    },
+    "PUT /customer/payment/dmt-fino/sender/{customer_id}/otp/verify": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "Sender eKYC / PAN validation — priced product (DMT_CUSTOMER_EKYC 874 / DMT_CUSTOMER_PAN_VALIDATION 968)",
+      "name": "Validate eKYC OTP",
+      "section": "Domestic Money Transfer (DMT)",
+      "retry_safe": false,
+      "why": "KYC or sender step that records state (verify, biometric, PAN link)"
+    },
+    "PUT /tools/kyc/mobile/otp/verify": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "CAE verification API — billed per successful call",
+      "name": "Verify OTP",
+      "section": "Mobile/OTP Verification",
+      "retry_safe": false,
+      "why": "verifies, and so consumes, an OTP"
+    },
+    "PUT /user/collection/aeps-fingpay/kyc/biometric": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS 2FA/daily KYC — FINGPAY_DAILY_KYC 747 (config-gated)",
+      "name": "Biometric eKYC",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "KYC or sender step that records state (verify, biometric, PAN link)"
+    },
+    "PUT /user/collection/aeps-fingpay/kyc/biometric/daily": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS 2FA/daily KYC — FINGPAY_DAILY_KYC 747 (config-gated)",
+      "name": "Daily KYC",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "KYC or sender step that records state (verify, biometric, PAN link)"
+    },
+    "PUT /user/collection/aeps-fingpay/kyc/otp/verify": {
+      "side_effect": "STATE_CHANGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "CHARGED",
+      "billing_why": "AePS 2FA/daily KYC — FINGPAY_DAILY_KYC 747 (config-gated)",
+      "name": "Verify OTP (eKYC)",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "KYC or sender step that records state (verify, biometric, PAN link)"
+    },
+    "POST /customer/collection/aeps-fingpay/cash-withdrawal/otp/{customer_id}": {
+      "side_effect": "EXTERNAL_MESSAGE",
+      "environments": [],
+      "reviewed": false,
+      "billing": "UNKNOWN",
+      "billing_why": "Added with docs bundle 0.1.33 (2026-10-06); not yet on the billing map",
+      "name": "Cash Withdrawal OTP",
+      "section": "AePS Cashout",
+      "retry_safe": false,
+      "why": "sends the customer a transaction OTP by SMS"
+    }
+  }
+}

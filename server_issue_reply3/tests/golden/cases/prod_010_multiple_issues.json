@@ -1,0 +1,175 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "INVALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "INVALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "INVALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "5161e504095e921d",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "URL",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "25002",
+      "explanation": "The request URL does not specify port 25002.",
+      "field": "port",
+      "issue_code": "WRONG_PORT",
+      "provided_value": null,
+      "rule_id": "URL.PORT",
+      "solution": "Please call api.eko.in:25002 — for example https://api.eko.in:25002/ekoicici/v3/<endpoint>.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "METHOD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "POST",
+      "explanation": "The endpoint expects POST, but the request is using GET.",
+      "field": "http_method",
+      "issue_code": "WRONG_HTTP_METHOD",
+      "provided_value": "GET",
+      "rule_id": "METHOD.MATCH",
+      "solution": "Please change the request method to POST.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "VERIFIED",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "<withheld — please refer to your onboarding credentials>",
+      "explanation": "The developer key being used is incorrect.",
+      "field": "developer_key",
+      "issue_code": "WRONG_DEVELOPER_KEY",
+      "provided_value": "ffffffffffffffffffffffffffffffff",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "solution": "The developer key in this request (ffff…fffff) does not match the configured production credential. Please use the developer key from your onboarding credential email.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "VERIFIED",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "9876543210",
+      "explanation": "The initiator ID being used is incorrect.",
+      "field": "initiator_id",
+      "issue_code": "WRONG_INITIATOR_ID",
+      "provided_value": "9000000000",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "solution": "Please use the production initiator ID 9876543210.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key does not match the signature generated from your Authenticator Key and the secret-key-timestamp 1756700000000 that was sent with it.",
+      "field": "secret_key",
+      "issue_code": "SECRET_KEY_NOT_DERIVED",
+      "provided_value": "d3JvbmdzaWc=",
+      "rule_id": "AUTH.SECRET_KEY",
+      "solution": "Please regenerate the secret-key using the same timestamp you send in the secret-key-timestamp header, following https://eps.eko.in/docs/how-auth-works. The two must be generated together for each request.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "HEADER",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "application/json",
+      "explanation": "The request sends Content-Type text/plain, but this endpoint expects application/json (it also accepts application/x-www-form-urlencoded).",
+      "field": "content-type",
+      "issue_code": "WRONG_CONTENT_TYPE",
+      "provided_value": "text/plain",
+      "rule_id": "HEADER.CONTENT_TYPE",
+      "solution": "Please send Content-Type: application/json (it also accepts application/x-www-form-urlencoded).",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

@@ -1,0 +1,68 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "e5c06b996d7cf821",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "METHOD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "POST",
+      "explanation": "The endpoint expects POST, but the request is using GET.",
+      "field": "http_method",
+      "issue_code": "WRONG_HTTP_METHOD",
+      "provided_value": "GET",
+      "rule_id": "METHOD.MATCH",
+      "solution": "Please change the request method to POST.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

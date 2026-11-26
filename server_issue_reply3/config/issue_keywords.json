@@ -1,0 +1,140 @@
+{
+  "_comment": "What a partner thread is about, when no documented endpoint and no ops topic named it. Read by app/pipeline/issue_category.py. Ordered: the first rule whose pattern matches wins, subject before body. Patterns are case-insensitive Python regexes. Only counts on the dashboard read this file; nothing here decides a reply. Added 2026-10-07 (owner: show which categories of issues partners raise). Topic names match the documented endpoint's name where one exists, so a keyword match and a URL match count as one topic.",
+  "rules": [
+    {
+      "group": "account",
+      "topic": "Cyber cell / police complaint",
+      "pattern": "\\bcyber\\s*(?:cell|crime|complaint)|\\bpolice\\b|\\bfir\\b|\\bbnss\\b"
+    },
+    {
+      "group": "access",
+      "topic": "Live keys / credentials",
+      "pattern": "\\b(?:production|live|prod)\\s+(?:api\\s+)?(?:credentials?|keys?|access)\\b|\\bcredentials?\\b|\\bsecret[\\s-]?key\\b.{0,40}\\bregenerat"
+    },
+    {
+      "group": "access",
+      "topic": "Console login",
+      "pattern": "\\blog\\s*-?in\\b|\\bconnect\\.eko\\.in\\b|\\bdevelopers\\.eko\\.in/login\\b"
+    },
+    {
+      "group": "bbps",
+      "topic": "Fetch BBPS Bill",
+      "pattern": "\\bbill\\s*fetch|\\bfetch(?:ing)?\\s+(?:the\\s+)?bill"
+    },
+    {
+      "group": "bbps",
+      "topic": "Pay BBPS Bill",
+      "pattern": "\\bpay\\s*bill|\\bbill\\s*pay(?:ment)?"
+    },
+    {
+      "group": "bbps",
+      "topic": "Get Recharge Plans",
+      "pattern": "\\brecharge\\s+plans?|\\bmobile\\s+(?:prepaid\\s+)?plans?|\\bprepaid\\b|\\bcircle\\s+id\\b"
+    },
+    {
+      "group": "bbps",
+      "topic": "BBPS (general)",
+      "pattern": "\\bbbps\\b|\\bbiller|\\belectricity\\s+bill|\\bbescom\\b|\\buppcl\\b"
+    },
+    {
+      "group": "aeps",
+      "topic": "Biometric eKYC",
+      "pattern": "\\baeps\\b.{0,60}\\b(?:e-?kyc|biometric)|\\b(?:e-?kyc|biometric)\\b.{0,60}\\baeps\\b"
+    },
+    {
+      "group": "aeps",
+      "topic": "AePS (general)",
+      "pattern": "\\baeps\\b|\\bfingpay\\b|\\bcash\\s*withdrawal\\b|\\bmini\\s*statement\\b|\\bwadh\\b"
+    },
+    {
+      "group": "dmt",
+      "topic": "DMT (general)",
+      "pattern": "\\bdmt\\b|\\bmoney\\s+transfer\\b|\\bremit(?:ter|tance)\\b|\\bfino\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "PAN Verification",
+      "pattern": "\\bpan\\b(?!\\s*india)"
+    },
+    {
+      "group": "verification",
+      "topic": "Vehicle & RC Verification",
+      "pattern": "\\brc\\b|\\bvehicle\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "Driving License Verification",
+      "pattern": "\\bdriving\\s+licen[cs]e\\b|\\bdl\\s+verification\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "GST Verification",
+      "pattern": "\\bgst(?:in)?\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "DigiLocker",
+      "pattern": "\\bdigi\\s*locker\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "Bank Account Verification",
+      "pattern": "\\bbank\\s+account\\s+verification\\b|\\bpenny\\s*(?:less|drop)\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "Biometric eKYC",
+      "pattern": "\\bbiometric\\b|\\be-?kyc\\b"
+    },
+    {
+      "group": "verification",
+      "topic": "Verification (general)",
+      "pattern": "/tools/kyc|\\bkyc\\s+apis?\\b|\\bverification\\s+apis?\\b"
+    },
+    {
+      "group": "agents",
+      "topic": "Agent onboarding / approval",
+      "pattern": "\\bretailer\\b|\\bagent\\s+(?:onboarding|registration|approval)\\b|\\bbackend\\s+approval\\b|\\bsingle\\s+name\\b"
+    },
+    {
+      "group": "payouts",
+      "topic": "Payout",
+      "pattern": "\\bpayouts?\\b"
+    },
+    {
+      "group": "payouts",
+      "topic": "PPI wallet",
+      "pattern": "\\bppi\\b|\\bprepaid\\s+(?:payment\\s+)?instrument"
+    },
+    {
+      "group": "payouts",
+      "topic": "Wallet balance / settlement",
+      "pattern": "\\bwallet\\b|\\bsettlement\\b"
+    },
+    {
+      "group": "transactions",
+      "topic": "Refund / reversal",
+      "pattern": "\\brefund|\\brevers(?:ed|al)\\b|\\breverted\\b"
+    },
+    {
+      "group": "transactions",
+      "topic": "Transaction status",
+      "pattern": "\\btransaction\\s+(?:status|inquiry|enquiry)\\b|\\bstuck\\b|\\btid\\b"
+    },
+    {
+      "group": "account",
+      "topic": "Statement, ledger, invoice or charges",
+      "pattern": "\\bledger\\b|\\binvoice\\b|\\bstatement\\b|\\bcharges?\\b|\\bcommission\\b"
+    },
+    {
+      "group": "access",
+      "topic": "Auth errors (401 / 403)",
+      "pattern": "\\b40[13]\\b|\\bforbidden\\b|\\bunauthori[sz]ed\\b|\\binvalid\\s+(?:developer\\s+)?key\\b"
+    },
+    {
+      "group": "access",
+      "topic": "UAT / sandbox access",
+      "pattern": "\\buat\\b|\\bsandbox\\b|\\bstaging\\b"
+    }
+  ]
+}

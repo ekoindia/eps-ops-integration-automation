@@ -1,0 +1,65 @@
+{
+  "_comment": [
+    "Known problems on our side, by environment and endpoint path.",
+    "An advisory with our_end=true means the partner cannot fix it by changing",
+    "their request. Per standing policy the drafter refuses such threads and",
+    "hands them to a human, because a support reply that implies work was done,",
+    "or that a retry will succeed, is false with the authority of support.",
+    "Remove an entry the moment the service is working again -- a stale advisory",
+    "silently suppresses drafts for a healthy endpoint.",
+    "A fallback_url must satisfy this project's own URL rules for the environment it names -- host, port and version prefix. Ours omitted the port, which URL.PORT reports as a fault on every production request, so the same reply would have told a partner to use a URL our own engine calls wrong. tests/unit/test_config_consistency.py fails on that now, and checks the URL inside fallback_curl the same way.",
+    "fallback_reference names the document that actually carries the endpoint. Mobile/OTP Verification is NOT one of the Integration Guide's 27 verification APIs, so these entries cite the API documentation instead -- naming the Guide would be a false citation.",
+    "No auth-key header in any fallback_curl, and there must never be one: it is not a header of any documented API and the value behind it is the key a secret-key is derived from. See CredentialSpec.partner_facing.",
+    "initiator_id 7000025470 is literal because the owner confirmed it is this partner's, 2026-09-07. Every other credential is a placeholder: production credentials are per partner and this project holds no global pair by design."
+  ],
+  "staging": {
+    "/tools/kyc/mobile/otp": {
+      "summary": "Mobile/OTP Verification on the staging/UAT environment is not working correctly at this time: the OTP is not delivered, so the verification cannot be completed end to end for evaluation.",
+      "our_end": true,
+      "since": "2026-09-07",
+      "reference": "reported on 'Re: Request to Activate Account_DRIVIO10 MOBILITY PRIVATE LIMITED_38970001'",
+      "fallback_name": "Send OTP",
+      "fallback_method": "POST",
+      "fallback_url": "https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp",
+      "fallback_reference": "our API documentation",
+      "fallback_curl": "curl --location --request POST 'https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp' \\\n--header 'Content-Type: application/json' \\\n--header 'developer_key: <your production developer_key>' \\\n--header 'secret-key: <your secret-key for this request>' \\\n--header 'secret-key-timestamp: <the current time in milliseconds>' \\\n--data '{\n  \"initiator_id\": \"7000025470\",\n  \"csp_id\": \"<the agent/retailer csp_id>\",\n  \"mobile\": \"<customer mobile number>\"\n}'",
+      "fallback_note": "Please use the production URL along with the production credentials already shared with you. Your initiator_id is filled in above; the developer_key and the secret-key pair are the ones issued to your account."
+    },
+    "/tools/kyc/mobile/otp/verify": {
+      "summary": "Mobile/OTP Verification on the staging/UAT environment is not working correctly at this time: the OTP is not delivered, so the verification cannot be completed end to end for evaluation.",
+      "our_end": true,
+      "since": "2026-09-07",
+      "reference": "reported on 'Re: Request to Activate Account_DRIVIO10 MOBILITY PRIVATE LIMITED_38970001'",
+      "fallback_name": "Verify OTP",
+      "fallback_method": "PUT",
+      "fallback_url": "https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp/verify",
+      "fallback_reference": "our API documentation",
+      "fallback_curl": "curl --location --request PUT 'https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp/verify' \\\n--header 'Content-Type: application/json' \\\n--header 'developer_key: <your production developer_key>' \\\n--header 'secret-key: <your secret-key for this request>' \\\n--header 'secret-key-timestamp: <the current time in milliseconds>' \\\n--data '{\n  \"initiator_id\": \"7000025470\",\n  \"mobile\": \"<customer mobile number>\",\n  \"otp\": \"<the OTP the customer received>\"\n}'",
+      "fallback_note": "Please use the production URL along with the production credentials already shared with you. Your initiator_id is filled in above; the developer_key and the secret-key pair are the ones issued to your account."
+    },
+    "/tools/kyc/mobile/otp/validate-token": {
+      "summary": "Mobile/OTP Verification on the staging/UAT environment is not working correctly at this time: the OTP is not delivered, so the verification cannot be completed end to end for evaluation.",
+      "our_end": true,
+      "since": "2026-09-07",
+      "reference": "reported on 'Re: Request to Activate Account_DRIVIO10 MOBILITY PRIVATE LIMITED_38970001'",
+      "fallback_name": "Validate OTP-Verification-Token",
+      "fallback_method": "GET",
+      "fallback_url": "https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp/validate-token",
+      "fallback_reference": "our API documentation",
+      "fallback_curl": "curl --location --request GET 'https://api.eko.in:25002/ekoicici/v3/tools/kyc/mobile/otp/validate-token' \\\n--header 'Content-Type: application/json' \\\n--header 'developer_key: <your production developer_key>' \\\n--header 'secret-key: <your secret-key for this request>' \\\n--header 'secret-key-timestamp: <the current time in milliseconds>' \\\n--data '{\n  \"initiator_id\": \"7000025470\",\n  \"otp_verification_token\": \"<the token from Verify OTP>\"\n}'",
+      "fallback_note": "Please use the production URL along with the production credentials already shared with you. Your initiator_id is filled in above; the developer_key and the secret-key pair are the ones issued to your account."
+    },
+    "/user/collection/aeps-fingpay/get-Mcc-Category": {
+      "summary": "Get Shop Types for AePS Fingpay is not available on the staging/UAT environment at this time: the path answers HTTP 404 \"Endpoint not found\" with valid UAT credentials, while other staging endpoints work.",
+      "our_end": true,
+      "since": "2026-10-05",
+      "reference": "reproduced with the fixed UAT credentials on staging.eko.in:443 on 2026-10-05; reported on 'Sandbox 404 on AePS Fingpay master endpoints' (thread 1a10b9ea8c4e3b0a)"
+    },
+    "/user/collection/aeps-fingpay/get-states": {
+      "summary": "Get States for AePS Fingpay is not available on the staging/UAT environment at this time: the path answers HTTP 404 \"Endpoint not found\" with valid UAT credentials, while other staging endpoints work.",
+      "our_end": true,
+      "since": "2026-10-05",
+      "reference": "reproduced with the fixed UAT credentials on staging.eko.in:443 on 2026-10-05; reported on 'Sandbox 404 on AePS Fingpay master endpoints' (thread 1a10b9ea8c4e3b0a)"
+    }
+  }
+}

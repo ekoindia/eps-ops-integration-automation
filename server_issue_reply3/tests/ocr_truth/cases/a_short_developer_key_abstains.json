@@ -1,0 +1,9 @@
+{
+  "name": "a_short_developer_key_abstains",
+  "truth": "POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff00001111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"ABCDE1234F\", \"name\": \"Rajesh Kumar\"}\n",
+  "read": "POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced\ndeveloper_key: aaaabbbbccccddddeeeeffff0000111\nsecret-key: sagGSKgal2e41YeB7UGggJZ0fs/srS3Lo3zuM5nxqP0=\nsecret-key-timestamp: 1756700000000\ncontent-type: application/json\n{\"initiator_id\": \"9876543210\", \"pan\": \"ABCDE1234F\", \"name\": \"Rajesh Kumar\"}\n",
+  "expect_abstentions": [
+    "developer_key"
+  ],
+  "notes": "G3. 31 hex characters where 32 were sent -- the shape both measured misreads had. Not repairable at any price: production holds only a `sha256[:16]` fingerprint and 9-character edges, so the real key never enters this process. The permitted difference is the whole point of the case: an abstention, never the CONFIRMED accusation this used to be."
+}

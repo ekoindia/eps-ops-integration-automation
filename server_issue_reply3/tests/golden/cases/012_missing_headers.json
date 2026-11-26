@@ -1,0 +1,130 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "MISSING"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "MISSING"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "MISSING"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "MISSING"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "68dcba8c7bc3c952",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "fakedevkey000000000000000000000f",
+      "explanation": "The developer key was not present in the request you shared.",
+      "field": "developer_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "solution": "Please include the developer key in the request, using the staging value fakedevkey000000000000000000000f.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "FAKEsecretKEYvalue000000000000000000000000=",
+      "explanation": "The secret key was not present in the request you shared.",
+      "field": "secret_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.SECRET_KEY",
+      "solution": "Please include the secret key in the request, using the staging value FAKEsecretKEYvalue000000000000000000000000=.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "1700000000000",
+      "explanation": "The secret key timestamp was not present in the request you shared.",
+      "field": "secret_key_timestamp",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "solution": "Please include the secret key timestamp in the request, using the staging value 1700000000000.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "HEADER",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "application/json",
+      "explanation": "The Content-Type header was not present in the request.",
+      "field": "content-type",
+      "issue_code": "MISSING_HEADER",
+      "provided_value": null,
+      "rule_id": "HEADER.CONTENT_TYPE",
+      "solution": "Please send Content-Type: application/json (it also accepts application/x-www-form-urlencoded).",
+      "status": "MISSING"
+    }
+  ],
+  "missing_information": [
+    "developer_key: not provided in the thread or any attachment",
+    "secret_key: not provided in the thread or any attachment",
+    "secret_key_timestamp: not provided in the thread or any attachment",
+    "content-type: not provided in the thread or any attachment"
+  ],
+  "rules_version": "1"
+}

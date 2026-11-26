@@ -1,0 +1,110 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "ca1b29d0f1448cc4",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "ENDPOINT",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "Unable to confirm this endpoint from the available staging documentation.",
+      "field": "endpoint",
+      "issue_code": "ENDPOINT_UNCONFIRMED",
+      "provided_value": "/tools/kyc/not-a-real-endpoint",
+      "rule_id": "URL.ENDPOINT",
+      "solution": "Please confirm the endpoint you are integrating, and we will verify it against the current API documentation.",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "METHOD",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": null,
+      "explanation": "The HTTP method could not be verified because the endpoint could not be confirmed from the documentation.",
+      "field": "http_method",
+      "issue_code": "METHOD_UNCONFIRMED",
+      "provided_value": "POST",
+      "rule_id": "METHOD.MATCH",
+      "solution": "Please confirm the endpoint so we can verify the expected method.",
+      "status": "UNCONFIRMED"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The request body could not be validated because the endpoint could not be confirmed from the documentation.",
+      "field": "request_body",
+      "issue_code": "PAYLOAD_UNCONFIRMED",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_FIELD",
+      "solution": "Please confirm the endpoint you are calling.",
+      "status": "UNCONFIRMED"
+    }
+  ],
+  "missing_information": [
+    "endpoint: could not be confirmed from available evidence",
+    "http_method: could not be confirmed from available evidence",
+    "request_body: could not be confirmed from available evidence"
+  ],
+  "rules_version": "1"
+}

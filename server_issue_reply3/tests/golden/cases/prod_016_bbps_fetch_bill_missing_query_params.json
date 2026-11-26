@@ -1,0 +1,262 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "MISSING"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "MISSING"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "MISSING"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "7791e22ca1434927",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The required query parameter category was not present in the request URL.",
+      "field": "category",
+      "issue_code": "MISSING_REQUIRED_PARAM",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_QUERY_PARAM",
+      "solution": "Please add category to the query string: The `operator_category_id` from Get Categories (e.g. `8` = Electricity).",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The required query parameter client_ref_id was not present in the request URL.",
+      "field": "client_ref_id",
+      "issue_code": "MISSING_REQUIRED_PARAM",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_QUERY_PARAM",
+      "solution": "Please add client_ref_id to the query string: Unique partner reference for this request. Reuse the same value on the matching Pay Bill call; use a fresh one for every new payment attempt.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The required query parameter confirmation_mobile_no was not present in the request URL.",
+      "field": "confirmation_mobile_no",
+      "issue_code": "MISSING_REQUIRED_PARAM",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_QUERY_PARAM",
+      "solution": "Please add confirmation_mobile_no to the query string: Customer mobile number linked with the bill.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The required query parameter sender_name was not present in the request URL.",
+      "field": "sender_name",
+      "issue_code": "MISSING_REQUIRED_PARAM",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_QUERY_PARAM",
+      "solution": "Please add sender_name to the query string: Customer name.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The required query parameter source_ip was not present in the request URL.",
+      "field": "source_ip",
+      "issue_code": "MISSING_REQUIRED_PARAM",
+      "provided_value": null,
+      "rule_id": "PAYLOAD.REQUIRED_QUERY_PARAM",
+      "solution": "Please add source_ip to the query string: Originating client IP address.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "URL",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The request path was shared, but not the host it was sent to, so the base URL could not be checked.",
+      "field": "host",
+      "issue_code": "HOST_NOT_STATED",
+      "provided_value": "/ekoicici/v1/customer/payment/bbps/bill?initiator_id=9876543210&phone_operator_code=164&utility_acc_no=3287820071",
+      "rule_id": "URL.NO_HOST",
+      "solution": "Please share the complete request URL (or the full cURL command), including the host — for example https://api.eko.in:25002/ekoicici/v3/<endpoint>.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "VERIFIED",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The developer key was not present in the request you shared.",
+      "field": "developer_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "solution": "Please make sure the request carries the developer key. There is no need to email its value.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key header was not present in the request you shared.",
+      "field": "secret_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.SECRET_KEY",
+      "solution": "Please include the secret-key header, generated per request as described in https://eps.eko.in/docs/how-auth-works.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The secret-key-timestamp header was not present in the request you shared.",
+      "field": "secret_key_timestamp",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": null,
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "solution": "Please include the secret-key-timestamp header, carrying the same millisecond timestamp used to generate the secret-key.",
+      "status": "MISSING"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "HEADER",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "application/json",
+      "explanation": "The Content-Type header was not present in the request.",
+      "field": "content-type",
+      "issue_code": "MISSING_HEADER",
+      "provided_value": null,
+      "rule_id": "HEADER.CONTENT_TYPE",
+      "solution": "Please send Content-Type: application/json (it also accepts application/x-www-form-urlencoded).",
+      "status": "MISSING"
+    }
+  ],
+  "missing_information": [
+    "category: not provided in the thread or any attachment",
+    "client_ref_id: not provided in the thread or any attachment",
+    "confirmation_mobile_no: not provided in the thread or any attachment",
+    "sender_name: not provided in the thread or any attachment",
+    "source_ip: not provided in the thread or any attachment",
+    "host: not provided in the thread or any attachment",
+    "developer_key: not provided in the thread or any attachment",
+    "secret_key: not provided in the thread or any attachment",
+    "secret_key_timestamp: not provided in the thread or any attachment",
+    "content-type: not provided in the thread or any attachment"
+  ],
+  "rules_version": "1"
+}

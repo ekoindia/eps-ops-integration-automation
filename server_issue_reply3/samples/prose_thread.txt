@@ -1,0 +1,28 @@
+From: support@partner.example
+Message-ID: <prose_thread@partner.example>
+Subject: UAT PAN API returning 403
+
+Hi Support,
+
+We are integrating on UAT. Our details:
+
+API URL: https://staging.eko.in:25004/ekoapi/v3/tools/kyc/pan-advanced
+HTTP Method: POST
+developer_key: a1b2c3d4e5f60718293a4b5c6d7e8f90
+secret-key: AAAAsecretKEYplaceholderAAAAAAAAAAAAAAAAAAA=
+secret-key-timestamp: 1700000000000
+
+We are getting a 403 Forbidden.
+
+Regards,
+Integration Team
+
+-----
+
+[support]
+Thanks for reaching out. Could you share the user code you are passing?
+
+-----
+
+Sure — sorry, we forgot that. We are using user_code: 20810200 and initiator_id: 9000000000.
+The PAN we are checking is ABCDE1234F for Rajesh Kumar.

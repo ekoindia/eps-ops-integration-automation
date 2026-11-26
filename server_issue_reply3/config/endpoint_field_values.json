@@ -1,0 +1,74 @@
+{
+  "_comment": [
+    "Values a field is known to ACCEPT, and other known causes of one status code, per endpoint.",
+    "",
+    "Hand-written and reviewed, like service_advisories.json and unlike field_expectations.json,",
+    "which is derived. Nothing here can be derived: the published bundle states one example per",
+    "field and the whole reason an entry exists is that the example is not what the API takes.",
+    "An entry is inert until reviewed:true.",
+    "",
+    "WHY THIS FILE EXISTS. `PAYLOAD.API_REJECTED_FIELD` reports the field the API named in",
+    "invalid_params, which is the most specific fact on the ticket -- and then has nothing to say",
+    "about it beyond 'please correct it'. On a real UAT ticket that produced a reply quoting the",
+    "partner's own error message back at them: they had asked which value is accepted, and had",
+    "already tried the documented example. Where somebody has since established what the API does",
+    "take, that answer belongs somewhere the drafter can read it.",
+    "",
+    "WHAT MAY GO IN `accepted`. Only a value observed to work, with the observation named in",
+    "`evidence`. Not a value that looks plausible, and not a value inferred from a sibling that",
+    "works -- CLAUDE.md records three separate occasions where absence of a documented counterpart",
+    "was read as evidence a value was wrong, and inventing an accepted value is the same mistake",
+    "pointing the other way. A reply built from this file states the value as correct, so a guess",
+    "here is a confident wrong answer with the authority of support.",
+    "",
+    "`documented_example_rejected` names the value OUR OWN DOCUMENTATION prescribes and the API",
+    "refuses. It is recorded separately because it is a defect at our end, not the partner's: they",
+    "followed the page. `PAYLOAD.DOCUMENTED_EXAMPLE_REJECTED` reports that from the bundle without",
+    "needing this file at all, whenever the partner's value is visible; this field is what lets the",
+    "reply own the documentation defect on a ticket that pasted no request.",
+    "",
+    "`also_check` carries other known causes of ONE status on ONE endpoint. It is deliberately the",
+    "weakest thing here -- reported UNCONFIRMED, so it renders under 'we could not verify' rather",
+    "than as a numbered correction. config/production_status_codes.json says 461 corroborates",
+    "nothing, and that stands: an entry never claims the cause, only that this is a known one and",
+    "we could not check it. `owned_when` names the request fields whose presence means a real rule",
+    "can judge it properly, and the entry stays silent then -- PAYLOAD.LOOKUP_ID and",
+    "HEADER.CONTENT_TYPE own those verdicts, and one symptom with two owners is how a partner gets",
+    "sent in two directions at once."
+  ],
+  "endpoints": {
+    "/admin/network/agent/{user_code}/aeps-fingpay/activate": {
+      "fields": {
+        "modelname": {
+          "reviewed": true,
+          "accepted": ["MANTRA"],
+          "documented_example_rejected": "Morpho 1300E3",
+          "explanation": "This endpoint takes the device brand on its own. A successful activation has gone through with modelname set to exactly \"MANTRA\"; the value in our documentation, \"Morpho 1300E3\", carries a model designation and is not accepted.",
+          "solution": "For a Mantra device please send modelname as \"MANTRA\". Our documentation is wrong here and we are correcting it -- the example on the page, and the \"Mantra MFS100\" in the field description, are both refused by the API. There is no lookup API for device models, so if your device is not a Mantra please tell us the make and model and we will confirm the accepted string.",
+          "evidence": "A production activation for CSP 36855001 succeeded with bare `MANTRA` (recorded in CLAUDE.md, 'modelname: \"MANTRA\" is accepted -- do not \"fix\" it'). The rejected side is the ticket this entry was written for: a UAT partner tried \"Morpho 1300E3\", \"Mantra MFS100\", \"MANTRA_MFS100\" and \"Mantra MFS110\", and the API answered 461 with invalid_params {\"modelname\": \"Incorrect model name\"} to all four.",
+          "since": "2026-09-09"
+        }
+      },
+      "also_check": [
+        {
+          "reviewed": true,
+          "status": 461,
+          "field": "office_address.state_id",
+          "owned_when": ["office_address", "address_as_per_proof"],
+          "summary": "state_id must be the numeric id from the Get States API, in both office_address and address_as_per_proof, and not the name of the state.",
+          "detail": "This is the confirmed cause of an earlier 461 on this endpoint, where the request carried state_id: \"Madhya Pradesh\" and the numeric id was wanted. The same applies to shop_type, which comes from the Get Shop Types API.",
+          "since": "2026-09-09"
+        },
+        {
+          "reviewed": true,
+          "status": 461,
+          "field": "form-data",
+          "owned_when": ["header:content-type"],
+          "summary": "Every non-file field must travel as one JSON object in a single multipart part named form-data, with pan_card, aadhar_front and aadhar_back as their own file parts.",
+          "detail": "This endpoint is multipart/form-data, not one form field per parameter, and it is the only endpoint in the bundle that is. A request sent as JSON, or with the non-file fields as separate form fields, is refused with this status. Please let your HTTP client set the Content-Type itself so that it generates the boundary.",
+          "since": "2026-09-09"
+        }
+      ]
+    }
+  }
+}

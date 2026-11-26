@@ -1,0 +1,25 @@
+From: integration@partner.example
+Message-ID: <example_thread@partner.example>
+Subject: PAN Advanced API not working on UAT
+
+Hi Team,
+
+We are trying to integrate the PAN Advanced API on UAT but keep getting an error.
+Here is the request we are sending:
+
+curl --location --request GET 'https://staging.eko.in/ekoapi/v3/tools/kyc/pan-advanced' \
+--header 'developer_key: a1b2c3d4e5f60718293a4b5c6d7e8f90' \
+--header 'secret-key: wrong-secret-value' \
+--data '{
+  "initiator_id": "9000000000",
+  "user_code": "12345678",
+  "pan": "ABCDE1234F",
+  "name": "Rajesh Kumar"
+}'
+
+The response we get is 404 Not Found.
+
+Please help urgently, this is blocking our go-live.
+
+Regards,
+Partner Integration Team

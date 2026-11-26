@@ -1,0 +1,146 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "INVALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "a81d427f01c4694c",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "CONFIGURATION",
+      "category": "URL",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "staging.eko.in",
+      "explanation": "The request is being sent to the host api.eko.in, which is not the staging host.",
+      "field": "host",
+      "issue_code": "WRONG_HOST",
+      "provided_value": "api.eko.in",
+      "rule_id": "URL.HOST",
+      "solution": "Please send the request to staging.eko.in.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "URL",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "25004",
+      "explanation": "The request URL uses port 443 instead of 25004.",
+      "field": "port",
+      "issue_code": "WRONG_PORT",
+      "provided_value": "443",
+      "rule_id": "URL.PORT",
+      "solution": "Please call staging.eko.in:25004 — for example https://staging.eko.in:25004/ekoapi/v3/<endpoint>.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "METHOD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "POST",
+      "explanation": "The endpoint expects POST, but the request is using GET.",
+      "field": "http_method",
+      "issue_code": "WRONG_HTTP_METHOD",
+      "provided_value": "GET",
+      "rule_id": "METHOD.MATCH",
+      "solution": "Please change the request method to POST.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "CONFIGURATION",
+      "category": "AUTH",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "20810200",
+      "explanation": "The user code being used is incorrect.",
+      "field": "user_code",
+      "issue_code": "WRONG_USER_CODE",
+      "provided_value": "12345678",
+      "rule_id": "AUTH.USER_CODE",
+      "solution": "Please use the staging user code 20810200.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "DOCUMENTATION",
+      "category": "HEADER",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "application/json",
+      "explanation": "The Content-Type header was not present in the request.",
+      "field": "content-type",
+      "issue_code": "MISSING_HEADER",
+      "provided_value": null,
+      "rule_id": "HEADER.CONTENT_TYPE",
+      "solution": "Please send Content-Type: application/json (it also accepts application/x-www-form-urlencoded).",
+      "status": "MISSING"
+    }
+  ],
+  "missing_information": [
+    "content-type: not provided in the thread or any attachment"
+  ],
+  "rules_version": "1"
+}

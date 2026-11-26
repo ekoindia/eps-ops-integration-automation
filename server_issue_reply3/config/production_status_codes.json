@@ -1,0 +1,68 @@
+{
+  "_source": "docs/API_Integration_Guide.txt -- the Production API Integration Guide (AePS, DMT, BBPS), transcribed by hand. THAT FILE WAS DELETED ON 2026-09-21 when the published bundle became the single source of truth. The codes remain correct and remain in use; what went is the document anybody could open to check them. Registered as `production_transaction_status_codes` in config/business_rules.json, which is where the provenance now lives and which marks this as a fact to push upstream.",
+  "_why": "These codes are NOT in the published EPS documentation bundle, which carries only ten transaction codes. Without this table the engine reports the raw number and whatever message the partner pasted, at UNCONFIRMED, and can never corroborate a proven cause. They are the most common production symptoms in the support corpus: 461 (device/RD service) is the fourth largest cluster, and 1297/346 are the onboarding and activation states behind most 'nothing works' tickets.  Since the endpoint-scoped response data landed, seven of these (97, 319, 346, 461, 1259, 1297, 1714) are also documented by the bundle on *specific* endpoints, and the endpoint's own meaning wins there -- see `rules/response._documented`. They stay because this table is the fallback for every endpoint the bundle does not scope them on: 461 on `activate-aeps-fingpay`, 1295 anywhere at all. Code 0 was removed: it duplicated the global published table exactly, which is the only kind of entry here that is truly dead.",
+  "_authority": "BUSINESS_RULE -- the Integration Guide is Eko's own document but is not a published doc page we can link a partner to, so a finding built on it says so rather than citing a URL.",
+  "codes": [
+    {
+      "code": 97,
+      "scope": "transaction",
+      "meaning": "Please provide the value of the field -- a required field is missing or, for AePS, the Aadhaar number is not RSA-encrypted as Appendix A requires.",
+      "fields": [
+        "initiator_id",
+        "user_code"
+      ]
+    },
+    {
+      "code": 319,
+      "scope": "transaction",
+      "meaning": "Invalid Sender/Initiator -- the initiator_id does not exist in the system.",
+      "fields": [
+        "initiator_id"
+      ]
+    },
+    {
+      "code": 346,
+      "scope": "transaction",
+      "meaning": "Agent not allowed to this transaction -- the service is not activated for this agent."
+    },
+    {
+      "code": 461,
+      "scope": "transaction",
+      "meaning": "Failed! Please try after some time -- a generic failure. Read invalid_params and data.reason in the response: they name the actual field, and without them this code says nothing specific.",
+      "cause_in_response": true
+    },
+    {
+      "code": 1259,
+      "scope": "transaction",
+      "meaning": "AePS Registration Successful -- the agent is now activated for AePS.",
+      "informational": true,
+      "partner_note": "The AePS service has been activated for this agent successfully."
+    },
+    {
+      "code": 1295,
+      "scope": "transaction",
+      "meaning": "This service already exist for the user code -- the agent is already activated for this service. Not a fault to fix: read data.service_status_desc, which reports 'Activated'.",
+      "informational": true,
+      "partner_note": "Please note that the AePS Fingpay service for this agent is already active, so it does not need to be activated again."
+    },
+    {
+      "code": 1297,
+      "scope": "transaction",
+      "meaning": "This user does not exist -- the user_code has not been onboarded on this network.",
+      "fields": [
+        "user_code"
+      ]
+    },
+    {
+      "code": 1714,
+      "scope": "transaction",
+      "meaning": "KYC Fail -- read data.reason. 'Authentication Failed. Invalid Biometric data.' points at the PID block, most often a missing or wrong wadh attribute.",
+      "fields": [
+        "piddata"
+      ]
+    }
+  ],
+  "_informational": "informational=true means the code reports state, not a fault to fix. 1295 is the case that forced the flag: the engine compared it against 0 and told a partner their already-active service had failed. Such a code is reported as a statement near the top of the reply and never as a numbered correction.",
+  "_partner_note": "partner_note is the sentence sent to the partner. `meaning` is for whoever reads the diagnosis and carries operator detail ('read data.service_status_desc') that has no place in a support reply. Without the split, the config file's own wording went into a draft.",
+  "_cause_in_response": "cause_in_response=true means the code is generic and the real cause is inside the response body. A partner's HTTP client mapped responses into a fixed schema and dropped invalid_params before logging it, so for six days neither they nor we saw the field the API was naming on every attempt. Where the key is absent and no rule found a cause, the reply asks for the RAW response body -- not 'the full response', which they believed they had already sent."
+}

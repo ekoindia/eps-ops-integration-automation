@@ -1,0 +1,14 @@
+From: legal@partner.example
+Message-ID: <ledger_request_no_api_call@partner.example>
+Subject: Cyber Complaint Received on payout done from our EKO wallet
+
+Dear Team,
+
+We have received a cyber complaint regarding a payout made from our Eko wallet
+last month. The complainant has asked for a statement.
+
+Kindly share the ledger for the period and confirm the user code on record so
+that we can respond to the authorities.
+
+Regards,
+Compliance

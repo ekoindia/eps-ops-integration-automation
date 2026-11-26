@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  A LaunchAgent, which is the macOS-native scheduler and the better fit for a
+  laptop than cron for one reason: launchd runs a job it MISSED while the
+  machine was asleep; cron simply skips it. On a Mac that closes overnight,
+  cron loses most of a 24x7 schedule and says nothing about it.
+
+  24x7, every 90 minutes -- 16 runs a day, listed explicitly below because
+  launchd has no interval-with-offset either. Same slots as
+  deploy/local.crontab:
+
+    00:07  01:37  03:07  04:37  06:07  07:37  09:07  10:37
+    12:07  13:37  15:07  16:37  18:07  19:37  21:07  22:37
+
+  :07 and :37 rather than :00 and :30 because server_creds_share's rack cron
+  owns :00/:15/:30/:45 between 09:00 and 19:00, and the two share the
+  eps.support mailbox and the single 3scale admin account.
+
+  HEADED=0 so a developer-key lookup, which starts Chromium through
+  server_creds_share, cannot open a window on the desktop.
+
+  Install:  cp deploy/com.eko.issuereply3.plist ~/Library/LaunchAgents/
+            launchctl load ~/Library/LaunchAgents/com.eko.issuereply3.plist
+  Trigger:  launchctl start com.eko.issuereply3
+  Stop:     launchctl unload ~/Library/LaunchAgents/com.eko.issuereply3.plist
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.eko.issuereply3</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>./scripts/cron_run.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/souryagupta/Desktop/RedHat_automation/redhat-api-automation/server_issue_reply3</string>
+
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>HEADED</key>
+    <string>0</string>
+  </dict>
+
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>0</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>1</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>3</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>4</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>7</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>9</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>12</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>13</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>15</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>16</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>18</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>19</integer><key>Minute</key><integer>37</integer></dict>
+    <dict><key>Hour</key><integer>21</integer><key>Minute</key><integer>7</integer></dict>
+    <dict><key>Hour</key><integer>22</integer><key>Minute</key><integer>37</integer></dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/Users/souryagupta/Desktop/RedHat_automation/redhat-api-automation/server_issue_reply3/data/logs/launchd.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/souryagupta/Desktop/RedHat_automation/redhat-api-automation/server_issue_reply3/data/logs/launchd.log</string>
+</dict>
+</plist>

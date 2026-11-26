@@ -1,0 +1,31 @@
+{
+  "asks": [],
+  "checks": [],
+  "degradations": [],
+  "diagnosis_id": "5de4f9bc9fe721aa",
+  "docs_version": "test-fixture-1",
+  "environment": "staging",
+  "issues": [
+    {
+      "authority": "CONFIGURATION",
+      "category": "ENGINE",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "test fixture",
+        "message_id": "msg-1",
+        "source": "EMAIL_BODY"
+      },
+      "expected_value": "STAGING",
+      "explanation": "This request is against production, but it was checked against the staging configuration (request host is a production host).",
+      "field": "environment",
+      "issue_code": "OUT_OF_SCOPE_ENVIRONMENT",
+      "provided_value": "PRODUCTION",
+      "rule_id": "ENGINE.ENVIRONMENT_SCOPE",
+      "solution": "This ticket needs a human reviewer; no automated reply was drafted.",
+      "status": "NOT_APPLICABLE"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}

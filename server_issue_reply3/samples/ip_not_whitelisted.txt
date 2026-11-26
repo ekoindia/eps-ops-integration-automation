@@ -1,0 +1,24 @@
+From: rahul@coinbridge.example
+Message-ID: <ip_not_whitelisted@partner.example>
+Subject: Production API returning Forbidden since this morning _COINBRIDGE SOLUTIONS_37659001
+
+Hi Support,
+
+Our production calls started failing this morning. Nothing changed at our end.
+
+curl --location 'https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced' \
+--header 'Content-Type: application/json' \
+--header 'developer_key: 0000111122223333444455556666aaaa' \
+--header 'secret-key: bm90YXJlYWxzaWduYXR1cmU=' \
+--header 'secret-key-timestamp: 1756700000000' \
+--data '{"initiator_id":"7042769383","pan_number":"ABCDE1234F"}'
+
+We get this back:
+
+<html><head><title>JBossWeb/2.0.1.GA - Error report</title></head>
+<body><h1>HTTP Status 403 - Forbidden</h1><p>Access to the specified resource has been forbidden.</p></body></html>
+
+Eko Code: 37659001
+
+Regards,
+Ops

@@ -1,0 +1,141 @@
+{
+  "_comment": [
+    "Retired EPS paths, so a partner still calling one is diagnosed instead of being told",
+    "we cannot place their endpoint.",
+    "",
+    "WHY THIS FILE EXISTS. `docs/API_Integration_Guide.txt` carried a `previous_path` for 27",
+    "endpoints and was deleted on 2026-09-21. The published bundle has no previous-path,",
+    "deprecation or alias concept at all -- searched for `deprecat`, `alias`, `legacy` and",
+    "`old_path`, zero hits -- so that knowledge had nowhere to go. Without it an old URL",
+    "resolves to nothing, and resolving to nothing silently disables the method check and",
+    "every payload check with it: the partner gets a far weaker reply than a partner on the",
+    "current path, for a reason nothing in the output explains.",
+    "",
+    "THERE ARE THREE GENERATIONS OF NAMING, not two. The Guide's `previous_path` (under",
+    "`/tools/kyc/touras/`), the Guide's own current path, and the bundle's path -- and the",
+    "last two frequently disagree. Both of the older two are aliased to the bundle's.",
+    "",
+    "WHAT AN ALIAS DOES AND DOES NOT DO. It is consulted only by",
+    "`EndpointRegistry.resolve_path`, and only after an exact, case-insensitive and template",
+    "match have all failed, so it can never shadow a documented path. It makes the endpoint",
+    "contract available for diagnosis. It does NOT assert that the old path is dead: nothing",
+    "here establishes whether these still route, so no rule tells a partner their path is",
+    "wrong on the strength of this file.",
+    "",
+    "INERT UNTIL `reviewed: true`, entry by entry -- the same gate",
+    "`config/field_expectations.json` uses, and for the same reason. A wrong alias diagnoses",
+    "a request against the wrong contract and answers confidently about an API the partner",
+    "never called, which is a failure this project has already recorded once."
+  ],
+  "aliases": [
+    {
+      "from": "/tools/kyc/touras/check-email",
+      "to": "/tools/kyc/touras/check-email",
+      "reviewed": false,
+      "why": "already the bundle's own path; listed only to record that the Guide named it"
+    },
+    {
+      "from": "/tools/kyc/check-email",
+      "to": "/tools/kyc/touras/check-email",
+      "reviewed": true,
+      "why": "identical last segment, differs only by the /touras/ prefix"
+    },
+    {
+      "from": "/tools/kyc/din-verification",
+      "to": "/tools/kyc/touras/din-verification",
+      "reviewed": true,
+      "why": "identical last segment, differs only by the /touras/ prefix"
+    },
+    {
+      "from": "/tools/kyc/e-challan",
+      "to": "/tools/kyc/touras/e-challan",
+      "reviewed": true,
+      "why": "identical last segment, differs only by the /touras/ prefix"
+    },
+    {
+      "from": "/tools/kyc/fetch-fssai",
+      "to": "/tools/kyc/touras/fetch-fssai",
+      "reviewed": true,
+      "why": "identical last segment, differs only by the /touras/ prefix"
+    },
+    {
+      "from": "/tools/kyc/itr-compliance",
+      "to": "/tools/kyc/touras/itr-compliance",
+      "reviewed": true,
+      "why": "identical last segment, differs only by the /touras/ prefix"
+    },
+    {
+      "from": "/tools/kyc/touras/bank-acc-verify-pennyless",
+      "to": "/tools/kyc/bank-acc-verify-pennyless",
+      "reviewed": true,
+      "why": "identical last segment, the prefix moved the other way"
+    },
+    {
+      "from": "/tools/kyc/touras/pan-verification",
+      "to": "/tools/kyc/fetch-pan",
+      "reviewed": true,
+      "why": "the Guide recorded this rename itself (previous_path -> path), and the bundle carries fetch-pan"
+    },
+    {
+      "from": "/tools/kyc/cin-verification",
+      "to": "/tools/kyc/cin",
+      "reviewed": true,
+      "why": "endpoint name identical in both documents: 'CIN Verification'"
+    },
+    {
+      "from": "/tools/kyc/drivinglicense-verification",
+      "to": "/tools/kyc/driving-license",
+      "reviewed": true,
+      "why": "Guide 'Driving License' / bundle 'Driving License Verification'; no other DL endpoint exists"
+    },
+    {
+      "from": "/tools/kyc/rc-verification",
+      "to": "/tools/kyc/vehicle-rc",
+      "reviewed": true,
+      "why": "Guide 'RC Verification' / bundle 'Vehicle & RC Verification'; no other RC endpoint exists"
+    },
+    {
+      "from": "/tools/kyc/voterid-fetch",
+      "to": "/tools/kyc/voter-id",
+      "reviewed": true,
+      "why": "Guide 'Voter ID' / bundle 'Voter ID Verification'; no other voter endpoint exists"
+    },
+    {
+      "from": "/tools/kyc/fetch-passport",
+      "to": "/tools/kyc/passport",
+      "reviewed": false,
+      "why": "NOT a confident rename. Guide 'Fetch Passport' against bundle 'Passport Application Validation' -- fetching a passport's details and validating an application are plausibly different calls, and the Guide marked this one `not_working`. Needs somebody who knows the product."
+    },
+    {
+      "from": "/tools/kyc/pan-comprehensive",
+      "to": "/tools/kyc/pan-advanced",
+      "reviewed": false,
+      "why": "NOT a confident rename. The bundle carries fetch-pan, pan-lite and pan-advanced; which of them 'PAN Comprehensive' became is a guess, and guessing wrong diagnoses against the wrong parameter set."
+    },
+    {
+      "from": "/user/services/user_code:{user_code}",
+      "to": "/user/account/services",
+      "reviewed": true,
+      "why": "The v1 Get User's Services path, user_code written into the path after 'user_code:'. Web Horizon called https://api.eko.in:25002/ekoicici/v1/user/services/user_code:<code>?initiator_id=... on 2026-10-19 (thread 1a1548c55fed795d) and got the documented reply of /user/account/services: response_type_id 1299, 'Status of services for this user', data.service_status_list. Unplaced, the thread was withheld for a person."
+    }
+  ],
+  "_absent_from_the_bundle": {
+    "_why": "Guide endpoints with no counterpart at all. Recorded so nobody re-derives the list, and so the MCP ask in config/business_rules.json has something to point at. Several were marked `not_working` by the Guide itself, which is the likeliest reason the published bundle omits them.",
+    "paths": [
+      "/tools/kyc/advance-gst",
+      "/tools/kyc/gst-basic",
+      "/tools/kyc/gst-by-pan",
+      "/tools/kyc/gst-with-filling",
+      "/tools/kyc/ckyc-download",
+      "/tools/kyc/doctor-verification",
+      "/tools/kyc/e-challan-advance",
+      "/tools/kyc/fetch-electricitybill",
+      "/tools/kyc/mobile-to-vpa",
+      "/tools/kyc/passbook",
+      "/tools/kyc/tan-fetch",
+      "/tools/kyc/verify-udyam-aadhaar",
+      "/tools/kyc/verify-udyog-aadhaar",
+      "/tools/kyc/bank-acc-verify-pennydrop"
+    ]
+  }
+}

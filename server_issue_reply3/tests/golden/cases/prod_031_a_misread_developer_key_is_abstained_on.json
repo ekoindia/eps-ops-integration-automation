@@ -1,0 +1,82 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "INVALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "b9894c0e3d7e9b92",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "VERIFIED",
+      "category": "AUTH",
+      "confidence": "UNCONFIRMED",
+      "evidence_reference": {
+        "attachment_id": "a1",
+        "excerpt": "postman.png: POST https://api.eko.in:25002/ekoicici/v3/tools/kyc/pan-advanced",
+        "message_id": "m1",
+        "source": "ATTACHMENT_OCR"
+      },
+      "expected_value": null,
+      "explanation": "The developer key was read from a screenshot, and the value we read is not a well-formed developer key, so we could not check it.",
+      "field": "developer_key",
+      "issue_code": "MISSING_CREDENTIAL",
+      "provided_value": "aaaabbbbccccddddeeeeffff0000111",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "solution": "Please paste the developer key as text so we can verify it.",
+      "status": "UNCONFIRMED"
+    }
+  ],
+  "missing_information": [
+    "developer_key: could not be confirmed from available evidence"
+  ],
+  "rules_version": "1"
+}

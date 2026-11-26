@@ -1,0 +1,181 @@
+{
+  "_comment": [
+    "Every EPS fact whose only citation was `docs/API_Integration_Guide.txt`, which was",
+    "deleted on 2026-09-21 when the published bundle became the single source of truth.",
+    "",
+    "THIS FILE HOLDS NO VALUES THE ENGINE READS. It is a provenance register: the values",
+    "stay where they are used, and `tests/unit/test_business_rules.py` asserts that the two",
+    "agree, so neither can drift. Moving a module constant into a runtime file read would",
+    "buy nothing here and would push config loading into `app/diagnosis/`, which the import",
+    "boundary exists to keep out.",
+    "",
+    "What it does buy: one place to see every fact that is true, still stated to partners,",
+    "and no longer backed by a document anybody can open. Each entry says what established",
+    "it, and `mcp_ask` marks the ones that should be pushed upstream into",
+    "@ekoindia/eps-context-mcp so they stop needing this file at all.",
+    "",
+    "Every finding resting on one of these carries `BUSINESS_RULE`, never `DOCUMENTED`.",
+    "Citing the documentation for a value it does not contain would be a false citation --",
+    "the same rule `config/endpoint_field_values.json` already follows."
+  ],
+  "rules": [
+    {
+      "id": "aeps_ekyc_wadh",
+      "fact": "The AePS eKYC `wadh` is a fixed published constant, and the value is the answer to the failure rather than a disclosure.",
+      "value": "E0jzJ/P8UopUHAieZn8CKqS4WPMi5ZSYXgfnlfkWjrc=",
+      "lives_in": "app/diagnosis/rules/biometric.py::DOCUMENTED_WADH",
+      "established_by": "Integration Guide section 3.1 and the DMT guide's eKYC section -- AND, found 2026-09-22 by this register's own drift test, the published bundle carries it too, in the prose `description` of `aeps-fingpay-biometric-ekyc`: 'If you generate the PID block with your own code rather than the RD service default, set wadh=...'. So it was never Guide-only, and the comment in biometric.py saying so is wrong.",
+      "established_on": "2026-09-22",
+      "predates_the_deletion": true,
+      "mcp_ask": false,
+      "resolved": "2026-09-22: the rule stamps DOCUMENTATION. The value is on https://eps.eko.in/docs/aeps-fingpay-biometric-ekyc, which is what that authority means. The worry that the change was partner-visible did not hold: authority is stored with a finding and read by no template, so only the audit record and golden prod_022 moved.",
+      "in_bundle": "prose only -- apis[aeps-fingpay-biometric-ekyc].description"
+    },
+    {
+      "id": "multipart_json_part_name",
+      "fact": "The JSON half of a multipart request travels in a part named `form-data`.",
+      "value": "form-data",
+      "lives_in": "app/curlgen/builder.py::MULTIPART_JSON_PART",
+      "established_by": "The Integration Guide's own worked sample, `--form 'form-data={...}'`. The bundle says only that non-file fields travel as one JSON object in a single form-data part, and never names it. Without the name a corrected command cannot run.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "production_base_port",
+      "fact": "The production base URL carries port 25002; the bundle omits it.",
+      "value": "25002",
+      "lives_in": "app/config/settings.py (PRODUCTION_BASE_PORT default)",
+      "established_by": "All four Integration Guide title blocks and every sample cURL in it. `app/apidocs/topics.py::PORTLESS_IN_THE_BUNDLE` records the gap on the bundle side.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "staging_base_port",
+      "fact": "The UAT base URL carries port 25004; the bundle omits it.",
+      "value": "25004",
+      "lives_in": "app/config/settings.py (STAGING_BASE_PORT default)",
+      "established_by": "Same Integration Guide title blocks. Never documented on a linkable page, which is why `StagingFoundation.port_authority` has always been BUSINESS_RULE.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "production_accepts_form_encoded",
+      "fact": "Production accepts `application/x-www-form-urlencoded` as well as JSON.",
+      "value": null,
+      "lives_in": "app/config/environments.py::ProductionFoundation.accepted_content_types",
+      "established_by": "The Integration Guide's three 'Common request headers' sections: 'can use any of the both'. The bundle declares `application/json` required on 100 of 101 endpoints, so reading it alone would tell a partner the form-encoded body Eko's own guide taught them is wrong.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "staging_accepts_form_encoded",
+      "fact": "UAT accepts form-encoded too, but nothing documents it either way.",
+      "value": null,
+      "lives_in": "app/config/environments.py::StagingFoundation.accepted_content_types",
+      "established_by": "MEASURED, not read: `scripts/probe_staging.py --content-type form` against POST /tools/kyc/name-match and POST /tools/kyc/cin. This one no longer depends on the Guide at all.",
+      "established_on": "2026-09-06",
+      "predates_the_deletion": false,
+      "mcp_ask": false
+    },
+    {
+      "id": "user_code_not_a_production_credential",
+      "fact": "`user_code` is not a production credential -- it comes back from Onboard User, per network, so it is never compared against an expected value there.",
+      "value": null,
+      "lives_in": "app/config/environments.py::NotApplicableStrategy",
+      "established_by": "The Integration Guide states it outright. Load-bearing for the environment ladder too: `_ENVIRONMENT_PROVING` excludes `user_code` for this reason, so a wrong reading here would let a published value classify an environment.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "v1_and_v2_still_live_in_production",
+      "fact": "Production still serves v1 and v2, so a non-v3 path is advice and not a fault.",
+      "value": null,
+      "lives_in": "app/config/environments.py::ProductionFoundation.version_authority",
+      "established_by": "Observed in the real support corpus -- live traffic on `/ekoicici/v1/aeps/...` and `/ekoicici/v2/aeps/dailyKyc`. `UrlApiVersionRule` keys its softness on this authority, so relabelling it would turn the advice back into a confident fault.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "response_status_id_is_not_the_outcome",
+      "fact": "`response_status_id` may be 0, -1 or 1 across these APIs, and lookups often return -1 on success -- so it must not be read as the outcome.",
+      "value": null,
+      "lives_in": "app/diagnosis/rules/response.py, app/diagnosis/rules/sequence.py, app/diagnosis/rules/payload.py",
+      "established_by": "The Integration Guide is explicit: 'rely on status and the documented response_type_id to branch'. Reading it as the outcome called a successful lookup a failure. The bundle's own BBPS recipe now says the same thing in prose for Fetch Bill.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": false
+    },
+    {
+      "id": "residence_address_is_an_object",
+      "fact": "`residence_address` is an object, not the array the published docs once showed.",
+      "value": null,
+      "lives_in": "app/diagnosis/rules/commands.py::_SHAPED_PLACEHOLDER",
+      "established_by": "The Integration Guide's ISSUES section, which recorded it as a defect in the published documentation. Rendering it as a bare string hands the partner a body with the wrong JSON type for the one field the docs have already been corrected about once.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "production_transaction_status_codes",
+      "fact": "Eight production transaction codes the bundle's global table does not carry: 97, 319, 346, 461, 1259, 1295, 1297, 1714.",
+      "value": null,
+      "lives_in": "config/production_status_codes.json",
+      "established_by": "Transcribed by hand from the Production Integration Guide. Kept as its own file rather than folded in here: it is a structured code table with `scope`, `fields`, `informational` and `partner_note`, and one schema cannot serve both shapes without making one of them awkward.",
+      "established_on": null,
+      "predates_the_deletion": true,
+      "mcp_ask": true
+    },
+    {
+      "id": "secret_key_validity_window",
+      "fact": "A secret-key-timestamp, and the secret-key signed from it, is accepted for two minutes; after that the request is refused. The window is measured against the server's own clock, which a pasted response `Date:` header records.",
+      "value": 120000,
+      "lives_in": "app/signing/eps.py::SIGNATURE_VALIDITY_MS",
+      "established_by": "The backend team, relayed by the owner on 2026-10-08 ('in 2 min our timestamp and secret key get expired'). The bundle says only that the timestamp 'must match server time' and names no window.",
+      "established_on": "2026-10-08",
+      "predates_the_deletion": false,
+      "mcp_ask": true
+    },
+    {
+      "id": "pan_advanced_field_name",
+      "fact": "pan-advanced reads the PAN from a body field named pan_number; the published page names it pan, and a request carrying pan is answered pan_missing.",
+      "value": "pan_number",
+      "lives_in": "app/apidocs/renamed_fields.py::PAN_ADVANCED_PAN_FIELD",
+      "established_by": "Tested against UAT and production on 2026-09-24 (memory eps-pan-advanced-field-is-pan-number). Was a composer house fact until the owner ruled on 2026-10-11 that Claude answers only from the MCP; moved here so the rule engine and the sample cURL carry it deterministically.",
+      "established_on": "2026-10-11",
+      "predates_the_deletion": false,
+      "mcp_ask": true,
+      "resolved": "",
+      "in_bundle": "no -- the bundle documents pan"
+    },
+    {
+      "id": "uat_2137_pattern_number",
+      "fact": "On UAT, response type 2137 'Suspicious Response Received' (after about 30 s) is returned for pattern mobile numbers such as 9123456789 or 9876543210, the documentation's own example included.",
+      "value": 2137,
+      "lives_in": "app/diagnosis/rules/response.py::UAT_PATTERN_NUMBER_STATUS",
+      "established_by": "Tested on UAT 2026-09-26: sequential and repeated-digit numbers got 2137, random numbers a normal response. Was a composer house fact until 2026-10-11 (owner: Claude answers only from the MCP).",
+      "established_on": "2026-10-11",
+      "predates_the_deletion": false,
+      "mcp_ask": true,
+      "resolved": "",
+      "in_bundle": "no"
+    },
+    {
+      "id": "fino_dmt_wadh",
+      "fact": "Fino DMT sender eKYC needs its own wadh in the PID options; the AePS value fails there with 2135 'EKYC Verification failed'.",
+      "value": "18f4CEiXeXcfGXvgWA/blxD+w2pw7hfQPY45JMytkPw=",
+      "lives_in": "app/diagnosis/rules/biometric.py::FINO_DMT_WADH",
+      "established_by": "Confirmed working with a partner on 2026-09-25 (memory fino-dmt-wadh-differs-from-docs). The dmt-fino-sender-ekyc page says only 'include the wadh value', naming none. Was a composer house fact until 2026-10-11 (owner: Claude answers only from the MCP).",
+      "established_on": "2026-10-11",
+      "predates_the_deletion": false,
+      "mcp_ask": true,
+      "resolved": "",
+      "in_bundle": "no -- the page names no value"
+    }
+  ]
+}

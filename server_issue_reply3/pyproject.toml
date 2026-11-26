@@ -1,0 +1,30 @@
+[project]
+name = "eps-issue-diagnosis"
+version = "0.1.0"
+description = "Deterministic diagnosis of partner EPS API issues, with human-reviewed email drafts"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+# Only for reading per-partner credentials out of `ekodb_icici`, behind two SSH
+# hops. Deliberately optional: `dependencies` stays empty so the deterministic
+# core -- every rule, every golden case, all 678 tests -- installs and runs with
+# nothing but the standard library. `app/partners/transport.py` imports both
+# inside the function, so an install without this extra degrades to "could not
+# verify" rather than failing to start.
+partner-db = ["paramiko>=3.4", "PyMySQL>=1.1"]
+
+# The operator API the dashboard reads. Optional for the same reason
+# `partner-db` is: a box that only runs cron installs nothing new, and the
+# deterministic core -- every rule, every golden case, the whole suite --
+# still installs and runs with nothing but the standard library.
+# `httpx` is FastAPI's own test client transport, needed only to exercise it.
+api = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

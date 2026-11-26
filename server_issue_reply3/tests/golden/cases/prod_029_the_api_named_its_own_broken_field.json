@@ -1,0 +1,99 @@
+{
+  "asks": [],
+  "checks": [
+    {
+      "field": "auth_key",
+      "label": "auth key",
+      "rule_id": "AUTH.AUTH_KEY",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "developer_key",
+      "label": "developer key",
+      "rule_id": "AUTH.DEVELOPER_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "initiator_id",
+      "label": "initiator ID",
+      "rule_id": "AUTH.INITIATOR_ID",
+      "status": "VALID"
+    },
+    {
+      "field": "sandbox_credential",
+      "label": "environment of the credentials",
+      "rule_id": "AUTH.SANDBOX_CREDENTIAL",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key",
+      "label": "secret key",
+      "rule_id": "AUTH.SECRET_KEY",
+      "status": "VALID"
+    },
+    {
+      "field": "secret_key_timestamp",
+      "label": "secret key timestamp",
+      "rule_id": "AUTH.SECRET_KEY_TIMESTAMP",
+      "status": "VALID"
+    },
+    {
+      "field": "user_code",
+      "label": "user code",
+      "rule_id": "AUTH.USER_CODE",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "field": "partner",
+      "label": "partner identity",
+      "rule_id": "PARTNER.RESOLUTION",
+      "status": "VALID"
+    }
+  ],
+  "degradations": [],
+  "diagnosis_id": "006ebec028e6ee8f",
+  "docs_version": "test-fixture-1",
+  "environment": "production",
+  "issues": [
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "PAYLOAD",
+      "confidence": "CONFIRMED",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": null,
+      "explanation": "The API rejected pan and said so in the response: \"The pan format is invalid.\".",
+      "field": "pan",
+      "issue_code": "API_REPORTED_INVALID_PARAM",
+      "provided_value": "ABCDE1234F",
+      "rule_id": "PAYLOAD.API_REJECTED_FIELD",
+      "solution": "Please correct pan and retry. The response's invalid_params field names it directly.",
+      "status": "INVALID"
+    },
+    {
+      "authority": "BUSINESS_RULE",
+      "category": "RESPONSE",
+      "confidence": "LIKELY",
+      "evidence_reference": {
+        "attachment_id": null,
+        "excerpt": "not present in any message or attachment",
+        "message_id": null,
+        "source": "NOT_PROVIDED"
+      },
+      "expected_value": "0",
+      "explanation": "The API responded with transaction status 461. Failed! Please try after some time -- a generic failure. Read invalid_params and data.reason in the response: they name the actual field, and without them this code says nothing specific.",
+      "field": "status",
+      "issue_code": "TRANSACTION_ERROR_STATUS",
+      "provided_value": "461",
+      "rule_id": "RESPONSE.TRANSACTION_STATUS",
+      "solution": "Please review the corrections above and retry; if the same status persists, share the full response so we can investigate.",
+      "status": "INVALID"
+    }
+  ],
+  "missing_information": [],
+  "rules_version": "1"
+}
