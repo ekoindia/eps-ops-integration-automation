@@ -1,0 +1,535 @@
+/* Facts are mono with tabular numerals: CSP codes, 3scale ids, thread ids,
+   timestamps, counts, attempt ratios, request ids, run output. Prose is sans. */
+
+.copyable {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  max-width: 100%;
+}
+
+.value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.valueLarge {
+  font-size: var(--fs-h2);
+}
+
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-1);
+  border: 1px solid transparent;
+  border-radius: var(--r-chip);
+  background: transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  flex: none;
+  transition: color var(--motion), background var(--motion);
+}
+
+.copyButton:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.copied {
+  color: var(--good-fg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.timestamp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.timestampMuted {
+  color: var(--ink-mute);
+}
+
+/* Run output and last_error: hundreds of characters of prose written for an
+   engineer, wrapped, never truncated to a table cell. */
+.monoBlock {
+  margin: 0;
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.monoBlockTight {
+  font-size: var(--fs-label);
+  line-height: 1.6;
+}
+
+.disclosure {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  cursor: pointer;
+}
+
+.disclosure:hover {
+  color: var(--ink);
+}
+
+/* Progress: rank / 8. rank === -1 renders no bar at all — a request off the happy
+   path has no position on it, and a 0% bar would claim it does. */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.track {
+  position: relative;
+  width: var(--s-7);
+  height: var(--s-1);
+  border-radius: var(--r-chip);
+  background: var(--surface-2);
+  overflow: hidden;
+  flex: none;
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--r-chip);
+}
+
+.fillGood {
+  background: var(--good-fg);
+}
+
+.fillWarn {
+  background: var(--warn-fg);
+}
+
+.fillBad {
+  background: var(--bad-fg);
+}
+
+.fillInfo {
+  background: var(--info-fg);
+}
+
+.fillNeutral {
+  background: var(--neutral-line);
+}
+
+.progressText {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-label);
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+/* Gate chips: on = good fill, off = neutral outline. An engineer glancing at this
+   must be able to tell instantly whether this box can mail a partner. */
+.gate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-chip);
+  border: 1px solid var(--neutral-line);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+.gateOn {
+  background: var(--good-soft);
+  border-color: var(--good-line);
+  color: var(--good-fg);
+}
+
+.gateDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ figures
+
+   A figure is a count with a label: the needs-attention hero, the four reply
+   buckets, "completed in 24h", "endpoints known". Two sizes and no more.
+
+   `--fs-display` is the hero size and is reserved for a number somebody is meant
+   to act on. `--fs-h2` is everything else. There is deliberately no third size
+   for a relative time: at 40px "5 hours ago" cannot fit a phone-width card and
+   pushes the page sideways, so a time renders at the smaller size like any other
+   figure rather than getting a size of its own. */
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.figureValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color var(--motion);
+}
+
+.figureDisplay {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+}
+
+/* Zero is a result, not a blank. On a backlog tile it is the GOOD answer, which is
+   why muting is the caller's decision and not derived from the value here. */
+.figureMuted {
+  color: var(--ink-mute);
+}
+
+.figureGood {
+  color: var(--good-fg);
+}
+
+.figureWarn {
+  color: var(--warn-fg);
+}
+
+.figureBad {
+  color: var(--bad-fg);
+}
+
+.figureInfo {
+  color: var(--info-fg);
+}
+
+.figureNeutral {
+  color: var(--ink-mute);
+}
+
+.breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+.figureHint {
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+/* --------------------------------------------------------------- stacked bar
+
+   The shape of a distribution in one line, above the list that enumerates it.
+   Sibling of .progress above: same track, same family colours, many segments
+   instead of one fill. */
+
+.bar {
+  display: flex;
+  width: 100%;
+  height: var(--s-3);
+  border-radius: var(--r-chip);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.barSeg {
+  height: 100%;
+}
+
+.barSegGood {
+  background: var(--good-fg);
+}
+
+.barSegWarn {
+  background: var(--warn-fg);
+}
+
+.barSegBad {
+  background: var(--bad-fg);
+}
+
+.barSegInfo {
+  background: var(--info-fg);
+}
+
+/* Quiet, but present. --neutral-line is a border colour: against the track it renders
+   a neutral segment as though nothing were there, and on the reply ledger the neutral
+   bucket is routinely the LARGEST one. The two bars used to disagree about this and
+   the darker value is the one that reads correctly on both. */
+.barSegNeutral {
+  background: var(--ink-mute);
+}
+
+/* -------------------------------------------------------------- column chart
+
+   The same distribution as .bar, on a categorical axis instead of a total. Zero
+   columns stay: the axis is the set of stages, and a stage that is empty this week
+   is information. Its bar collapses to the baseline stub below. */
+
+.columns {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  width: 100%;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* The number sits directly above its own bar rather than in a row at a fixed
+   height, which left a "2" floating in space above a bar three pixels tall. Both
+   are positioned from --col-h, set inline by the component. */
+.columnValue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--col-h) * 0.86 + var(--s-1));
+  text-align: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-mute);
+}
+
+/* calc(var(--s-7) * 2) = 96px. Tall enough that a 1-of-12 column is still visible,
+   short enough that the card does not dominate a column of the board. */
+.columnTrack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: calc(var(--s-7) * 2);
+}
+
+/* 0.86, so the tallest bar still leaves headroom for its own number. */
+.columnBar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--col-h) * 0.86);
+  /* A zero column still draws this much, so the axis reads as a row of slots with
+     one of them empty rather than as a gap in the chart. */
+  min-height: var(--s-1);
+  border-radius: var(--r-ctrl) var(--r-ctrl) var(--r-chip) var(--r-chip);
+  overflow: hidden;
+}
+
+.columnBarEmpty {
+  background: var(--line-strong);
+}
+
+/* Off the happy path. currentColor keeps the stripes tied to the family rather than
+   introducing a sixth colour, and --ink-mute underneath is the one neutral that
+   survives both themes: --line-strong stripes are 1.29:1 against the fill and simply
+   are not there. */
+.columnBarHatched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--ink-mute) 0 2px,
+    transparent 2px 6px
+  );
+  opacity: 0.6;
+}
+
+.columnLabel {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  white-space: nowrap;
+}
+
+.colGood {
+  background: var(--good-fg);
+}
+
+.colWarn {
+  background: var(--warn-fg);
+}
+
+.colBad {
+  background: var(--bad-fg);
+}
+
+.colInfo {
+  background: var(--info-fg);
+}
+
+.colNeutral {
+  background: var(--ink-mute);
+}
+
+/* --------------------------------------------------------------------- gauge
+
+   One distribution as an arc. Same segments as .bar, same families, a number in
+   the middle instead of a list to the side. */
+
+.gauge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: calc(var(--s-7) * 4);
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+
+.gaugeSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gaugeTrack {
+  stroke: var(--surface-2);
+  stroke-width: var(--s-3);
+  stroke-linecap: round;
+}
+
+.gaugeArc {
+  stroke-width: var(--s-3);
+  /* butt, not round: rounded caps on adjacent segments overlap into a lozenge at
+     every join. The track's rounded ends carry the shape. */
+  stroke-linecap: butt;
+}
+
+.arcGood {
+  stroke: var(--good-fg);
+}
+
+.arcWarn {
+  stroke: var(--warn-fg);
+}
+
+.arcBad {
+  stroke: var(--bad-fg);
+}
+
+.arcInfo {
+  stroke: var(--info-fg);
+}
+
+.arcNeutral {
+  stroke: var(--ink-mute);
+}
+
+/* The one centred thing in a left-aligned interface: an arc has no other anchor. */
+.gaugeCentre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  text-align: center;
+  pointer-events: none;
+}
+
+.gaugeValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.gaugeLabel {
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-mute);
+  max-width: 16ch;
+}
+
+/* --------------------------------------------------------------- run output
+
+   Run output and the operator log: text written for a person to read, rendered
+   verbatim and scrolling inside its own box rather than stretching the page.
+   Secrets are scrubbed server-side before it ever arrives. */
+
+.output {
+  margin: 0;
+  padding: var(--s-3);
+  max-height: calc(var(--s-7) * 8);
+  overflow: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lineOk {
+  color: var(--good-fg);
+}
+
+.lineBad {
+  color: var(--bad-fg);
+}
+
+.lineQuiet {
+  color: var(--ink-mute);
+}

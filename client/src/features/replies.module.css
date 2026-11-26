@@ -1,0 +1,310 @@
+/* The shared vocabulary of the three reply screens and the two features they lift out
+   of what used to be one 700-line screen: /replies (the report), /replies/log (the
+   decision table) and /replies/waiting (the queue), plus ReasonLedger and ThreadSheet.
+
+   One stylesheet with five consumers, deliberately, on the same reasoning as
+   components/Facts.module.css: a ledger code, a thread id and a `detail` blob read the
+   same wherever they appear, and five near-identical copies of those rules is exactly
+   the duplication the primitive extraction removed.
+   
+   Every colour, radius and space is a token from design/eko-factory.css; check:tokens
+   fails the build on a literal. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.sentence {
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+.kickerRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.ledger {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* A frequency ranking, not a sequence — so no step numbers, and the divider is the
+   only structure. */
+.ledgerRow {
+  display: grid;
+  grid-template-columns: minmax(0, var(--s-7)) minmax(0, 1fr);
+  gap: var(--s-2) var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+}
+
+.ledgerRow:last-child {
+  border-bottom: 0;
+}
+
+.ledgerCount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  text-align: right;
+  color: var(--ink);
+}
+
+/* Historical rows are past tense, not work. They stay legible and stop competing. */
+.ledgerCountPast {
+  color: var(--ink-mute);
+}
+
+.ledgerBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.ledgerSentence {
+  color: var(--ink);
+  max-width: 74ch;
+}
+
+.ledgerSentencePast {
+  color: var(--ink-soft);
+}
+
+.ledgerMeta {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.ledgerCode {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  letter-spacing: var(--label-tracking);
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ decision log */
+
+.filters {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  /* Both are needed. A flex item defaults to min-width:auto, and a <select> takes its
+     intrinsic width from its widest <option> -- here a 30-character outcome code -- so
+     without these the filter row pushed the whole page sideways on a phone. */
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.select {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  min-width: 0;
+  max-width: 100%;
+  /* An option longer than the control is truncated rather than widening it. */
+  text-overflow: ellipsis;
+}
+
+.table {
+  width: 100%;
+  /* `.scroll-x` around this only scrolls if the table declines to shrink. Without a
+     floor the columns collapse to one word per line on a phone, which is unreadable
+     while looking, technically, like a table. */
+  min-width: 60rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Fixed proportions, because the browser's own guess gives the detail column three
+   characters and the outcome chip half the width.
+   The first two need real room: an IST timestamp is 17 characters and a thread id is
+   16, both nowrap, so an under-wide first column silently clips a digit off the id
+   beside it — which for an identifier somebody pastes into a search is worse than
+   wrapping would have been. */
+.table col:nth-child(1) {
+  width: 15%;
+}
+
+.table col:nth-child(2) {
+  width: 16%;
+}
+
+.table col:nth-child(3) {
+  width: 13%;
+}
+
+.table col:nth-child(4) {
+  width: 31%;
+}
+
+.table col:nth-child(5) {
+  width: 25%;
+}
+
+.table th {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+/* Thread and diagnosis ids are hex strings a person pastes into a search, never URLs. */
+.idCell {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.reasonCell {
+  min-width: 22ch;
+}
+
+.reasonSentence {
+  color: var(--ink-soft);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.detailCell {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+}
+
+/* In the table only. Clamped to three lines because the untruncated value is machine
+   text hundreds of characters long, and a row that tall buries the next twenty. The
+   whole value is in the thread sheet, one click away. */
+.detailClamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowButton {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--brand-strong);
+  cursor: pointer;
+  text-align: left;
+}
+
+.rowButton:hover {
+  text-decoration: underline;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.pagerText {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+/* --------------------------------------------------------------- thread detail */
+
+.threadSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.threadRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+}
+
+.threadRowHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.hint {
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+/* The partner's subject line: the first thing a person reads to recognise a thread. */
+.threadSubject {
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.factRow {
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+/* ------------------------------------------------------------------- run panel */
+
+@media (max-width: 980px) {
+  }
+
+/* "Was this reply right?" on a sent reply (owner, 2026-10-07). */
+.reviewRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+}

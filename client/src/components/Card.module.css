@@ -1,0 +1,142 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  position: relative;
+  padding: var(--s-4);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  box-shadow: var(--e1);
+  min-width: 0;
+}
+
+/* The agent-run card pattern: a 3px coloured left edge carrying the status family.
+   The edge is how a scanning eye finds the one bad row in a list of twenty. */
+.edged {
+  padding-left: calc(var(--s-4) + var(--s-1));
+}
+
+.edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-top-left-radius: var(--r-card);
+  border-bottom-left-radius: var(--r-card);
+}
+
+.edgeGood {
+  background: var(--good-fg);
+}
+
+.edgeWarn {
+  background: var(--warn-fg);
+}
+
+.edgeBad {
+  background: var(--bad-fg);
+}
+
+.edgeInfo {
+  background: var(--info-fg);
+}
+
+.edgeNeutral {
+  background: var(--neutral-line);
+}
+
+/* ---------- Filled cards -------------------------------------------------
+
+   Two tones, and the whole trick is that each one re-points the ink and line
+   tokens its children already read. Kicker, Figure, Timestamp and a quiet
+   Button need no "on dark" variant; they keep asking for var(--ink-mute) and
+   get an answer that suits the tile they happen to be sitting on.
+
+   What is deliberately NOT re-pointed here is --brand and --brand-strong. A
+   custom property redefined on an element also applies to that element's own
+   declarations, so `background: var(--brand-strong)` on a card that redefines
+   --brand-strong would paint itself with the new value. The two things that
+   actually need it -- the focus ring and links -- are handled by the scoped
+   rules at the bottom instead, which is more precise anyway.                */
+
+.toneAccent {
+  --tile-fill: var(--brand-strong);
+  --tile-ink: var(--surface);
+  /* No muted tier. --brand-strong against --surface is 4.69:1 light and 4.60:1
+     dark -- it passes AA in both themes only because --surface flips with the
+     theme, and it passes with nothing to spare. Dimming the label toward the
+     fill by even 8% drops it to 4.16:1, so on this tile the hierarchy is
+     carried by size and weight rather than by a second colour. */
+  --tile-ink-mute: var(--surface);
+}
+
+.toneInk {
+  --tile-fill: var(--inverse-surface);
+  --tile-ink: var(--inverse-ink);
+  --tile-ink-mute: var(--inverse-ink-mute);
+}
+
+.toneAccent,
+.toneInk {
+  background: var(--tile-fill);
+  color: var(--tile-ink);
+  border-color: color-mix(in srgb, var(--tile-ink) 22%, transparent);
+
+  --ink: var(--tile-ink);
+  --ink-soft: var(--tile-ink);
+  --ink-mute: var(--tile-ink-mute);
+  --line: color-mix(in srgb, var(--tile-ink) 24%, transparent);
+  --line-strong: color-mix(in srgb, var(--tile-ink) 34%, transparent);
+  --surface-2: color-mix(in srgb, var(--tile-ink) 16%, transparent);
+}
+
+/* The global ring is 2px of --brand, which is 1.40:1 against the accent fill and
+   simply disappears. The tile's own foreground is the one colour guaranteed to
+   read against it. */
+.toneAccent :focus-visible,
+.toneInk :focus-visible {
+  outline-color: var(--tile-ink);
+}
+
+/* app.css colours links with --brand-strong, which on the accent tile is the
+   fill itself. */
+.toneAccent a,
+.toneInk a {
+  color: var(--tile-ink);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.headAction {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+/* A mono footer of facts. Codes, ids, counts — never prose. */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-label);
+  color: var(--ink-mute);
+}

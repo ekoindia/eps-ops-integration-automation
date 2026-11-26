@@ -1,0 +1,142 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.lead {
+  max-width: 76ch;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+/* The pipeline track. Wraps rather than scrolling — the rail is narrower than the
+   ten-stage happy path on a laptop screen, and a scrollbar here would hide the tail
+   of the sequence, which is the part worth reading. */
+.track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) 0;
+}
+
+.trackStep {
+  display: flex;
+  align-items: center;
+}
+
+.trackArrow {
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+  padding: 0 var(--s-2);
+}
+
+.trackCaption {
+  color: var(--ink-soft);
+  max-width: 76ch;
+}
+
+.offPath {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+
+.offPathChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.irreversibleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.irreversibleRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  align-items: flex-start;
+}
+
+.irreversibleRow p {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+.hint {
+  color: var(--ink-mute);
+  font-size: var(--fs-label);
+  margin: 0;
+}
+
+.pairRow {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: start;
+}
+
+.glossary {
+  display: grid;
+  gap: var(--s-3) var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 0;
+}
+
+.glossaryRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.glossaryRow dt {
+  margin: 0;
+}
+
+.glossaryRow dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.plainList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding-left: var(--s-4);
+  color: var(--ink-soft);
+}
+
+.plainList li::marker {
+  color: var(--ink-mute);
+}
+
+.phaseGrid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.phaseCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  align-items: flex-start;
+}
+
+.phaseCol p {
+  margin: 0;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,31 @@
+.periods {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+}
+
+.periodButton {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  padding: var(--s-1) var(--s-3);
+  border-radius: calc(var(--r-ctrl) - 3px);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.periodButton:hover {
+  color: var(--ink);
+}
+
+.periodButton[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--e1);
+}

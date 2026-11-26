@@ -1,0 +1,185 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.headline {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+/* The CSP code IS the partner's identity — there is no name anywhere in the API. */
+.code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.headlineActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.columns {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.fields {
+  display: grid;
+  gap: var(--s-3) var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.factRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.factValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.muted {
+  color: var(--ink-mute);
+}
+
+/* The timeline is an EVENT LOG with a rail, not a stepper. Stages are not monotonic:
+   KEY_HARVESTED -> FAILED -> KEY_HARVESTED and BLOCKED -> BLOCKED are both legal and
+   both appear, and a layout assuming forward-only progress renders nonsense. */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--s-5);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: var(--s-2);
+  top: var(--s-1);
+  bottom: var(--s-1);
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.event {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.eventDot {
+  position: absolute;
+  left: calc(-1 * var(--s-5) + var(--s-2) - 3px);
+  top: var(--s-1);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+}
+
+.eventDotGood {
+  border-color: var(--good-fg);
+}
+
+.eventDotWarn {
+  border-color: var(--warn-fg);
+}
+
+.eventDotBad {
+  border-color: var(--bad-fg);
+}
+
+.eventDotInfo {
+  border-color: var(--info-fg);
+}
+
+.eventDotNeutral {
+  border-color: var(--neutral-line);
+}
+
+.eventHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.arrow {
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+}
+
+/* The note is rendered as plain text. The vocabulary is open and includes strings
+   from older pipeline versions — never parse it, never map it to an icon set. */
+.eventNote {
+  color: var(--ink-soft);
+}
+
+.noAction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  border: 1px solid var(--bad-line);
+  border-radius: var(--r-card);
+  background: var(--bad-soft);
+  color: var(--bad-fg);
+}
+
+.whitelistTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.whitelistTable th {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  font-weight: 400;
+}
+
+.whitelistTable td {
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--ink-soft);
+  vertical-align: top;
+}
+
+.ipList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}

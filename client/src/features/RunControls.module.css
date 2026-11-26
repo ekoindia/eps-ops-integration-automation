@@ -1,0 +1,75 @@
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: flex-start;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+.elapsed {
+  color: var(--ink);
+}
+
+.gateList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* Run output. The line prefix is the ONE place parsing this text is acceptable,
+   because only the prefix is being read — never the message after it. */
+.output {
+  margin: 0;
+  padding: var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: 1.7;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 40vh;
+  overflow: auto;
+}
+
+.lineOk {
+  color: var(--good-fg);
+}
+
+.lineBad {
+  color: var(--bad-fg);
+}
+
+.lineQuiet {
+  color: var(--ink-mute);
+}
+
+.sheetMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}

@@ -1,0 +1,128 @@
+/* App-level helpers only. Every colour, radius, shadow and spacing value here is a
+   token from design/eko-factory.css — nothing may be a literal. */
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: var(--brand-strong);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Wide content — tables, run output — scrolls inside its own container so the page
+   body never scrolls horizontally. */
+.scroll-x {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* A row of cards that reflows rather than squashing. Used by the board. */
+.grid {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+.stack-tight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+/* A link wrapping a whole card. The card is the affordance, so the link itself must not
+   underline or recolour its contents -- it only carries the navigation and the
+   accessible name. The hover treatment belongs to the card's own border. */
+.plain-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.plain-link:hover {
+  text-decoration: none;
+}
+
+.plain-link:hover > * {
+  border-color: var(--brand);
+}
+
+/* Wide tables become stacked rows on a phone (2026-10-07). A table opts in with
+   the `stacks` class and a `data-label` on every cell; the header row is kept
+   for screen readers and hidden visually. `table.stacks` outranks a module's
+   `.table` rule, so its min-width cannot force a sideways scroll here. */
+@media (max-width: 720px) {
+  table.stacks {
+    min-width: 0;
+    width: 100%;
+  }
+
+  table.stacks thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  table.stacks,
+  table.stacks tbody,
+  table.stacks tr {
+    display: block;
+  }
+
+  table.stacks tr {
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  table.stacks td {
+    display: grid;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: var(--s-1) 0;
+    border: none;
+    min-width: 0;
+  }
+
+  table.stacks td::before {
+    content: attr(data-label);
+    color: var(--ink-mute);
+    font-size: var(--fs-small);
+  }
+}

@@ -1,0 +1,107 @@
+.panel {
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-mute);
+}
+
+.elapsed {
+  color: var(--ink-soft);
+}
+
+.hint {
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+/* Why the controls above are refused. Visible text, never a tooltip and never a 403
+   the reader has to click into to discover. */
+.reason {
+  color: var(--warn-fg);
+  max-width: 78ch;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.input {
+  width: 100%;
+  max-width: 46ch;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  min-width: 0;
+}
+
+/* Run output and the operator log. Both are text written for a person to read, so they
+   are rendered verbatim and scroll inside their own box rather than stretching the page. */
+.output {
+  margin: 0;
+  padding: var(--s-3);
+  max-height: calc(var(--s-7) * 8);
+  overflow: auto;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.lineOk {
+  color: var(--good-fg);
+}
+
+.lineBad {
+  color: var(--bad-fg);
+}
+
+.lineQuiet {
+  color: var(--ink-mute);
+}
+
+.logHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.sheetMeta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-tracking);
+  color: var(--ink-mute);
+}
+
+.gateList {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  margin-top: var(--s-2);
+}

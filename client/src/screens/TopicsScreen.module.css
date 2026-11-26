@@ -1,0 +1,312 @@
+/* What partners write about. Tokens only; check:tokens fails on a literal colour.
+   One strong element -- the ranked list's bars -- and everything else quiet. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  max-width: 1280px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.titleCount {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ranking on the left, the chosen group on the right. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-5);
+  align-items: start;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ ranking */
+
+.ranking {
+  gap: var(--s-3);
+  padding: var(--s-5);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.groupRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "name count"
+    "track track"
+    "status status";
+  gap: var(--s-1) var(--s-3);
+  padding: var(--s-3);
+  margin: 0 calc(var(--s-3) * -1);
+  width: calc(100% + var(--s-3) * 2);
+  border: none;
+  border-radius: var(--r-ctrl);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.groupRow:hover {
+  background: var(--surface-2);
+}
+
+.groupRow[aria-pressed="true"] {
+  background: var(--brand-soft);
+}
+
+.groupName {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.groupCount {
+  grid-area: count;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.groupTrack {
+  grid-area: track;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.groupRow[aria-pressed="true"] .groupTrack {
+  background: var(--surface);
+}
+
+.groupBar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ink-soft);
+}
+
+.groupRow[aria-pressed="true"] .groupBar {
+  background: var(--brand);
+}
+
+.groupStatus {
+  grid-area: status;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+/* ------------------------------------------------------------------- detail */
+
+.detail {
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.detailHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+}
+
+.detailCount {
+  color: var(--ink-soft);
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.topicChip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3) calc(var(--s-1) + 3px);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.topicChip:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.topicChip[aria-pressed="true"] {
+  border-color: var(--brand);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.topicCount {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* A hairline of the topic's share along the chip's foot. */
+.topicTrack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+}
+
+.topicBar {
+  display: block;
+  height: 100%;
+  background: var(--line-strong);
+}
+
+.topicChip[aria-pressed="true"] .topicBar {
+  background: var(--brand);
+}
+
+.threads {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threads li + li {
+  border-top: 1px solid var(--line);
+}
+
+.threadRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "subject side"
+    "meta side";
+  gap: var(--s-1) var(--s-4);
+  width: 100%;
+  padding: var(--s-3) 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.threadRow:hover .threadSubject {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.threadSubject {
+  grid-area: subject;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.threadMeta {
+  grid-area: meta;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-3);
+  min-width: 0;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+
+.threadSide {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--s-1);
+  font-size: 13px;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.pageInfo {
+  color: var(--ink-mute);
+  font-size: 14px;
+}
+
+@media (max-width: 1140px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .ranking,
+  .detail {
+    padding: var(--s-4);
+  }
+
+  .threadRow {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "subject"
+      "meta"
+      "side";
+  }
+
+  .threadSide {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

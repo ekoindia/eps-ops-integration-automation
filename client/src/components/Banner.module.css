@@ -1,0 +1,70 @@
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-soft);
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+  color: currentColor;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.headline {
+  font-weight: 600;
+  color: inherit;
+}
+
+.detail {
+  color: var(--ink-soft);
+}
+
+.action {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+.good {
+  background: var(--good-soft);
+  border-color: var(--good-line);
+  color: var(--good-fg);
+}
+
+.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-line);
+  color: var(--warn-fg);
+}
+
+.bad {
+  background: var(--bad-soft);
+  border-color: var(--bad-line);
+  color: var(--bad-fg);
+}
+
+.info {
+  background: var(--info-soft);
+  border-color: var(--info-line);
+  color: var(--info-fg);
+}
+
+.neutral {
+  background: var(--neutral-soft);
+  border-color: var(--neutral-line);
+  color: var(--ink-soft);
+}

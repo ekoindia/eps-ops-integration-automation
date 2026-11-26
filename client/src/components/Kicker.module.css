@@ -1,0 +1,10 @@
+/* The small label above a title. Sentence case in the UI face since 2026-10-07:
+   it was the kit's 11px uppercase mono, which on a busy board read as noise. */
+.kicker {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}

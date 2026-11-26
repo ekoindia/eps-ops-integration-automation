@@ -1,0 +1,453 @@
+/* The shell: a labelled sidebar and a content pane, both inside one rounded sheet
+   floating on the page background, with a control-room header carrying mono facts.
+
+   The sidebar has three states and only the narrowest of them costs React:
+
+     >= 1101px   labelled, 248px
+     721-1100px  collapsed to icons, 64px — pure CSS, exactly the old rail
+     <= 720px    off-canvas behind the header's Sections button
+
+   Layout dimensions are literals, not design tokens: the kit specifies a 64px rail
+   and says nothing about the other two, which are this app's own measurements. */
+
+.shell {
+  --rail-width: 64px;
+  --nav-width: 248px;
+  --gutter: var(--s-3);
+
+  min-height: 100vh;
+  padding: var(--gutter);
+  background: var(--bg);
+}
+
+.sheet {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  min-height: calc(100vh - var(--gutter) * 2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sheet);
+  /* Deliberately NOT `overflow: hidden` to clip the corners. That makes this a scroll
+     container, which kills `position: sticky` on both the sidebar and the header, and
+     clips the skip link off-screen where no keyboard can reach it. The corner pieces
+     round themselves instead. */
+}
+
+.rail {
+  position: sticky;
+  top: var(--gutter);
+  align-self: start;
+  height: calc(100vh - var(--gutter) * 2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  border-radius: var(--r-sheet) 0 0 var(--r-sheet);
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--s-6);
+  padding-inline: var(--s-2);
+  margin-bottom: var(--s-2);
+  color: var(--brand);
+  flex: none;
+}
+
+.wordmark {
+  font-size: var(--fs-h2);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* The bands scroll so the pinned band can stay pinned. min-height:0 is what lets a
+   flex child actually shrink enough to scroll. */
+.railBands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.railNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  width: 100%;
+}
+
+/* A hairline between bands, so the rail's shape says which backend a screen reads
+   before anything is clicked. On the first band there is nothing above to divide, and
+   a rule under the brand mark would read as part of the header. */
+.railNav + .railNav,
+.railNav + .railFoot {
+  padding-top: var(--s-2);
+  border-top: 1px solid var(--line);
+}
+
+/* Reference sits at the bottom of the rail; the spacer that used to do this was a
+   separate element, which meant a band could not be hidden without leaving it behind. */
+.railFoot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  width: 100%;
+  margin-top: auto;
+}
+
+.railItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  height: var(--s-7);
+  padding-inline: var(--s-3);
+  border: 1px solid transparent;
+  border-radius: var(--r-ctrl);
+  background: transparent;
+  color: var(--ink-mute);
+  cursor: pointer;
+  min-width: 0;
+  transition: background var(--motion), color var(--motion), border-color var(--motion);
+}
+
+.railItem:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.railItemActive {
+  background: var(--brand-soft);
+  border-color: var(--brand);
+  color: var(--brand-strong);
+}
+
+.railItemActive:hover {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.railLabel {
+  font-size: var(--fs-body);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* A rail item with work waiting carries a dot. It is never the only signal — the
+   item's accessible name says "work is waiting" and the screen states the number in
+   words. Inline after the label rather than floated into the corner: on a 248px row
+   a corner dot sits in dead space a long way from the thing it marks. */
+.railBadge {
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: 50%;
+  background: var(--bad-fg);
+  margin-left: auto;
+  flex: none;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.header {
+  position: sticky;
+  top: var(--gutter);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0 var(--r-sheet) 0 0;
+}
+
+/* Present only in the off-canvas state. */
+.navToggle {
+  display: none;
+}
+
+.headerTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.pageName {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pageNote {
+  margin: 0;
+  font-size: var(--fs-small);
+  color: var(--ink-mute);
+}
+
+.find {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: 0 1 280px;
+  margin-left: var(--s-4);
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+  color: var(--ink-mute);
+  min-width: 0;
+}
+
+.find:focus-within {
+  border-color: var(--brand);
+}
+
+.findInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-body);
+}
+
+.findInput:focus {
+  outline: none;
+}
+
+.headerFacts {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.factValue {
+  color: var(--ink-mute);
+}
+
+.dot {
+  width: var(--s-2);
+  height: var(--s-2);
+  border-radius: 50%;
+  flex: none;
+}
+
+.dotGood {
+  background: var(--good-fg);
+}
+
+.dotWarn {
+  background: var(--warn-fg);
+}
+
+.dotBad {
+  background: var(--bad-fg);
+}
+
+.dotNeutral {
+  background: var(--neutral-fg);
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+/* The scrim belongs to the off-canvas state and is inert everywhere else. */
+.scrim {
+  display: none;
+}
+
+/* Skip link — the rail is a dozen tab stops before the content otherwise. */
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: var(--s-2);
+  z-index: 30;
+  padding: var(--s-2) var(--s-3);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  color: var(--ink);
+}
+
+.skip:focus {
+  left: var(--s-2);
+}
+
+/* ---------- Collapsed: the old 64px icon rail, in CSS alone ---------------- */
+
+@media (max-width: 1100px) {
+  .sheet {
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  }
+
+  .rail {
+    align-items: center;
+    padding-inline: 0;
+  }
+
+  .brand {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  /* The accessible name comes from the item's aria-label, so hiding the visible
+     label costs nothing in the accessibility tree. */
+  .wordmark,
+  .railLabel {
+    display: none;
+  }
+
+  .railNav,
+  .railFoot {
+    align-items: center;
+  }
+
+  .railItem {
+    width: var(--s-7);
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .railBadge {
+    position: absolute;
+    top: var(--s-1);
+    right: var(--s-1);
+    margin-left: 0;
+    border: 1px solid var(--surface);
+  }
+
+  .find {
+    display: none;
+  }
+}
+
+/* ---------- Off-canvas ----------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .shell {
+    /* A rounded sheet inside a margin is wasted width on a phone. */
+    --gutter: 0px;
+  }
+
+  .sheet {
+    display: block;
+    border: none;
+    border-radius: 0;
+    min-height: 100vh;
+  }
+
+  .rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 20;
+    width: var(--nav-width);
+    height: 100vh;
+    align-items: stretch;
+    padding: var(--s-3);
+    border-radius: 0;
+    transform: translateX(-100%);
+    transition: transform var(--motion);
+  }
+
+  .railOpen {
+    transform: translateX(0);
+  }
+
+  .wordmark,
+  .railLabel {
+    display: revert;
+  }
+
+  .brand {
+    justify-content: flex-start;
+    padding-inline: var(--s-2);
+  }
+
+  .railNav,
+  .railFoot {
+    align-items: stretch;
+  }
+
+  .railItem {
+    width: auto;
+    justify-content: flex-start;
+    padding-inline: var(--s-3);
+  }
+
+  .railBadge {
+    position: static;
+    margin-left: auto;
+    border: none;
+  }
+
+  .navToggle {
+    display: inline-flex;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    background: color-mix(in srgb, var(--ink) 45%, transparent);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion);
+  }
+
+  .scrimOpen {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .header {
+    flex-wrap: wrap;
+    border-radius: 0;
+  }
+
+  .headerFacts {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "eko-provisioning-dashboard",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "gen:api:provision": "openapi-typescript http://127.0.0.1:8080/openapi.json -o src/api/schema.provision.d.ts",
+    "gen:api:reply3": "openapi-typescript http://127.0.0.1:8093/openapi.json -o src/api/schema.reply3.d.ts",
+    "gen:api": "npm run gen:api:provision && npm run gen:api:reply3",
+    "verify": "npm run check:tokens && npm run build && npm run test",
+    "deploy": "node scripts/deploy_rack.mjs"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.51.1",
+    "lucide-react": "^0.427.0",
+    "nodemon": "^3.1.14",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/node": "^22.5.0",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "jsdom": "^24.1.1",
+    "openapi-typescript": "^7.3.0",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.0",
+    "vitest": "^2.0.5"
+  }
+}

@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Eko Factory · Design Language v1.0 · © 2026 Eko Bharat Ventures
+   CSS custom properties — light + dark. Flip with <html data-theme="dark">.
+
+   Values under :root and [data-theme="dark"] marked EXACT come verbatim from
+   eko-factory.tokens.json. Values marked DERIVED were computed to complete the
+   dark theme, which the JSON ships only partially. If the official
+   eko-factory.css from the kit is available, use that file instead of this one
+   and delete this file — do not maintain two sources of truth.
+   ========================================================================== */
+
+/* ---------- Fonts -------------------------------------------------------- */
+/* IBM Plex Sans (UI) · IBM Plex Sans Devanagari (हिन्दी parity) · IBM Plex Mono (facts).
+   Self-host in production; this import is fine for local development.        */
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Devanagari:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ---------- Brand · EXACT ---------------------------------------------- */
+  --brand: #e5670f;
+  --brand-strong: #c1520a;
+  --brand-soft: #fce9d9;
+  --gold: #b98811;
+
+  /* ---------- Neutrals & surfaces · EXACT -------------------------------- */
+  --bg: #fbf8f5;
+  --surface: #ffffff;
+  --surface-2: #f4f0eb;
+  --ink: #1a1613;
+  --ink-soft: #4b443d;
+  --ink-mute: #7a6f64;
+  --line: #e9e2d9;
+  --line-strong: #ddd4c6;
+
+  /* ---------- Semantic families · EXACT ----------------------------------
+     Four families. Each is a foreground, a -soft fill and a -line border.
+     good = verified/done · warn = parked/stale · bad = failed/rejected ·
+     info = running/notice. Aliases below so either vocabulary works.        */
+  --verified-fg: #127a38;
+  --verified-soft: #e2f2e7;
+  --verified-line: #bfe0cb;
+
+  --running-fg: #2452c0;
+  --running-soft: #e4eafa;
+  --running-line: #c7d3f2;
+
+  --parked-fg: #8a6410;
+  --parked-soft: #faf1dd;
+  --parked-line: #ecdcae;
+
+  --failed-fg: #c0392b;
+  --failed-soft: #fbe7e3;
+  --failed-line: #eebcb4;
+
+  /* Aliases — the PDF names these good/warn/bad/info. */
+  --good-fg: var(--verified-fg);
+  --good-soft: var(--verified-soft);
+  --good-line: var(--verified-line);
+  --warn-fg: var(--parked-fg);
+  --warn-soft: var(--parked-soft);
+  --warn-line: var(--parked-line);
+  --bad-fg: var(--failed-fg);
+  --bad-soft: var(--failed-soft);
+  --bad-line: var(--failed-line);
+  --info-fg: var(--running-fg);
+  --info-soft: var(--running-soft);
+  --info-line: var(--running-line);
+
+  /* Neutral family — for NEW (pending) and IGNORED. Not in the JSON;
+     built from the neutrals so "nothing to say" stays quiet. DERIVED.       */
+  --neutral-fg: var(--ink-mute);
+  --neutral-soft: var(--surface-2);
+  --neutral-line: var(--line-strong);
+
+  /* Inverse surface — one dark card that stays dark in BOTH themes. DERIVED.
+     It cannot be built from --ink, because --ink is near-white in the dark
+     theme: the same card would read calm by day and be the brightest object
+     on the board at night. These are the only tokens whose light and dark
+     values are close to each other rather than opposite, and that is the
+     point. Ratios against --inverse-surface: ink 16.99:1, mute 12.25:1.      */
+  --inverse-surface: #1a1613;
+  --inverse-ink: #fbf8f5;
+  --inverse-ink-mute: #ddd4c6;
+
+  /* ---------- Type -------------------------------------------------------
+     Faces and the five sizes are EXACT. The Devanagari fallback, the line
+     heights and the label tracking are DERIVED — the JSON carries only
+     sans, mono and the size scale.                                          */
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* sizes · EXACT */
+  --fs-display: 40px;
+  --fs-h1: 32px;
+  --fs-h2: 24px;
+  --fs-body: 15px;
+  --fs-label: 11px;
+  /* Sentence-case labels (2026-10-07): replaced the 11px uppercase mono label on
+     every card, chip and table head. Mono stays for codes, ids and times. */
+  --fs-small: 13px;
+
+  /* line heights · DERIVED */
+  --lh-display: 1.1;
+  --lh-h1: 1.15;
+  --lh-h2: 1.25;
+  --lh-body: 1.55;
+  --lh-label: 1.3;
+
+  /* Label / 11 was uppercase, tracked, mono — the "FOUNDATIONS · 01" kicker.
+     Nothing in this UI uses it since 2026-10-07 (see --fs-small); kept for the
+     kit's own pages. Tracking value DERIVED from the PDF's optical setting.  */
+  --label-tracking: 0.08em;
+
+  /* ---------- Spacing · 8pt grid, 4px step for control-room chrome · EXACT */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* ---------- Radius · EXACT --------------------------------------------- */
+  --r-chip: 4px;
+  --r-ctrl: 8px;
+  --r-card: 12px;
+  --r-sheet: 16px;
+
+  /* ---------- Elevation · EXACT ------------------------------------------ */
+  --e1: 0 1px 2px rgba(26, 22, 19, 0.06);
+  --e2: 0 1px 2px rgba(26, 22, 19, 0.05), 0 4px 14px rgba(26, 22, 19, 0.07);
+  --e3: 0 10px 34px rgba(26, 22, 19, 0.14);
+
+  /* ---------- Motion · one restrained token · DERIVED --------------------
+     The kit specifies "a single restrained token that honours reduced-motion". */
+  --motion: 140ms cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---------- Icon rail · DERIVED ---------------------------------------- */
+  --icon-stroke: 1.6px;
+  --icon-size: 24px;
+
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  /* EXACT from tokens.json */
+  --bg: #16120f;
+  --surface: #201a15;
+  --surface-2: #2a231d;
+  --ink: #f3ede5;
+  --ink-mute: #9a8e80;
+  --brand: #f0752a;
+
+  /* DERIVED — the JSON ships only the six above. */
+  --brand-strong: #d8601a;
+  --brand-soft: #33210f;
+  --gold: #d8a52a;
+  --ink-soft: #cabcab;
+  --line: #33291f;
+  --line-strong: #43362a;
+
+  --verified-fg: #4cc07a;
+  --verified-soft: #14291d;
+  --verified-line: #26543a;
+
+  --running-fg: #7fa0f0;
+  --running-soft: #171e33;
+  --running-line: #2c3b6b;
+
+  --parked-fg: #d9a63a;
+  --parked-soft: #2b2113;
+  --parked-line: #574222;
+
+  --failed-fg: #e8776a;
+  --failed-soft: #2e1a17;
+  --failed-line: #5e2f2a;
+
+  /* BELOW --surface, not above it. The first attempt sat one step lighter and
+     the card simply vanished into the board -- #2a231d against a #201a15
+     surface is not a dark slab, it is a slightly different card. Recessed, it
+     is the darkest thing on the board in both themes, which is the whole point
+     of the treatment. Ratios: ink 16.42:1, mute 6.31:1. DERIVED.             */
+  --inverse-surface: #100d0a;
+  --inverse-ink: #f3ede5;
+  --inverse-ink-mute: #9a8e80;
+
+  --e1: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --e2: 0 1px 2px rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.45);
+  --e3: 0 10px 34px rgba(0, 0, 0, 0.6);
+
+  color-scheme: dark;
+}
+
+/* ---------- Reset & base ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Facts — ids, codes, timestamps, counts — are mono with tabular numerals so
+   columns line up. Never set a partner code or a timestamp in the sans face. */
+.mono,
+code,
+kbd,
+pre,
+samp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+h1 {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-h1);
+  font-weight: 700;
+  margin: 0;
+}
+
+h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+  margin: 0;
+}
+
+.display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  font-weight: 700;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--r-ctrl);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

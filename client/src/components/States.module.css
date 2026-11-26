@@ -1,0 +1,108 @@
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-7) var(--s-5);
+  text-align: center;
+  border-radius: var(--r-card);
+  border: 1px dashed var(--line-strong);
+  color: var(--ink-soft);
+}
+
+/* "Nothing needs you" should feel like a result, not a blank panel. */
+.good {
+  border-style: solid;
+  border-color: var(--good-line);
+  background: var(--good-soft);
+  color: var(--good-fg);
+}
+
+.error {
+  border-style: solid;
+  border-color: var(--bad-line);
+  background: var(--bad-soft);
+  color: var(--bad-fg);
+  align-items: flex-start;
+  text-align: left;
+  padding: var(--s-4);
+}
+
+.mark {
+  display: inline-flex;
+  color: currentColor;
+}
+
+.headline {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+  color: inherit;
+}
+
+.detail {
+  max-width: 60ch;
+  color: var(--ink-soft);
+}
+
+.errorDetail {
+  max-width: 80ch;
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  color: var(--bad-fg);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+/* Loading: three bars at rest. No shimmer that never stops, and reduced-motion
+   flattens the pulse to nothing via the global rule in the design tokens. */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+}
+
+.bar {
+  height: var(--s-3);
+  border-radius: var(--r-chip);
+  background: var(--surface-2);
+  animation: breathe 1600ms ease-in-out infinite;
+}
+
+.bar:nth-child(2) {
+  width: 72%;
+  animation-delay: 120ms;
+}
+
+.bar:nth-child(3) {
+  width: 46%;
+  animation-delay: 240ms;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}

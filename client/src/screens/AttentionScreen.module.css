@@ -1,0 +1,103 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.queue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rowHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.rowTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+/* Intake rows carry the only human-readable text about a partner anywhere in the
+   API — the subject and the sender. It can be used here and nowhere else. */
+.subject {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.sender {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--ink-mute);
+  overflow-wrap: anywhere;
+}
+
+.rowActions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+}
+
+.whatToDo {
+  color: var(--ink-soft);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h2);
+  font-weight: 600;
+  color: var(--brand-strong);
+}
+
+.noteField {
+  display: flex;
+  gap: var(--s-2);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.noteInput {
+  flex: 1 1 240px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+}
+
+.errorText {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--warn-fg);
+  overflow-wrap: anywhere;
+}
+
+.sectionNote {
+  color: var(--ink-mute);
+}

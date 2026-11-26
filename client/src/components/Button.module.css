@@ -1,0 +1,98 @@
+.wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-ctrl);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--motion), border-color var(--motion), color var(--motion);
+}
+
+/* Primary orange is rare — one per view, and always on the safe path. */
+.primary {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
+}
+
+.secondary {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-soft);
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+/* Danger is a soft treatment in this kit — a bordered pale-red button, never a
+   solid red slab. It is `run-once` and nothing else. */
+.danger {
+  background: var(--failed-soft);
+  border-color: var(--failed-line);
+  color: var(--failed-fg);
+}
+
+.danger:hover:not(:disabled) {
+  border-color: var(--failed-fg);
+}
+
+.button:disabled {
+  background: var(--surface-2);
+  border-color: var(--line);
+  color: var(--ink-mute);
+  cursor: not-allowed;
+}
+
+/* A disabled control always carries its reason as visible text, never a tooltip.
+   "Run trigger is off — set API_ALLOW_RUN_TRIGGER=1" beats a 403 toast every time. */
+.reason {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  color: var(--ink-mute);
+  max-width: 44ch;
+  white-space: normal;
+}
+
+.small {
+  padding: var(--s-1) var(--s-2);
+  font-size: var(--fs-small);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}

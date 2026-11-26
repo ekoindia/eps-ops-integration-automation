@@ -1,0 +1,78 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  max-width: 480px;
+}
+
+.input {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hint {
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+.themeRow {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.configGrid {
+  display: grid;
+  gap: var(--s-3) var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.configRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.configValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.gateStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.result {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+}
+
+.resultGood {
+  color: var(--good-fg);
+}
+
+.resultBad {
+  color: var(--bad-fg);
+}

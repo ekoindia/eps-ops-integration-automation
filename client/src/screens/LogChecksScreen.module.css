@@ -1,0 +1,153 @@
+/* /replies/logs — threads whose server logs our team should read (owner, 2026-10-08).
+
+   Rows, chips and the thread sheet come from features/replies.module.css like every
+   reply3 list. The one thing this screen adds is the "search our logs by" block: a
+   gold rule, because these are ours to look into and not failures (the same reason
+   refused/withheld are gold, never red), with every value in mono so it reads as
+   something to paste into a log search. Every colour is a token. */
+
+.switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--r-ctrl);
+}
+
+.switchButton {
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--fs-small);
+  padding: var(--s-1) var(--s-3);
+  border-radius: calc(var(--r-ctrl) - 3px);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.switchButton:hover {
+  color: var(--ink);
+}
+
+.switchButton[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--e1);
+}
+
+/* ------------------------------------------------------------- search our logs by */
+
+.search {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-1) 0 var(--s-1) var(--s-3);
+  border-left: 3px solid var(--warn-line);
+}
+
+.keys {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--s-1) var(--s-4);
+  align-items: center;
+}
+
+/* Each pair stays one grid row while letting the dl own the two columns. */
+.key {
+  display: contents;
+}
+
+.keyLabel {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.keyValue {
+  margin: 0;
+  min-width: 0;
+}
+
+.keyNote {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: var(--fs-small);
+}
+
+.keyNames {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+}
+
+.searchEmpty {
+  color: var(--ink-mute);
+  font-size: var(--fs-small);
+  max-width: 70ch;
+}
+
+/* ------------------------------------------------------------------ marking it */
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.checked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-2);
+  color: var(--good-fg);
+  font-size: var(--fs-small);
+}
+
+.note {
+  flex-basis: 100%;
+  color: var(--ink);
+  font-size: var(--fs-body);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-width: 64ch;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.formLabel {
+  color: var(--ink-soft);
+  font-size: var(--fs-small);
+}
+
+.input {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .keys {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .keyValue {
+    margin-bottom: var(--s-2);
+  }
+}

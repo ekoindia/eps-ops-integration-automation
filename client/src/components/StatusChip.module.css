@@ -1,0 +1,54 @@
+/* From the kit: a soft fill, a matching line, and a dot — nothing louder. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-chip);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.good {
+  background: var(--good-soft);
+  border-color: var(--good-line);
+  color: var(--good-fg);
+}
+
+.warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-line);
+  color: var(--warn-fg);
+}
+
+.bad {
+  background: var(--bad-soft);
+  border-color: var(--bad-line);
+  color: var(--bad-fg);
+}
+
+.info {
+  background: var(--info-soft);
+  border-color: var(--info-line);
+  color: var(--info-fg);
+}
+
+/* Neutral is the lowest-contrast family: NEW has nothing to say yet, and IGNORED
+   is the majority of the mailbox meaning nothing is wrong. */
+.neutral {
+  background: var(--neutral-soft);
+  border-color: var(--neutral-line);
+  color: var(--neutral-fg);
+}

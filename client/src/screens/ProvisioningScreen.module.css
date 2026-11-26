@@ -1,0 +1,160 @@
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.bottomRow {
+  display: grid;
+  gap: var(--s-4);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .bottomRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The attention tile is the whole card, and the whole card is the link. */
+.attentionLink {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.attentionLink:hover {
+  text-decoration: none;
+}
+
+/* The tile is a link, so it needs a hover affordance. It used to recolour the number
+   itself; the number is a shared <Figure> now and its class is scoped to another
+   stylesheet, so the affordance is on the card's own border instead. Reaching into a
+   component's internals from a screen is what made the old rule fragile. */
+.attentionLink:hover > * {
+  border-color: var(--brand);
+}
+
+.gateStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* Kicker or title text plus a HelpTip, kept on one baseline. */
+.kickerRow,
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.liveness {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.livenessValue {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  color: var(--ink);
+}
+
+.livenessSentence {
+  color: var(--ink-soft);
+}
+
+.livenessWarn {
+  color: var(--warn-fg);
+}
+
+/* Completed counts: three small mono figures. 24h is very often 0 and that is
+   healthy — none of these is styled as a hero metric. */
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-5);
+}
+
+.stageGrid {
+  display: grid;
+  gap: var(--s-2) var(--s-4);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.stageRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 0;
+}
+
+.stageName {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stageCount {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.stageCountZero {
+  color: var(--ink-mute);
+}
+
+/* Recent activity rows. */
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.feedRow:last-child {
+  border-bottom: none;
+}
+
+.feedCode {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-strong);
+}
+
+.feedNote {
+  color: var(--ink-mute);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feedTime {
+  margin-left: auto;
+}
+
+.arrow {
+  color: var(--ink-mute);
+  font-family: var(--font-mono);
+}

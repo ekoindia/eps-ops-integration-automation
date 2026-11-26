@@ -1,0 +1,630 @@
+/* The operations board. Every colour, radius and space is a token from
+   design/eko-factory.css; check:tokens fails the build on a literal.
+
+   Read top to bottom: who is waiting (the one loud element), what came in, then one
+   quiet panel per service. Boldness is spent on the headline and nowhere else. */
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+  max-width: 1280px;
+}
+
+/* ---------------------------------------------------------------- headline */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding-top: var(--s-2);
+}
+
+.heroTitle {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.heroQueues {
+  display: grid;
+  /* Two queues, or three when a thread needs a log check: one column each. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.queue {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-5) var(--s-5) 0;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.queue + .queue {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--line);
+}
+
+.queue:hover {
+  text-decoration: none;
+}
+
+.queue:hover .queueNoun {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.queueCount {
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--brand-strong);
+}
+
+.queueQuiet .queueCount {
+  color: var(--ink-mute);
+}
+
+.queueText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-top: var(--s-2);
+  min-width: 0;
+}
+
+.queueNoun {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.queueDetail {
+  color: var(--ink-soft);
+  max-width: 44ch;
+}
+
+/* ----------------------------------------------------------- emails received */
+
+.emails {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.emailsTitle {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.emailsFigures {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+  align-items: end;
+  margin: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.emailsToday,
+.emailsOther {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4) var(--s-5) var(--s-4) 0;
+  min-width: 0;
+}
+
+.emailsOther {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--line);
+  align-self: stretch;
+  justify-content: flex-end;
+}
+
+.emailsToday dt,
+.emailsOther dt {
+  color: var(--ink-soft);
+}
+
+.emailsCount {
+  margin: 0;
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.emailsCountSmall {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.emailsNote {
+  margin: 0;
+  color: var(--ink-mute);
+}
+
+/* ------------------------------------------------------------ mail by period */
+
+.mail {
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.mailHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  flex-wrap: wrap;
+}
+
+.mailTitle {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.mailCount {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.mailBar,
+.mailBarEmpty {
+  display: flex;
+  gap: 3px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.mailBarEmpty {
+  background: var(--surface-2);
+}
+
+.mailSeg {
+  flex-basis: 0;
+  min-width: 6px;
+}
+
+.swatchCreds {
+  background: var(--brand);
+}
+
+.swatchPartner {
+  background: var(--ink-soft);
+}
+
+.swatchOther {
+  background: var(--line-strong);
+}
+
+.mailParts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+}
+
+.mailPart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.mailPart + .mailPart {
+  padding-left: var(--s-4);
+  border-left: 1px solid var(--line);
+}
+
+.mailPartLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-soft);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+
+.mailPartCount {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.mailPartOutcome {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: 14px;
+}
+
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+}
+
+.topicList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topicRow {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr) 3ch;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-1) 0;
+  color: var(--ink);
+}
+
+.topicRow:hover {
+  text-decoration: none;
+}
+
+.topicRow:hover .topicName {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.topicName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topicTrack {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.topicBar {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--ink-soft);
+}
+
+.topicCount {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.footnote {
+  margin: 0;
+  color: var(--ink-mute);
+  font-size: 13px;
+  max-width: 78ch;
+}
+
+/* ------------------------------------------------------------ the two panels */
+
+/* Two columns, and the columns are the services. When a backend is down its column
+   renders an explanation in place of its panel; it does not quietly disappear. */
+.columns {
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.columnName {
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.columnState {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: 14px;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.columnState::first-letter {
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: currentColor;
+}
+
+.dotGood {
+  color: var(--good-fg);
+}
+
+.dotWarn {
+  color: var(--warn-fg);
+}
+
+.dotBad {
+  color: var(--bad-fg);
+}
+
+.dotNeutral {
+  color: var(--ink-mute);
+}
+
+/* One card per service, divided inside by hairlines rather than chopped into six
+   boxes of equal weight. */
+.panel {
+  gap: 0;
+  padding: 0 var(--s-5);
+}
+
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5) 0;
+}
+
+.part + .part {
+  border-top: 1px solid var(--line);
+}
+
+.partHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.partTitle {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lead {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-3);
+  margin: 0;
+}
+
+.leadValue {
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.leadAside {
+  color: var(--ink-soft);
+}
+
+.sentence {
+  margin: 0;
+  color: var(--ink-soft);
+  max-width: 70ch;
+}
+
+.gateStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  min-width: 0;
+}
+
+.feedRow + .feedRow {
+  border-top: 1px dashed var(--line);
+}
+
+.feedCode {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.feedText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.feedWhen {
+  margin-left: auto;
+  flex: none;
+  font-size: 14px;
+}
+
+@media (max-width: 1140px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .screen {
+    gap: var(--s-5);
+  }
+
+  .emailsFigures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .emailsToday {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .emailsOther:first-of-type,
+  .emailsOther {
+    padding: var(--s-3) var(--s-3) var(--s-3) 0;
+    border-left: none;
+  }
+
+  .emailsOther + .emailsOther {
+    padding-left: var(--s-3);
+    border-left: 1px solid var(--line);
+  }
+
+  .emailsCount {
+    font-size: 48px;
+  }
+
+  .heroQueues,
+  .mailParts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroQueues {
+    grid-auto-flow: row;
+  }
+
+  .queue,
+  .queue + .queue {
+    padding: var(--s-4) 0;
+    border-left: none;
+  }
+
+  .queue + .queue {
+    border-top: 1px solid var(--line);
+  }
+
+  .queueCount {
+    font-size: 48px;
+  }
+
+  .mail {
+    padding: var(--s-4);
+  }
+
+  .mailPart + .mailPart {
+    padding-left: 0;
+    padding-top: var(--s-3);
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .panel {
+    padding: 0 var(--s-4);
+  }
+
+  .feedRow {
+    flex-wrap: wrap;
+    gap: var(--s-1) var(--s-3);
+  }
+
+  .feedText {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
+
+/* The accessible enumeration under a chart. The chart itself is role="img" with a
+   one-line summary, so this list is where the counts actually are. */
+.legend {
+  display: grid;
+  /* A wide column gap and no leader rule, because the count sits next to its own
+     label rather than at the far edge of the cell: pushed right with margin-left:auto
+     it ended up touching the NEXT column's label, and "0  Working" reads as a pair. */
+  gap: var(--s-1) var(--s-6);
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-body);
+}
+
+.legendRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  color: var(--ink-soft);
+  min-width: 0;
+}
+
+.legendCount {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.legendLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

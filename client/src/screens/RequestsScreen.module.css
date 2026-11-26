@@ -1,0 +1,167 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  align-items: flex-end;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+/* A field or column label plus a HelpTip, kept on one baseline. */
+.labelRow {
+  display: inline-flex;
+  align-items: center;
+}
+
+.input,
+.select {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  min-width: 0;
+}
+
+.inputMono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Multi-select stage filter: the options come from /meta, never a hardcoded list. */
+.stageOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  max-width: 720px;
+}
+
+.stageToggle {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--r-chip);
+  opacity: 0.45;
+  transition: opacity var(--motion);
+}
+
+.stageToggleOn {
+  opacity: 1;
+}
+
+.stageToggle:hover {
+  opacity: 1;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.table th {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background: var(--surface-2);
+}
+
+/* The CSP code IS the partner's identity — there is no name anywhere in the API.
+   So it is mono, weighted, and the link target. */
+.code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-body);
+  font-weight: 600;
+  color: var(--brand-strong);
+  white-space: nowrap;
+}
+
+.numeric {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ink-mute);
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.tickSent {
+  color: var(--good-fg);
+}
+
+.tickNot {
+  color: var(--ink-mute);
+}
+
+.errorCell {
+  max-width: 32ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--warn-fg);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.pagerText {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}

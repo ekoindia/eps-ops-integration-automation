@@ -1,0 +1,163 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.filters {
+  display: flex;
+  gap: var(--s-3);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.input,
+.select {
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-body);
+  min-width: 0;
+}
+
+.search {
+  min-width: 26ch;
+}
+
+.hint {
+  color: var(--ink-soft);
+  max-width: 78ch;
+}
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.table {
+  width: 100%;
+  /* Same reason as the decision log: `.scroll-x` can only scroll a child that refuses
+     to shrink, and a squeezed table is unreadable while still looking like a table. */
+  min-width: 56rem;
+  border-collapse: collapse;
+}
+
+.table th {
+  text-align: left;
+  padding: var(--s-2) var(--s-3);
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+/* Method and path together are the endpoint's identity, so they sit in one cell and
+   read as one thing. */
+.route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-width: 0;
+}
+
+.method {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--label-tracking);
+  color: var(--ink-mute);
+}
+
+.path {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  color: var(--ink);
+}
+
+.summary {
+  color: var(--ink-soft);
+}
+
+.params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.param {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-chip);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+/* A Guide-sourced entry names one primary input and never claims to list them all.
+   Saying so on the row is the whole reason `enumerates_parameters` is served — but as
+   one quiet line, because the full explanation is stated once above the table and a
+   boxed warning repeated down every row is read as decoration. */
+.partial {
+  margin-top: var(--s-2);
+  color: var(--warn-fg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  line-height: var(--lh-label);
+}
+
+.none {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  color: var(--ink-mute);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  flex-wrap: wrap;
+}
+
+.pagerText {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-small);
+  letter-spacing: normal;
+  color: var(--ink-mute);
+}
+
+.facts {
+  display: flex;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+}
+
