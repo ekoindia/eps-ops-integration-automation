@@ -1,0 +1,138 @@
+# ---- secrets: never commit ----------------------------------------------
+# Broad on purpose: .env.bak.<ts>, .env.old, .env.prod must never be committable.
+# .env.example is the one deliberate exception -- it holds no values.
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*_rsa
+*_ed25519
+credentials.json
+gmail_token.json
+token.json
+*.key
+*.ppk
+id_rsa*
+id_ecdsa*
+
+# ---- rack deployment ------------------------------------------------------
+# scripts/rack_connect.py writes and removes this to test writability; a killed
+# run can leave one behind, and it must never look like a source file.
+.rack_connect_probe
+known_hosts
+.cron.lock
+*.lock
+
+# ---- runtime state & artifacts -------------------------------------------
+state/
+# The support corpus. MARKDOWN FILES now, not a database -- 10,783 of them, holding real
+# partner correspondence. Treated as a secret at rest even though redaction runs on write:
+# INV-8 is a guarantee about what we WRITE, and a redaction miss must not also be a commit.
+#
+# The move from one .sqlite3 to a tree of .md makes this rule MORE load-bearing, not less: a
+# single stray `git add corpus/` would now stage thousands of readable files rather than one
+# opaque binary somebody would notice.
+#
+# THE ANCHORED PATH IS LOAD-BEARING, AND SO IS KEEPING IT IN SYNC WITH THE TREE. A gitignore
+# pattern without a leading slash matches at ANY depth, so a bare `corpus/` also ignores
+# `server/src/eko_provision/corpus/` -- the Phase 2 source package. That happened: 1,348 lines
+# of source went invisible to git while their tests stayed untracked-but-visible, so a commit
+# would have landed test modules with nothing to import. Anchoring is what distinguishes the
+# data directory from the package that fills it.
+#
+# The anchor cuts the other way too. When the backend moved under `server/`, this rule still
+# read `/corpus/` and silently stopped matching anything -- `git check-ignore server/corpus`
+# came back empty, leaving 10,783 files of real partner correspondence committable. An anchored
+# rule is a rule that MUST be re-pointed whenever the directory it names moves.
+# `server/tests/unit/test_deploy_rack.py::test_no_source_file_is_hidden_from_git` pins the
+# source-package half of this.
+#
+# `/server/corpus/` and `/server_issue_reply/corpus/` were REMOVED 2026-08-28 -- neither path
+# exists any more (`server/` predates the 2026-08-17 split; `server_issue_reply` was renamed to
+# `server_issue_reply2`), and server_issue_reply2 never had a `corpus/` at all -- it uses
+# `knowledgebase/`, a different, non-confidential doc source (see its own CLAUDE.md). Confirmed
+# neither dead rule was silently covering something real before deleting them: `git ls-files |
+# grep corpus/` returned nothing, so nothing was relying on either anchor. The exact same trap
+# these comments warn about, just the opposite direction -- a rule outliving the path it named
+# instead of a path outliving its rule.
+/server_creds_share/state/
+# `/server_issue_reply/state/` removed alongside the above, same reason. server_issue_reply2's
+# equivalent is a single file, not a directory -- see `/server_issue_reply2/state.db` below.
+
+# The reference guides -- the second retrieval source. Marked "Confidential - for integrating
+# partners", so they are supplied out of band and placed on each machine rather than committed.
+# Less sensitive than the corpus (partners receive these) and still not ours to publish.
+#
+# ANCHORED, for the reason spelled out above: a bare `docs/` would also hide `/docs/` at the repo
+# root and every `docs/` inside the package tree. Re-point it if `server/` ever moves.
+#
+# NOT excluded from `deploy_rack.py`, deliberately -- that walks the filesystem rather than git,
+# so the rack still receives the guides. Untracked is not the same as undeployed.
+#
+# `/server/docs/reference/` and `/server_issue_reply/docs/reference/` were REMOVED 2026-08-28,
+# same reason and same verification as the corpus rules above -- neither `server/` nor
+# `server_issue_reply/` (pre-rename) exists any more, and server_issue_reply2's own
+# `docs/API_Integration_Guide.txt` is tracked deliberately (it's Eko's own API reference, not a
+# partner's confidential guide -- no `docs/reference/`-style path exists there to protect).
+# The prose in `/docs/` stays trackable; the confidential PDFs do not.
+/docs/*.pdf
+
+logs/
+artifacts/
+screenshots/
+traces/
+*.zip
+
+# ---- python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- playwright -----------------------------------------------------------
+playwright-report/
+test-results/
+.auth/
+
+# ---- node.js / frontend ---------------------------------------------------
+node_modules/
+dist/
+build/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ---- os / editor ----------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ---- server_creds_share: runtime lock ------------------------------------
+/server_creds_share/.cron.lock
+
+# ---- server_issue_reply: runtime state, never source -----------------------
+# server_issue_reply2 was superseded by server_issue_reply3
+/server_issue_reply2/state.db
+/server_issue_reply2/tmp_attachments/
+/server_issue_reply2/cron.log
+/server_issue_reply3/data/
+
+# ---- local working notes ---------------------------------------------------
+# The review fix list: written for the next session to work from, not published.
+# Root-anchored, like every rule here.
+/BUGS.md
+# reply3 "why the cron does not send" work list (2026-10-11), local only.
+/server_issue_reply3/remaningwork.md

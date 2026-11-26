@@ -1,0 +1,116 @@
+no reference guides indexed; the doc lookup and staleness paths are inert
+==============================================================================
+PHASE 2a — SUPPORT CORPUS STUDY
+==============================================================================
+ingest floor 2024-08-10   retrieval floor 2025-08-10
+threads 3603   messages 20146   pairs 7179   offerable 2939
+
+------------------------------------------------------------------------------
+0. INPUT QUALITY — how much boilerplate survived parsing
+------------------------------------------------------------------------------
+  quoted attribution       7.9% of replies
+  image placeholder        6.4% of replies
+  signature block          5.1% of replies
+  raw html tag             3.6% of replies
+  inline css               3.3% of replies
+  forwarded block          0.6% of replies
+  html entity              0.1% of replies
+  outlook quote            0.0% of replies
+
+------------------------------------------------------------------------------
+1. AFTER CREDENTIALS GO OUT
+------------------------------------------------------------------------------
+credential threads     435
+  came back            134  (31%)
+  went quiet           301  (69%)
+  median turns         4 (when they replied)
+  median span          173.0 h
+
+  READ THIS BEFORE QUOTING THE NUMBER ABOVE.
+  'Went quiet' is NOT a success count. A partner who stopped replying may have
+  been unblocked by the credentials, or may have given up on us and gone
+  elsewhere. The corpus cannot tell those apart, and nothing in it can -- that
+  needs asking a few of them. The distinction matters more to the business than
+  anything else in this report.
+
+------------------------------------------------------------------------------
+2. RECURRING ISSUES — the knowledge base's table of contents
+------------------------------------------------------------------------------
+pairs clustered        7179
+clusters (>= 3 pairs)  303
+singletons             4803
+  top 10 cover         10% of all replies
+  top 20 cover         13%
+  top 50 cover         18%
+
+  [ 1]  261 pairs — services, eko, cash transactions
+       terms: services, eko, cash transactions, digitally, digitally inclusive, creating digitally
+       · thread 19feb96b8c29bd67
+         Q: Hi @sales engineer <sales.engineer@eko.co.in> I have approved this account for the credentials Developer Name: RAFIQ AHMED Developer Mail I…
+         A: Hi Team, Credentials have been shared.
+  [ 2]   79 pairs — data urlencode, urlencode, header
+       terms: data urlencode, urlencode, header, header secret, key, data
+       · thread 19e43fb64d16bbed
+         Q: Dear Team, Still this not working in production. please check the encr aadhar number and response https://api.eko.in:25002/ekoicici/v1/aeps/…
+         A: Hi team, You have a problem in your adhaar encryption. Please use the adhaar encryption code given on this page on a seperate editor and the…
+  [ 3]   73 pairs — developer, mail id, mail
+       terms: developer, mail id, mail, id, gmail com, gmail
+       · thread 19f6959fca6c04e2
+         Q: Hi Team, Please share the credentials for the account below: Developer Name: Ganesh K Developer Mail ID: orbitintelligence@gmail.com Developer…
+         A: Hi, Credentials has been shared.
+  [ 4]   70 pairs — mantra, 461, 001 rdsver
+       terms: mantra, 461, 001 rdsver, rdsver, mi, rdsid
+       · thread 19fc6e174787c022
+         Q: Request:-- { "url": "https://api.eko.in:25002/ekoicici/v2/aeps/dailyKyc", "headers": { "developer_key": "***REDACTED***", "secret-key": "20T…
+         A: Dear Partner, To proceed with the transaction, the Bank eKYC must be completed successfully. Kindly re-run the complete first-time eKYC proc…
+  [ 5]   62 pairs — update, team update, pfa
+       terms: update, team update, pfa, sir, dear, team
+       · thread 19fb6a66c3600611
+         Q: Hi team Any update for this account is it activate?
+         A: Hi Nitin It is active, please retry now.
+  [ 6]   47 pairs — 1320, message service, 1295
+       terms: 1320, message service, 1295, activated, ifsc, service
+       · thread 19d900be294b7121
+         Q: Hi Team, Using the credentials we are getting below error, please check and do the needful EKO-JSON-ROW-RESPONSE {"response_status_id":1,"da…
+         A: Hi team, As already conveyed payout services from eko have been discontinued. Please get in touch with your RM for the same.
+  [ 7]   47 pairs — dombivli, globe, dombivli maharashtra
+       terms: dombivli, globe, dombivli maharashtra, 330 3rd, east dombivli, estate new
+       · thread 19c6b60e7fdb0d7f
+         Q: Dear Team, Now generated hash using same function as shared in below but still same issue. 4 For reference shared postman curl request. [cid…
+         A: Your aadhaar is not encrypted, kindly encrypt it.
+  [ 8]   39 pairs — forbidden, forbidden type, forbidden forbidden
+       terms: forbidden, forbidden type, forbidden forbidden, description access, forbidden description, message forbidden
+       · thread 19fa2a9ae260ce1f
+         Q: Same with other GSTIN too. Error response: <html><head><title>JBossWeb/2.0.1.GA - Error report</title><style><!--H1 {font-family:Tahoma,Aria…
+         A: Hi Shruti, Please share the GSTIN details.
+  [ 9]   32 pairs — forwarded message, forwarded, message
+       terms: forwarded message, forwarded, message, issue resolved, resolved, issue
+       · thread 19fb950a4d5b24c5
+         Q: is this issue resolved?
+         A: The issue has been resolved. Kindly retry again. If the issue still persists, please share the latest cURL/request, complete response, and r…
+  [10]   28 pairs — banking, banking mitra, mitra
+       terms: banking, banking mitra, mitra, trade mark, mark, logo
+       · thread 199a911f1b2b8c79
+         Q: https://staging.eko.in/ekoapi/v1/user/services?initiator_id=***REDACTED*** Regards Team Banking Mitra, Banking Mitra Branchless Banking Plat…
+         A: Hi, Please use the production url and along with production credentials.
+  [11]   27 pairs — merchant does, sender initiator, invalid sender
+       terms: merchant does, sender initiator, invalid sender, data csp_id, message invalid, csp_id
+       · thread 19bc14e88505ebed
+         Q: { "response_status_id": 1, "invalid_params": { "initiator_id": "Merchant does not exist in system." }, "data": { "csp_id": "***REDACTED***" …
+         A: Hi , Please share the complete request and the API URL where you are encountering this error.
+  [12]   26 pairs — gopal mehta, gopal, mehta
+       terms: gopal mehta, gopal, mehta, 7000044602, mehta k9tech, regards gopal
+       · thread 195133bbcc405e0d
+         Q: Join Link https://meet.google.com/rqd-vkpk-hen Best Regards, Gopal Mehta Software Engineer mailto:gopal.mehta@k9tech.com | +91-7000044602 h…
+         A: Hi, Please share the request, response and the url along with the error that you are getting.
+
+------------------------------------------------------------------------------
+3. STALENESS — replies naming API tokens absent from the current docs
+------------------------------------------------------------------------------
+SKIPPED — no reference guide is indexed.
+  CORPUS_DOC_SERVICES is empty, so the current-token set is empty, and every
+  reply would score as suspect. Reporting zero is the honest answer; flagging
+  the whole corpus on its first run is how a signal stops being read.
+  Supply the AePS guide and set CORPUS_DOC_SERVICES=aeps to get this number.
+
+==============================================================================
