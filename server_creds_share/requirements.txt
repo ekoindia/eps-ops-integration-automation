@@ -1,0 +1,70 @@
+# Phase 1 -- credential provisioning.  Install with:  pip install -r requirements.txt
+# Then:  playwright install chromium
+#
+# Split out of the single manifest at the 2026-08-17 repo split. The corpus text pipeline is gone
+# with the other repo: nothing here parses a support reply, ranks a BM25 hit or reads a PDF.
+#
+# EVERY PIN KEEPS ITS UPPER BOUND where it has one. The starlette 1.4 incident is why: a float made
+#   tests/unit/test_api.py uncollectable on the rack while the identical suite was green locally.
+#   Splitting this file is exactly the moment somebody re-floats one. Do not.
+
+# ---- browser automation (PROVISION / HARVEST / WHITELIST) -----------------
+playwright>=1.40.0
+
+# ---- gmail (INGEST + drafts + send) ---------------------------------------
+google-auth>=2.23.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.2.0
+google-api-python-client>=2.100.0
+
+# ---- config & typed models -----------------------------------------------
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+# email-validator: required by pydantic for the EmailStr type. Every address in this pipeline
+#   is validated -- a malformed "Email for Credentials" must fail at PARSE, not silently
+#   produce a mail addressed to nobody.
+email-validator>=2.0.0
+
+# ---- api -------------------------------------------------------------------
+fastapi>=0.100.0
+uvicorn>=0.22.0
+# starlette and httpx are pinned, not floated, because of a real deploy failure. starlette 1.4
+#   rewrote TestClient onto httpx2 and *raises at import* when httpx2 is absent, so a fresh
+#   install on the rack could not even collect tests/unit/test_api.py while the identical suite
+#   was green locally on starlette 1.3.1. httpx is declared here for the same reason: TestClient
+#   needs it, but nothing asked for it directly, so it arrived only as a transitive dependency
+#   locally and not at all on the rack.
+starlette>=1.3.1,<1.4
+httpx>=0.28.1,<0.29
+
+# ---- additions beyond spec 5, each justified ------------------------------
+# paramiko: the double-hop SSH transport (bastion -> internal -> 3306).  Spec 4.2
+#   explicitly prefers a real SSH library with a jump-host channel over shelling
+#   out to ssh/sshpass, so the MySQL password never lands on a command line.
+#   scripts/{deploy_rack,rack_connect,rack_session}.py use it for the rack too.
+paramiko>=3.3.0
+# pymysql: pure-python MySQL client used over the forwarded port.  This is what
+#   buys REAL bind parameters (spec 4.2 "parameterize queries") -- impossible
+#   when driving `mysql` through a shell.
+pymysql>=1.1.0
+# jinja2: spec 4.5 requires the email body live in a separate template file
+#   rather than inline in code.
+jinja2>=3.1.0
+
+# NOTE on pydantic-settings: spec 5's layout comment suggested it for config.py, but it is
+# deliberately NOT used. See config.py's docstring -- BaseSettings reads the process environment
+# implicitly, which fights both the explicit-mapping testing style and the quoted-'#' handling the
+# real MYSQL_PASSWORD needs.
+#
+# DROPPED AT THE SPLIT, and each one deliberately rather than by omission:
+#   pandas       -- only corpus/report.py imported it; that module went to the other repo.
+#   openpyxl, xlrd -- pinned "per spec 5" and imported by nothing, on either side of the split.
+#   dateparser, python-dateutil -- no importer here; the corpus's ingest was the only date parser.
+#   email-reply-parser, beautifulsoup4, html2text, scikit-learn, rapidfuzz, pdfplumber
+#                -- the corpus text and retrieval pipeline, entirely.
+# tests/unit/test_independence.py asserts they stay out: a merge from the other repo's manifest
+# would put them back, and the two deployments start converging again.
+
+# ---- tests -----------------------------------------------------------------
+pytest>=7.0.0
+pytest-asyncio>=0.21.0

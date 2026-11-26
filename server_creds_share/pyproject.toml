@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eko-provision"
+version = "0.1.0"
+description = "Eko API credential provisioning: onboarding approval mail -> 3scale account -> live credentials mail"
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+# E501: line length is not a correctness concern here.
+# UP042: keep `class X(str, Enum)` -- matches the sibling automation projects.
+# RUF001: the credential email template intentionally contains emoji and en dashes.
+ignore = ["E501", "UP042", "RUF001"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+namespace_packages = true
+
+# The Google API client libraries ship no type information (no stubs, no py.typed). They are
+# confined to gmail/auth.py, gmail/api.py, and bin/build_gmail_token.py, and everything above
+# those talks to the GmailPort protocol instead -- so untyped calls stop at that boundary rather
+# than spreading. Silencing them here beats scattering per-line ignores that then rot.
+[[tool.mypy.overrides]]
+module = [
+    "googleapiclient.*",
+    "google_auth_oauthlib.*",
+    "google.auth.*",
+    "google.oauth2.*",
+]
+ignore_missing_imports = true
+disallow_untyped_calls = false
+
+[[tool.mypy.overrides]]
+module = [
+    "eko_provision.gmail.auth",
+    "eko_provision.gmail.api",
+]
+disallow_untyped_calls = false

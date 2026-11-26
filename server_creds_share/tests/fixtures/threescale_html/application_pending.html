@@ -1,0 +1,616 @@
+<!DOCTYPE html><html class="pf-m-redhat-font" lang="en"><head><meta charset="utf-8"><title>Applications - Show | Red Hat 3scale API Management</title><meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="sSx9KHCOkfYTbnnlDHI6clUycrI8WEKZA8a0abw79IWQYCOZwNrrlo7furIEw6YkrQppE1HbtmOdPZXAAJj1SR"><link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/assets/provider/themes/main-***REDACTED***.css" media="all">
+
+
+    <script type="text/javascript" async="" src="https://d2wy8f7a9ursnm.cloudfront.net/bugsnag-3.min.js"></script><script type="text/javascript" async="" src="https://widget.intercom.io/widget/d2rqzz73"></script><script type="text/javascript" src="https://cdn.segment.com/next-integrations/integrations/vendor/commons.1b78f84a8c1751144d06.js.gz" async="" status="loaded"></script><script type="text/javascript" src="https://cdn.segment.com/next-integrations/integrations/bugsnag/2.1.1/bugsnag.dynamic.js.gz" async="" status="loaded"></script><script type="text/javascript" src="https://cdn.segment.com/next-integrations/integrations/intercom/3.1.1/intercom.dynamic.js.gz" async="" status="loaded"></script><script type="text/javascript" async="" src="https://cdn.segment.com/analytics.js/v1/DibXczoZI1cqJU2mEOlIRaqWqGa43qQe/analytics.min.js"></script><script type="text/javascript">
+      !function(){var analytics=window.analytics=window.analytics||[];if(!analytics.initialize)if(analytics.invoked)window.console&&console.error&&console.error("Segment snippet included twice.");else{analytics.invoked=!0;analytics.methods=["trackSubmit","trackClick","trackLink","trackForm","pageview","identify","reset","group","track","ready","alias","debug","page","once","off","on","addSourceMiddleware","addIntegrationMiddleware","setAnonymousId","addDestinationMiddleware"];analytics.factory=function(t){return function(){var e=Array.prototype.slice.call(arguments);e.unshift(t);analytics.push(e);return analytics}};for(var t=0;t<analytics.methods.length;t++){var e=analytics.methods[t];analytics[e]=analytics.factory(e)}analytics.load=function(t,e){var n=document.createElement("script");n.type="text/javascript";n.async=!0;n.src="https://cdn.segment.com/analytics.js/v1/"+t+"/analytics.min.js";var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(n,a);analytics._loadOptions=e};analytics.SNIPPET_VERSION="4.1.0";
+      analytics.load("DibXczoZI1cqJU2mEOlIRaqWqGa43qQe");
+      analytics.page();
+      }}();
+    </script>
+
+    <script type="text/javascript">
+
+      analytics.identify(2445581515455, {"role":"admin","email":"***REDACTED***@eko.co.in","created":"2015-07-20T13:48:47+05:00","firstName":null,"lastName":null,"lastSeen":"2026-08-04T06:45:09+00:00","name":"","username":"***REDACTED***","phone":"","organization":"Eko Financial Services","account":"Eko Financial Services","signup_type":null,"account_type":"Customer","account_state":"approved","user_type":"customer","partner_id":null,"days_alive":4032,"api_status":"In design","api_purpose":"","api_type":"Private: selected entities only","on_prem":"","rh_login":"nirmal@eko","rh_login_verified_by":"admin","signup_origin":"website-tshirt","partner":null,"account_id":2445581321965,"domain":"example.3scale.net","self_domain":"example-admin.3scale.net"});
+      analytics.page(null);
+
+      analytics.group(2445581321965, {
+        name: "Eko Financial Services"
+      });
+    </script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/assets/provider/layout/provider-***REDACTED***.js"></script><link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/patternfly_base-cb8bb53693091c648d79.css"><link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/toast-71cc8ccbc609da092285.css"><script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/2078-bc9a4fb2c27d36410960.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/4769-05514c35bf3826e5581b.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/6734-327a7a6a20428d8f4a92.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/6553-6af32c6ecbc3d768b536.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/4692-de8ede4e39a490fa4ba0.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/4572-f0473f6e307edd2e7109.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/2269-f7b5e76fa93b4513f5d1.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/provider.ts-e1938948be4b7529c878.js"></script>
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/2033-78f70add20c75c388d5e.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/6553-0640e342119f639d784f.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/7533-67b7d014362228f771ad.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/2269-ac29b84e7f4efb44b223.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/provider.ts-53b2e039360a9eec7583.css"><link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/1685-d8c00bb515f5d7429ddc.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/6950-8dc3b71ab9000050894a.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/8911-46d2ebeb346db2bfea9d.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/pf_form-c0b915491f81a3b86784.css"><script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/runtime-59d04ec42fa28ebe7008.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/applications_show-316784a02cd1ac3ad9a6.js"></script>
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/5052-779d74593256bd1a7b4a.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/2903-ea925598fe8d406d1fde.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/applications_show-5d73b4354373c08817b9.css">  <script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/6432-09572cdf02b1152dacdb.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/7595-d089fab195ac380469a6.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/4191-f8244bc9218beef0df24.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/inline_chart.ts-ee7fe439b6377d76b254.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/inline_chart-84e6086ef1d359467833.js"></script>
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/inline_chart.ts-6e0936149959fbce8470.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/inline_chart-6e0936149959fbce8470.css">
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/1253-78cb67d8ae500201d59d.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/785-29a1da795f73a7d63652.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/9127-dc4401cb054a4d01b177.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/5623-33204b6a6c3e56096da3.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/change_plan_select.ts-994326e59ca1e420e857.js"></script>
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/1253-874878c36f727a83b1de.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/5058-7054f1564defd4ff3ae8.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/5391-bb7c2226a0c9783f2bad.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/6111-911b4e5621217fb656f3.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/9127-597911e870cfba568c6c.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/3479-16d25c6a4d8257292fd1.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/326-b745dc3314652adf928f.css"></head><body><div class="pf-c-page" id="wrapper"><script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/5426-5b4ee88e0c384b620442.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/2160-8744b65261bdd1cfc107.js"></script>
+<script src="https://d1nbctyd1bqfhd.cloudfront.net/packs/js/masthead.ts-bebf6f0cee3c71b10379.js"></script>
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/5426-dc529a82e66c0856784b.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/773-9f0785fe1f16256bbe63.css">
+<link rel="stylesheet" href="https://d1nbctyd1bqfhd.cloudfront.net/packs/css/masthead.ts-b1ee457012ba34932c82.css"><header class="pf-c-masthead pf-m-display-inline " data-props="{&quot;brandHref&quot;:&quot;/p/admin/dashboard&quot;,&quot;contextSelectorProps&quot;:{&quot;toggle&quot;:{&quot;title&quot;:&quot;Audience&quot;,&quot;icon&quot;:&quot;bullseye&quot;},&quot;menuItems&quot;:[{&quot;title&quot;:&quot;Dashboard&quot;,&quot;href&quot;:&quot;/p/admin/dashboard&quot;,&quot;icon&quot;:&quot;home&quot;,&quot;disabled&quot;:false},{&quot;title&quot;:&quot;Audience&quot;,&quot;href&quot;:&quot;/buyers/accounts&quot;,&quot;icon&quot;:&quot;bullseye&quot;,&quot;disabled&quot;:false},{&quot;title&quot;:&quot;Products&quot;,&quot;href&quot;:&quot;/apiconfig/services&quot;,&quot;icon&quot;:&quot;cubes&quot;,&quot;disabled&quot;:false},{&quot;title&quot;:&quot;Backends&quot;,&quot;href&quot;:&quot;/p/admin/backend_apis&quot;,&quot;icon&quot;:&quot;cube&quot;,&quot;disabled&quot;:false},{&quot;title&quot;:&quot;Account Settings&quot;,&quot;href&quot;:&quot;/p/admin/account&quot;,&quot;icon&quot;:&quot;cog&quot;,&quot;disabled&quot;:false}]},&quot;currentAccount&quot;:&quot;Eko Financial Services&quot;,&quot;currentUser&quot;:&quot;***REDACTED***&quot;,&quot;documentationMenuItems&quot;:[{&quot;title&quot;:&quot;Customer Portal&quot;,&quot;href&quot;:&quot;//access.redhat.com/products/red-hat-3scale&quot;,&quot;icon&quot;:&quot;external-link-alt&quot;,&quot;target&quot;:&quot;_blank&quot;},{&quot;title&quot;:&quot;3scale API Docs&quot;,&quot;href&quot;:&quot;/p/admin/api_docs&quot;,&quot;icon&quot;:&quot;puzzle-piece&quot;},{&quot;title&quot;:&quot;Liquid Reference&quot;,&quot;href&quot;:&quot;/p/admin/liquid_docs&quot;,&quot;icon&quot;:&quot;code&quot;},{&quot;title&quot;:&quot;What's new?&quot;,&quot;href&quot;:&quot;//access.redhat.com/articles/3107441#newfeaturesenhancements&quot;,&quot;icon&quot;:&quot;leaf&quot;,&quot;target&quot;:&quot;_blank&quot;},{&quot;title&quot;:&quot;Quick starts&quot;,&quot;href&quot;:&quot;/p/admin/quickstarts&quot;,&quot;icon&quot;:&quot;book&quot;}],&quot;impersonating&quot;:false,&quot;signOutHref&quot;:&quot;/p/logout&quot;,&quot;verticalNavHidden&quot;:false}" id="header-container"><span class="pf-c-masthead__toggle"><button aria-disabled="false" aria-label="Global navigation" class="pf-c-button pf-m-plain" type="button" data-ouia-component-type="PF4/Button" data-ouia-safe="true" data-ouia-component-id="show_hide_menu"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 448 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M16 132h416c8.837 0 16-7.163 16-16V76c0-8.837-7.163-16-16-16H16C7.163 60 0 67.163 0 76v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16zm0 160h416c8.837 0 16-7.163 16-16v-40c0-8.837-7.163-16-16-16H16c-8.837 0-16 7.163-16 16v40c0 8.837 7.163 16 16 16z"></path></svg></button></span><div class="pf-c-masthead__main"><a class="pf-c-masthead__brand" tabindex="0" href="/p/admin/dashboard"><picture class="pf-c-brand pf-m-picture" style="--pf-c-brand--Width: 220px;"><source srcset="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMzY0IDI0NCI+PGRlZnM+PHN0eWxlPi5he2ZpbGw6I2ZmZjt9LmJ7ZmlsbDojZTAwO308L3N0eWxlPjwvZGVmcz48dGl0bGU+TG9nby1SZWRfSGF0LTNzY2FsZV9BUElfTWFuYWdlbWVudC1BLVJldmVyc2UtUkdCPC90aXRsZT48cGF0aCBjbGFzcz0iYSIgZD0iTTI1MC44OSwyMjAuODljLTEwLjE5LDAtMjAuMjgtMy40My0yNy41Ni0xMC43MWw3LTYuNTZjNi43Niw2LjU2LDEyLjksOC4zMiwyMC40OSw4LjMyLDEwLjMsMCwxNy4xNi01LjMsMTcuMTYtMTIuNjgsMC02LjU2LTYuMTQtMTEuNTUtMTYuNTQtMTEuNTVoLTYuMzR2LTguNDJoNS41MWM5LjI2LDAsMTQuODgtNS45MywxNC44OC0xMi42OVMyNTguOSwxNTUsMjUwLjQ4LDE1NWMtNy4xOCwwLTEyLjQ4LDItMTkuMzUsOC43NGwtNy02LjY2YTM3LDM3LDAsMCwxLDI2LjUyLTExLjEzYzE0LjU2LDAsMjUuMDYsOC4zMiwyNS4wNiwyMCwwLDctNC4xNiwxMy4zMS0xMS44NiwxNi44NSw5LjE2LDIuNywxNC41Nyw5LjM2LDE0LjU3LDE3LjA2QzI3OC40NiwyMTIuMDUsMjY2LjkxLDIyMC44OSwyNTAuODksMjIwLjg5WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNMjkwLDIwNi4xMmEyNy4yMywyNy4yMywwLDAsMCwxNy4yNiw2LjY2YzguMzIsMCwxMi42OS0zLjY0LDEyLjY5LTcuOTEsMC0zLjc0LTIuNi01LjkzLTguNTMtNi43NmwtOS41Ny0xLjM1QzI5MS40NSwxOTUuMywyODYsMTkwLjMxLDI4NiwxODIuMWMwLTkuNjgsOC41My0xNiwyMC43LTE2YTM2LjM0LDM2LjM0LDAsMCwxLDIxLjMyLDYuNzZsLTUuMyw2Ljg2Yy01LjEtMy40My0xMC40LTUuNTEtMTYuNzUtNS41MS02LjEzLDAtMTAuNjEsMi43MS0xMC42MSw3LjE4LDAsMy45NSwyLjUsNS43Miw4Ljc0LDYuNjVsOS41NywxLjM2YzEwLjcxLDEuNTYsMTYsNi42NSwxNiwxNC43NiwwLDkuNTctOS41NywxNi42NC0yMi4xNiwxNi42NC04Ljg0LDAtMTcuMTYtMi42LTIzLjE5LTcuOFoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTM3Ny43NywyMDUuMThsNi4yNCw2Ljc2YTI5LjI1LDI5LjI1LDAsMCwxLTIwLjksOC44NCwyNy40NiwyNy40NiwwLDAsMSwwLTU0LjkxLDMwLjMyLDMwLjMyLDAsMCwxLDIxLjMyLDguODRsLTYuNTUsNy4wN2ExOS42OCwxOS42OCwwLDAsMC0xNC41Ni02LjY1Yy05LjY4LDAtMTcuMTcsOC0xNy4xNywxOC4yLDAsMTAuNCw3LjYsMTguMywxNy4zNywxOC4zQzM2OC45MywyMTEuNjMsMzczLjYxLDIwOS40NSwzNzcuNzcsMjA1LjE4WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNMzg5LjgzLDIwNC42NmMwLTEwLjYsOS4wNS0xNi4xMiwyMS40My0xNi4xMmEzNi40MSwzNi40MSwwLDAsMSwxNC40NSwyLjkydi01LjYyYzAtNy40OS00LjQ3LTExLjIzLTEyLjg5LTExLjIzLTUuMSwwLTEwLjMsMS41Ni0xNi40Myw0LjQ3bC0zLjg1LTcuOGM3LjQ5LTMuNTQsMTQuMzUtNS40MSwyMS43My01LjQxLDEzLjYzLDAsMjEuNjQsNi42NiwyMS42NCwxOC45M3YzNWgtMTAuMnYtNC41OGMtNC41NywzLjc1LTEwLDUuNTEtMTYuNDMsNS41MUMzOTcuNzQsMjIwLjc4LDM4OS44MywyMTQuMTMsMzg5LjgzLDIwNC42NlptMjEuODQsOC40M2EyMC4zOCwyMC4zOCwwLDAsMCwxNC01di05LjI2YTI3LjczLDI3LjczLDAsMCwwLTEzLjYyLTMuMTJjLTcuMjgsMC0xMi4yNywzLjIyLTEyLjI3LDguNzRDMzk5LjgyLDIwOS42Niw0MDQuNzEsMjEzLjA5LDQxMS42NywyMTMuMDlaIi8+PHBhdGggY2xhc3M9ImEiIGQ9Ik00NTguMjYsMjE5Ljg1aC0xMC40di03Mi44bDEwLjQtMi4yOVoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTQ5NC41NiwxNjYuMDhjMTQuNTYsMCwyNS41OCwxMi4wNiwyNS41OCwyNy42NnYzaC00MS44YTE3Ljg0LDE3Ljg0LDAsMCwwLDE3Ljg4LDE1LjE4LDIwLjU2LDIwLjU2LDAsMCwwLDEzLjQyLTQuNjhsNi42Niw2LjU2YTMxLjI1LDMxLjI1LDAsMCwxLTIwLjQ5LDdjLTE1LjYsMC0yNy43Ny0xMi0yNy43Ny0yNy40NUM0NjgsMTc4LjE0LDQ3OS41OCwxNjYuMDgsNDk0LjU2LDE2Ni4wOFpNNDc4LjQ0LDE4OWgzMS40MWMtMS40Ni04LjExLTcuOC0xNC4xNC0xNS41LTE0LjE0QzQ4Ni4yNCwxNzQuODIsNDgwLDE4MC42NCw0NzguNDQsMTg5WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNNTc1Ljg5LDE0Ny4wNWgxMi43OWwyOS43NSw3Mi44SDYwNi41N2wtOC40My0yMS4zMkg1NjUuNTlsLTguNTMsMjEuMzJINTQ1LjczWm0xOC43Miw0Mi40My0xMi42OS0zMS45My0xMi42OSwzMS45M1oiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTYyNS45MSwxNDcuMDVoMzMuN2MxNC4zNSwwLDIzLjgxLDguOTQsMjMuODEsMjEuODQsMCwxMi41OC05LjQ2LDIxLjYzLTIzLjgxLDIxLjYzSDYzNi44M3YyOS4zM0g2MjUuOTFabTEwLjkyLDkuNTZ2MjQuNjVoMjEuNjNjOC44NCwwLDEzLjk0LTUuMDksMTMuOTQtMTIuMzdzLTUuMS0xMi4yOC0xMy45NC0xMi4yOFoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTY5NC42NSwxNDcuMDVoMTAuOTJ2NzIuOEg2OTQuNjVaIi8+PHBhdGggY2xhc3M9ImEiIGQ9Ik03NTIuMzcsMTYwLjU3djU5LjI4SDc0Mi4xOHYtNzIuOGgxNC41NmwyMi44OCw0Ni40OSwyMi43OC00Ni40OUg4MTd2NzIuOGgtMTAuM1YxNjAuNDZsLTI3LjE0LDU0LjE5WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNODI2LjczLDIwNC42NmMwLTEwLjYsOS0xNi4xMiwyMS40My0xNi4xMmEzNi40MSwzNi40MSwwLDAsMSwxNC40NSwyLjkydi01LjYyYzAtNy40OS00LjQ3LTExLjIzLTEyLjg5LTExLjIzLTUuMSwwLTEwLjMsMS41Ni0xNi40NCw0LjQ3bC0zLjg0LTcuOGM3LjQ4LTMuNTQsMTQuMzUtNS40MSwyMS43My01LjQxLDEzLjYzLDAsMjEuNjQsNi42NiwyMS42NCwxOC45M3YzNWgtMTAuMnYtNC41OGMtNC41NywzLjc1LTEwLDUuNTEtMTYuNDMsNS41MUM4MzQuNjQsMjIwLjc4LDgyNi43MywyMTQuMTMsODI2LjczLDIwNC42NlptMjEuODQsOC40M2EyMC4zOCwyMC4zOCwwLDAsMCwxNC01di05LjI2QTI3LjczLDI3LjczLDAsMCwwLDg0OSwxOTUuNzJjLTcuMjgsMC0xMi4yNywzLjIyLTEyLjI3LDguNzRDODM2LjcyLDIwOS42Niw4NDEuNiwyMTMuMDksODQ4LjU3LDIxMy4wOVoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTg4NC43NiwxNjYuOTFoMTAuNHY1LjNhMjEuNjQsMjEuNjQsMCwwLDEsMTUuOTItNi4zNGMxMi4xNiwwLDIwLjU5LDguNTMsMjAuNTksMjAuN3YzMy4yOGgtMTAuM1YxODguMzRjMC04LjIyLTUtMTMuNDItMTMuMjEtMTMuNDJhMTQuOTIsMTQuOTIsMCwwLDAtMTMsNi44NnYzOC4wN2gtMTAuNFoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTk0MS4xMywyMDQuNjZjMC0xMC42LDktMTYuMTIsMjEuNDItMTYuMTJBMzYuNSwzNi41LDAsMCwxLDk3NywxOTEuNDZ2LTUuNjJjMC03LjQ5LTQuNDctMTEuMjMtMTIuOS0xMS4yMy01LjA5LDAtMTAuMjksMS41Ni0xNi40Myw0LjQ3bC0zLjg1LTcuOGM3LjQ5LTMuNTQsMTQuMzYtNS40MSwyMS43NC01LjQxLDEzLjYzLDAsMjEuNjMsNi42NiwyMS42MywxOC45M3YzNUg5Nzd2LTQuNThjLTQuNTgsMy43NS0xMCw1LjUxLTE2LjQzLDUuNTFDOTQ5LDIyMC43OCw5NDEuMTMsMjE0LjEzLDk0MS4xMywyMDQuNjZaTTk2MywyMTMuMDlhMjAuMzgsMjAuMzgsMCwwLDAsMTQtNXYtOS4yNmEyNy43OCwyNy43OCwwLDAsMC0xMy42Mi0zLjEyYy03LjI4LDAtMTIuMjgsMy4yMi0xMi4yOCw4Ljc0Qzk1MS4xMSwyMDkuNjYsOTU2LDIxMy4wOSw5NjMsMjEzLjA5WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNOTk2Ljg3LDE5My4xMkEyNi43MSwyNi43MSwwLDAsMSwxMDIzLjcxLDE2NmEyNS41NiwyNS41NiwwLDAsMSwxNS43LDUuMzF2LTQuMzdoMTAuM3Y1My4zNWMwLDEzLjk0LTguNzQsMjEuNDMtMjQuMjQsMjEuNDNhNDQuMDYsNDQuMDYsMCwwLDEtMjEuMzItNS4ybDQuMDYtOC4xMWM2LDMuMTIsMTEuMzMsNC41NywxNyw0LjU3LDkuMjYsMCwxNC4xNS00LjI2LDE0LjE1LTEyLjU4di01LjcyYTI0LjY5LDI0LjY5LDAsMCwxLTE1LjgxLDUuNjFDMTAwOC41MiwyMjAuMjYsOTk2Ljg3LDIwOC4zLDk5Ni44NywxOTMuMTJabTI3Ljg4LDE4LjFhMTkuMSwxOS4xLDAsMCwwLDE0LjU2LTYuMTRWMTgxLjE2YTE5LjEsMTkuMSwwLDAsMC0xNC41Ni02LjE0Yy0xMCwwLTE3LjY5LDcuOTEtMTcuNjksMTguMVMxMDE0Ljc2LDIxMS4yMiwxMDI0Ljc1LDIxMS4yMloiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTEwODYsMTY2LjA4YzE0LjU2LDAsMjUuNTksMTIuMDYsMjUuNTksMjcuNjZ2M2gtNDEuODFhMTcuODQsMTcuODQsMCwwLDAsMTcuODgsMTUuMTgsMjAuNTQsMjAuNTQsMCwwLDAsMTMuNDItNC42OGw2LjY2LDYuNTZhMzEuMjUsMzEuMjUsMCwwLDEtMjAuNDksN2MtMTUuNiwwLTI3Ljc3LTEyLTI3Ljc3LTI3LjQ1QzEwNTkuNDgsMTc4LjE0LDEwNzEsMTY2LjA4LDEwODYsMTY2LjA4Wk0xMDY5Ljg4LDE4OWgzMS40MWMtMS40Ni04LjExLTcuOC0xNC4xNC0xNS41LTE0LjE0QzEwNzcuNjgsMTc0LjgyLDEwNzEuNDQsMTgwLjY0LDEwNjkuODgsMTg5WiIvPjxwYXRoIGNsYXNzPSJhIiBkPSJNMTEyMS4zNiwxNjYuOTFoMTAuNHY0Ljg5YTIwLjIzLDIwLjIzLDAsMCwxLDE0Ljc3LTUuOTMsMTguODcsMTguODcsMCwwLDEsMTYuNDMsOC43NGM0LjI2LTUuNzIsMTAuMy04Ljc0LDE3Ljg5LTguNzQsMTEuNjUsMCwxOS43Niw4LjUzLDE5Ljc2LDIwLjd2MzMuMjhoLTEwLjNWMTg4LjM0YzAtOC4yMi00LjU3LTEzLjQyLTEyLjE2LTEzLjQyLTUuMzEsMC05LjQ3LDIuNDktMTIuMzgsNy4wN2EyMi4yNCwyMi4yNCwwLDAsMSwuNDIsNC41OHYzMy4yOGgtMTAuNFYxODguMzRjMC04LjIyLTQuNTgtMTMuNDItMTIuMDctMTMuNDJhMTMuNzUsMTMuNzUsMCwwLDAtMTIsNi4zNHYzOC41OWgtMTAuNFoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTEyMzYuOSwxNjYuMDhjMTQuNTYsMCwyNS41OSwxMi4wNiwyNS41OSwyNy42NnYzaC00MS44MWExNy44NCwxNy44NCwwLDAsMCwxNy44OSwxNS4xOCwyMC41MSwyMC41MSwwLDAsMCwxMy40MS00LjY4bDYuNjYsNi41NmEzMS4yNSwzMS4yNSwwLDAsMS0yMC40OSw3Yy0xNS42LDAtMjcuNzctMTItMjcuNzctMjcuNDVDMTIxMC4zOCwxNzguMTQsMTIyMS45MywxNjYuMDgsMTIzNi45LDE2Ni4wOFpNMTIyMC43OCwxODloMzEuNDFjLTEuNDUtOC4xMS03LjgtMTQuMTQtMTUuNDktMTQuMTRDMTIyOC41OCwxNzQuODIsMTIyMi4zNCwxODAuNjQsMTIyMC43OCwxODlaIi8+PHBhdGggY2xhc3M9ImEiIGQ9Ik0xMjcyLjI2LDE2Ni45MWgxMC40djUuM2EyMS42NCwyMS42NCwwLDAsMSwxNS45MS02LjM0YzEyLjE3LDAsMjAuNiw4LjUzLDIwLjYsMjAuN3YzMy4yOGgtMTAuM1YxODguMzRjMC04LjIyLTUtMTMuNDItMTMuMjEtMTMuNDJhMTQuOTEsMTQuOTEsMCwwLDAtMTMsNi44NnYzOC4wN2gtMTAuNFoiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTEzMzYuMTIsMTc1LjY1aC0xMS4yNHYtOC43NGgxMS4yNFYxNTMuMzlsMTAuMjktMi41djE2SDEzNjJ2OC43NGgtMTUuNnYyOC43YzAsNS40MSwyLjE5LDcuMzksNy44LDcuMzlhMjAuMjMsMjAuMjMsMCwwLDAsNy42LTEuMjV2OC43M2EzNS41NiwzNS41NiwwLDAsMS05Ljg4LDEuNTZjLTEwLjMsMC0xNS44MS00Ljg4LTE1LjgxLTE0WiIvPjxwYXRoIGNsYXNzPSJiIiBkPSJNMTI5LDg1LjMxYzEyLjUsMCwzMC42MS0yLjU5LDMwLjYxLTE3LjQ3YTE0LDE0LDAsMCwwLS4zMS0zLjQybC03LjQ1LTMyLjM2Yy0xLjczLTcuMTEtMy4yMy0xMC4zNS0xNS43NC0xNi42LTkuNy01LTMwLjgyLTEzLjE1LTM3LjA4LTEzLjE1LTUuODIsMC03LjU0LDcuNTQtMTQuNDQsNy41NC02LjY4LDAtMTEuNjQtNS42LTE3Ljg5LTUuNi02LDAtOS45Miw0LjEtMTIuOTQsMTIuNSwwLDAtOC40LDIzLjcyLTkuNDgsMjcuMTZhNi4xNSw2LjE1LDAsMCwwLS4yMiwyQzQ0LDU1LjA3LDgwLjMxLDg1LjMxLDEyOSw4NS4zMW0zMi41NS0xMS40M2MxLjcyLDguMTksMS43Miw5LjA1LDEuNzIsMTAuMTMsMCwxNC0xNS43MywyMS43Ny0zNi40MywyMS43N0M4MCwxMDUuNzgsMzkuMDYsNzguNDEsMzkuMDYsNjAuM0ExOC40NSwxOC40NSwwLDAsMSw0MC41Nyw1M0MyMy43Niw1My44MywyLDU2Ljg1LDIsNzZjMCwzMS40Nyw3NC41OCw3MC4yNywxMzMuNjUsNzAuMjcsNDUuMjcsMCw1Ni42OS0yMC40OCw1Ni42OS0zNi42NCwwLTEyLjczLTExLTI3LjE3LTMwLjgyLTM1Ljc5Ii8+PHBhdGggZD0iTTE2MS41MSw3My44OGMxLjcyLDguMTksMS43Miw5LjA1LDEuNzIsMTAuMTMsMCwxNC0xNS43MywyMS43Ny0zNi40MywyMS43N0M4MCwxMDUuNzgsMzkuMDYsNzguNDEsMzkuMDYsNjAuM0ExOC40NSwxOC40NSwwLDAsMSw0MC41Nyw1M2wzLjY3LTkuMDZhNi4xNSw2LjE1LDAsMCwwLS4yMiwyQzQ0LDU1LjA3LDgwLjMxLDg1LjMxLDEyOSw4NS4zMWMxMi41LDAsMzAuNjEtMi41OSwzMC42MS0xNy40N2ExNCwxNCwwLDAsMC0uMzEtMy40MloiLz48cGF0aCBjbGFzcz0iYSIgZD0iTTU4MS4yMiw5NC42MmMwLDExLjg4LDcuMTYsMTcuNjYsMjAuMiwxNy42NmE1Miw1MiwwLDAsMCwxMS44OC0xLjY4Vjk2LjgyQTI0LjUsMjQuNSwwLDAsMSw2MDUuNjIsOThjLTUuMzYsMC03LjM2LTEuNjgtNy4zNi02LjczVjcwLjExaDE1LjU3VjU1LjkxSDU5OC4yNnYtMThsLTE3LDMuNjh2MTQuM0g1NzB2MTQuMmgxMS4yNVptLTUyLjk0LjMxYzAtMy42OCwzLjY4LTUuNDcsOS4yNi01LjQ3YTQzLDQzLDAsMCwxLDEwLjA5LDEuMjZ2Ny4xNkEyMS41NSwyMS41NSwwLDAsMSw1MzcsMTAwLjVjLTUuNDcsMC04LjczLTIuMS04LjczLTUuNTdtNS4yLDE3LjU2YzYsMCwxMC44My0xLjI2LDE1LjM1LTQuMzF2My4zN2gxNi44M1Y3NS45YzAtMTMuNTctOS4xNS0yMS0yNC40LTIxLTguNTIsMC0xNi45MywyLTI2LDYuMWw2LjEsMTIuNTJjNi41Mi0yLjc0LDEyLTQuNDIsMTYuODMtNC40Miw3LDAsMTAuNjIsMi43MywxMC42Miw4LjMxVjgwLjFhNDkuNDIsNDkuNDIsMCwwLDAtMTIuNjItMS41OGMtMTQuMywwLTIyLjkyLDYtMjIuOTIsMTYuNzMsMCw5Ljc4LDcuNzgsMTcuMjQsMjAuMTksMTcuMjRNNDQxLDExMS41NWgxOC4wOFY4Mi43M2gzMC4yOXYyOC44Mkg1MDcuNVYzNy45M0g0ODkuNDFWNjYuMjJINDU5LjEyVjM3LjkzSDQ0MVpNMzcyLjExLDgzLjY4YzAtOCw2LjMxLTE0LjA5LDE0LjYyLTE0LjA5QTE3LjE5LDE3LjE5LDAsMCwxLDM5OC41LDczLjlWOTMuMzVhMTYuMzMsMTYuMzMsMCwwLDEtMTEuNzcsNC40MmMtOC4yMSwwLTE0LjYyLTYuMS0xNC42Mi0xNC4wOW0yNi42LDI3Ljg3aDE2LjgzVjM0LjI1bC0xNywzLjY4VjU4Ljg2YTI4LjIzLDI4LjIzLDAsMCwwLTE0LjE5LTMuNjhjLTE2LjIsMC0yOC45MiwxMi41MS0yOC45MiwyOC41YTI4LjI1LDI4LjI1LDAsMCwwLDI4LjM5LDI4LjYsMjUuMSwyNS4xLDAsMCwwLDE0LjkzLTQuODNabS03Ny4xOS00Mi43YzUuMzcsMCw5Ljg5LDMuNDcsMTEuNjgsOC44M0gzMTBjMS42OS01LjU3LDUuODktOC44MywxMS41Ny04LjgzTTI5Mi44MSw4My43OGMwLDE2LjIsMTMuMjUsMjguODIsMzAuMjksMjguODIsOS4zNiwwLDE2LjItMi41MiwyMy4yNC04LjQxbC0xMS4yNS0xMGMtMi42MywyLjc0LTYuNTIsNC4yMS0xMS4xNSw0LjIxYTE0LjM4LDE0LjM4LDAsMCwxLTEzLjY3LTguODNoMzkuNjVWODUuMzZDMzQ5LjkyLDY3LjY5LDMzOCw1NSwzMjEuODQsNTVhMjguNTgsMjguNTgsMCwwLDAtMjksMjguODFNMjYzLjQ3LDUzLjM5YzYsMCw5LjM2LDMuNzksOS4zNiw4LjMxUzI2OS40Nyw3MCwyNjMuNDcsNzBIMjQ1LjU5VjUzLjM5Wm0tMzYsNTguMTZoMTguMDlWODQuNzNoMTMuNzhsMTMuODgsMjYuODJoMjAuMTlMMjc3LjI1LDgyLjFhMjIuMjcsMjIuMjcsMCwwLDAsMTMuODgtMjAuNzJjMC0xMy4yNS0xMC40MS0yMy40NS0yNi0yMy40NUgyMjcuNVoiLz48L3N2Zz4="><img src="" alt="Red Hat 3scale API Management"></picture></a></div><div class="pf-c-masthead__content"><div class="pf-c-toolbar pf-m-full-height pf-m-static" id="toolbar" data-ouia-component-type="PF4/Toolbar" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Toolbar-1"><div class="pf-c-toolbar__content"><div class="pf-c-toolbar__content-section"><div class="pf-c-toolbar__group pf-m-align-left"><div class="pf-c-toolbar__item"><div data-quickstart-id="context-selector" class="pf-c-dropdown" data-ouia-component-type="PF4/Dropdown" data-ouia-safe="true" data-ouia-component-id="context-selector"><button aria-label="Context selector toggle" data-ouia-component-type="PF4/DropdownToggle" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-DropdownToggle-1" id="pf-dropdown-toggle-id-0" class="pf-c-dropdown__toggle pf-m-plain" type="button" aria-expanded="false" aria-haspopup="true"><span class="pf-c-dropdown__toggle-text"><span class="pf-c-context-selector__toggle-text"><span class="pf-c-icon pf-m-inline pf-c-icon__toggle-inline-icon"><span class="pf-c-icon__content"><i aria-hidden="true" class="fa fa-bullseye"></i></span></span>Audience</span></span><span class="pf-c-dropdown__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 320 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path></svg></span></button></div></div></div><div class="pf-c-toolbar__group pf-m-icon-button-group pf-m-align-right"><div class="pf-c-toolbar__item"><div title="Documentation" class="pf-c-dropdown pf-m-align-right" data-ouia-component-type="PF4/Dropdown" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Dropdown-2"><button aria-label="Documentation toggle" data-ouia-component-type="PF4/DropdownToggle" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-DropdownToggle-2" id="pf-dropdown-toggle-id-1" class="pf-c-dropdown__toggle pf-m-plain" type="button" aria-expanded="false" aria-haspopup="true"><span><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 512 512" aria-hidden="true" role="img" name="Documentation" style="vertical-align: -0.125em;"><path d="M504 256c0 136.997-111.043 248-248 248S8 392.997 8 256C8 119.083 119.043 8 256 8s248 111.083 248 248zM262.655 90c-54.497 0-89.255 22.957-116.549 63.758-3.536 5.286-2.353 12.415 2.715 16.258l34.699 26.31c5.205 3.947 12.621 3.008 16.665-2.122 17.864-22.658 30.113-35.797 57.303-35.797 20.429 0 45.698 13.148 45.698 32.958 0 14.976-12.363 22.667-32.534 33.976C247.128 238.528 216 254.941 216 296v4c0 6.627 5.373 12 12 12h56c6.627 0 12-5.373 12-12v-1.333c0-28.462 83.186-29.647 83.186-106.667 0-58.002-60.165-102-116.531-102zM256 338c-25.365 0-46 20.635-46 46 0 25.364 20.635 46 46 46s46-20.636 46-46c0-25.365-20.635-46-46-46z"></path></svg></span></button></div></div><div class="pf-c-toolbar__item"><div title="Session" class="pf-c-dropdown pf-m-align-right" data-ouia-component-type="PF4/Dropdown" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Dropdown-3"><button aria-label="Session toggle" data-ouia-component-type="PF4/DropdownToggle" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-DropdownToggle-3" id="pf-dropdown-toggle-id-2" class="pf-c-dropdown__toggle pf-m-plain" type="button" aria-expanded="false" aria-haspopup="true"><span><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 448 512" aria-hidden="true" role="img" name="Session" style="vertical-align: -0.125em;"><path d="M224 256c70.7 0 128-57.3 128-128S294.7 0 224 0 96 57.3 96 128s57.3 128 128 128zm89.6 32h-16.7c-22.2 10.2-46.9 16-72.9 16s-50.6-5.8-72.9-16h-16.7C60.2 288 0 348.2 0 422.4V464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48v-41.6c0-74.2-60.2-134.4-134.4-134.4z"></path></svg></span></button></div></div></div></div><div class="pf-c-toolbar__expandable-content" id="toolbar-expandable-content-0"><div class="pf-c-toolbar__group"></div></div></div><div class="pf-c-toolbar__content pf-m-hidden" hidden=""><div class="pf-c-toolbar__group"></div></div></div></div></header><div class="pf-c-page__sidebar pf-m-expanded" data-active-item="listing" data-active-section="applications" data-sections="[{&quot;id&quot;:&quot;accounts&quot;,&quot;title&quot;:&quot;Accounts&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;listing&quot;,&quot;title&quot;:&quot;Listing&quot;,&quot;path&quot;:&quot;/buyers/accounts&quot;},{&quot;id&quot;:&quot;account_plans&quot;,&quot;title&quot;:&quot;Account Plans&quot;,&quot;path&quot;:&quot;/buyers/account_plans&quot;},{&quot;title&quot;:&quot;Settings&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;usage_rules&quot;,&quot;title&quot;:&quot;Usage Rules&quot;,&quot;path&quot;:&quot;/site/usage_rules/edit&quot;},{&quot;id&quot;:&quot;fields_definitions&quot;,&quot;title&quot;:&quot;Fields Definitions&quot;,&quot;path&quot;:&quot;/admin/fields_definitions&quot;}]}]},{&quot;id&quot;:&quot;applications&quot;,&quot;title&quot;:&quot;Applications&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;listing&quot;,&quot;title&quot;:&quot;Listing&quot;,&quot;path&quot;:&quot;/p/admin/applications&quot;},{&quot;id&quot;:&quot;alerts&quot;,&quot;title&quot;:&quot;Alerts&quot;,&quot;path&quot;:&quot;/apiconfig/alerts&quot;}]},{&quot;id&quot;:&quot;finance&quot;,&quot;title&quot;:&quot;Billing&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;earnings&quot;,&quot;title&quot;:&quot;Earnings by month&quot;,&quot;path&quot;:&quot;/finance&quot;},{&quot;id&quot;:&quot;invoices&quot;,&quot;title&quot;:&quot;Invoices&quot;,&quot;path&quot;:&quot;/finance/invoices&quot;},{&quot;title&quot;:&quot;Settings&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;charging_and_gateway&quot;,&quot;title&quot;:&quot;Charging \u0026 Gateway&quot;,&quot;path&quot;:&quot;/finance/settings&quot;},{&quot;id&quot;:&quot;credit_card_policies&quot;,&quot;title&quot;:&quot;Credit Card Policies&quot;,&quot;path&quot;:&quot;/site/settings/edit&quot;}]}]},{&quot;id&quot;:&quot;cms&quot;,&quot;title&quot;:&quot;Developer Portal&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;content&quot;,&quot;title&quot;:&quot;Content&quot;,&quot;path&quot;:&quot;/p/admin/cms/templates&quot;},{&quot;id&quot;:&quot;changes&quot;,&quot;title&quot;:&quot;Drafts&quot;,&quot;path&quot;:&quot;/p/admin/cms/changes&quot;},{&quot;id&quot;:&quot;redirects&quot;,&quot;title&quot;:&quot;Redirects&quot;,&quot;path&quot;:&quot;/p/admin/cms/redirects&quot;},{&quot;id&quot;:&quot;groups&quot;,&quot;title&quot;:&quot;Groups&quot;,&quot;path&quot;:&quot;/p/admin/cms/groups&quot;},{&quot;id&quot;:&quot;logo&quot;,&quot;title&quot;:&quot;Logo&quot;,&quot;path&quot;:&quot;/p/admin/account/logo/edit&quot;},{&quot;id&quot;:&quot;feature_visibility&quot;,&quot;title&quot;:&quot;Feature Visibility&quot;,&quot;path&quot;:&quot;/p/admin/cms/switches&quot;},{&quot;id&quot;:&quot;ActiveDocs&quot;,&quot;title&quot;:&quot;ActiveDocs&quot;,&quot;path&quot;:&quot;/admin/api_docs/services&quot;},{&quot;id&quot;:&quot;separator 0&quot;},{&quot;title&quot;:&quot;Visit Portal&quot;,&quot;path&quot;:&quot;/p/admin/cms/visit_portal&quot;,&quot;target&quot;:&quot;_blank&quot;},{&quot;id&quot;:&quot;separator 1&quot;},{&quot;title&quot;:&quot;Legal Terms&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;signup_licence&quot;,&quot;title&quot;:&quot;Signup&quot;,&quot;path&quot;:&quot;/p/admin/cms/builtin_legal_terms/new?system_name=signup_licence&quot;},{&quot;id&quot;:&quot;service_subscription_licence&quot;,&quot;title&quot;:&quot;Service Subscription&quot;,&quot;path&quot;:&quot;/p/admin/cms/builtin_legal_terms/new?system_name=service_subscription_licence&quot;},{&quot;id&quot;:&quot;new_application_licence&quot;,&quot;title&quot;:&quot;New Application&quot;,&quot;path&quot;:&quot;/p/admin/cms/builtin_legal_terms/new?system_name=new_application_licence&quot;}]},{&quot;title&quot;:&quot;Settings&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;admin_site_dns&quot;,&quot;title&quot;:&quot;Domains \u0026 Access&quot;,&quot;path&quot;:&quot;/site/dns&quot;},{&quot;id&quot;:&quot;security&quot;,&quot;title&quot;:&quot;Security&quot;,&quot;path&quot;:&quot;/site/security/edit&quot;},{&quot;id&quot;:&quot;sso_integrations&quot;,&quot;title&quot;:&quot;SSO Integrations&quot;,&quot;path&quot;:&quot;/p/admin/authentication_providers&quot;}]},{&quot;title&quot;:&quot;Docs&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;liquid_reference&quot;,&quot;title&quot;:&quot;Liquid Reference&quot;,&quot;path&quot;:&quot;/p/admin/liquid_docs&quot;}]}]},{&quot;id&quot;:&quot;messages&quot;,&quot;title&quot;:&quot;Messages&quot;,&quot;items&quot;:[{&quot;id&quot;:&quot;inbox&quot;,&quot;title&quot;:&quot;Inbox&quot;,&quot;path&quot;:&quot;/p/admin/messages&quot;},{&quot;id&quot;:&quot;sent_messages&quot;,&quot;title&quot;:&quot;Sent messages&quot;,&quot;path&quot;:&quot;/p/admin/messages/outbox&quot;},{&quot;id&quot;:&quot;trash&quot;,&quot;title&quot;:&quot;Trash&quot;,&quot;path&quot;:&quot;/p/admin/messages/trash&quot;},{&quot;title&quot;:&quot;Settings&quot;,&quot;subItems&quot;:[{&quot;id&quot;:&quot;email&quot;,&quot;title&quot;:&quot;Support emails&quot;,&quot;path&quot;:&quot;/site/emails/edit&quot;},{&quot;id&quot;:&quot;templates&quot;,&quot;title&quot;:&quot;Email Templates&quot;,&quot;path&quot;:&quot;/p/admin/cms/email_templates&quot;}]}]}]" id="vertical-nav-wrapper"><div class="pf-c-page__sidebar-body"><nav class="pf-c-nav" aria-label="Global" data-ouia-component-type="PF4/Nav" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Nav-1" id="mainmenu"><ul class="pf-c-nav__list"><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-1"><button class="pf-c-nav__link" id="pf-17858259093453f3vf2pogz4" aria-expanded="false">Accounts<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-17858259093453f3vf2pogz4" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-1"><a href="/buyers/accounts" class="pf-c-nav__link">Listing</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-2"><a href="/buyers/account_plans" class="pf-c-nav__link">Account Plans</a></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-2"><button class="pf-c-nav__link" id="pf-1785825909345moap4tha1w" aria-expanded="false">Settings<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909345moap4tha1w" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-3"><a href="/site/usage_rules/edit" class="pf-c-nav__link">Usage Rules</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-4"><a href="/admin/fields_definitions" class="pf-c-nav__link">Fields Definitions</a></li></ul></section></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable pf-m-expanded pf-m-current" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-3"><button class="pf-c-nav__link" id="pf-1785825909345fmzkcraeun" aria-expanded="true">Applications<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909345fmzkcraeun"><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-5"><a href="/p/admin/applications" class="pf-c-nav__link pf-m-current" aria-current="page">Listing</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-6"><a href="/apiconfig/alerts" class="pf-c-nav__link">Alerts</a></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-4"><button class="pf-c-nav__link" id="pf-1785825909346eijcsj8dezm" aria-expanded="false">Billing<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346eijcsj8dezm" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-7"><a href="/finance" class="pf-c-nav__link">Earnings by month</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-8"><a href="/finance/invoices" class="pf-c-nav__link">Invoices</a></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-5"><button class="pf-c-nav__link" id="pf-1785825909346206lfexs7dw" aria-expanded="false">Settings<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346206lfexs7dw" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-9"><a href="/finance/settings" class="pf-c-nav__link">Charging &amp; Gateway</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-10"><a href="/site/settings/edit" class="pf-c-nav__link">Credit Card Policies</a></li></ul></section></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-6"><button class="pf-c-nav__link" id="pf-1785825909346tq4pyt8217" aria-expanded="false">Developer Portal<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346tq4pyt8217" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-11"><a href="/p/admin/cms/templates" class="pf-c-nav__link">Content</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-12"><a href="/p/admin/cms/changes" class="pf-c-nav__link">Drafts</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-13"><a href="/p/admin/cms/redirects" class="pf-c-nav__link">Redirects</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-14"><a href="/p/admin/cms/groups" class="pf-c-nav__link">Groups</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-15"><a href="/p/admin/account/logo/edit" class="pf-c-nav__link">Logo</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-16"><a href="/p/admin/cms/switches" class="pf-c-nav__link">Feature Visibility</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-17"><a href="/admin/api_docs/services" class="pf-c-nav__link">ActiveDocs</a></li><li class="pf-c-divider" role="separator"></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-18"><a href="/p/admin/cms/visit_portal" class="pf-c-nav__link" target="_blank">Visit Portal</a></li><li class="pf-c-divider" role="separator"></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-7"><button class="pf-c-nav__link" id="pf-1785825909346mgdznujh9ce" aria-expanded="false">Legal Terms<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346mgdznujh9ce" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-19"><a href="/p/admin/cms/builtin_legal_terms/new?system_name=signup_licence" class="pf-c-nav__link">Signup</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-20"><a href="/p/admin/cms/builtin_legal_terms/new?system_name=service_subscription_licence" class="pf-c-nav__link">Service Subscription</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-21"><a href="/p/admin/cms/builtin_legal_terms/new?system_name=new_application_licence" class="pf-c-nav__link">New Application</a></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-8"><button class="pf-c-nav__link" id="pf-1785825909346x1npmv2v2f" aria-expanded="false">Settings<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346x1npmv2v2f" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-22"><a href="/site/dns" class="pf-c-nav__link">Domains &amp; Access</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-23"><a href="/site/security/edit" class="pf-c-nav__link">Security</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-24"><a href="/p/admin/authentication_providers" class="pf-c-nav__link">SSO Integrations</a></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-9"><button class="pf-c-nav__link" id="pf-1785825909346dugzgg25mow" aria-expanded="false">Docs<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346dugzgg25mow" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-25"><a href="/p/admin/liquid_docs" class="pf-c-nav__link">Liquid Reference</a></li></ul></section></li></ul></section></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-10"><button class="pf-c-nav__link" id="pf-1785825909346bwns7q7f4nk" aria-expanded="false">Messages<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346bwns7q7f4nk" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-26"><a href="/p/admin/messages" class="pf-c-nav__link">Inbox</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-27"><a href="/p/admin/messages/outbox" class="pf-c-nav__link">Sent messages</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-28"><a href="/p/admin/messages/trash" class="pf-c-nav__link">Trash</a></li><li class="pf-c-nav__item pf-m-expandable" data-ouia-component-type="PF4/NavExpandable" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavExpandable-11"><button class="pf-c-nav__link" id="pf-1785825909346s4fld0i8hga" aria-expanded="false">Settings<span class="pf-c-nav__toggle"><span class="pf-c-nav__toggle-icon"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 256 512" aria-hidden="true" role="img" style="vertical-align: -0.125em;"><path d="M224.3 273l-136 136c-9.4 9.4-24.6 9.4-33.9 0l-22.6-22.6c-9.4-9.4-9.4-24.6 0-33.9l96.4-96.4-96.4-96.4c-9.4-9.4-9.4-24.6 0-33.9L54.3 103c9.4-9.4 24.6-9.4 33.9 0l136 136c9.5 9.4 9.5 24.6.1 34z"></path></svg></span></span></button><section class="pf-c-nav__subnav" aria-labelledby="pf-1785825909346s4fld0i8hga" hidden=""><ul class="pf-c-nav__list"><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-29"><a href="/site/emails/edit" class="pf-c-nav__link">Support emails</a></li><li class="pf-c-nav__item" data-ouia-component-type="PF4/NavItem" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-NavItem-30"><a href="/p/admin/cms/email_templates" class="pf-c-nav__link">Email Templates</a></li></ul></section></li></ul></section></li></ul></nav></div></div><div class="pf-c-page__main" role="main"><section class="pf-c-page__main-nav pf-m-limit-width"><div class="pf-c-page__main-body"><nav aria-label="Local" class="pf-c-nav pf-m-horizontal pf-m-tertiary"><ul class="pf-c-nav__list"><li class="pf-c-nav__item"><a class="pf-c-nav__link pf-m-current" aria-current="page">Application 'NORTHWIND PRIVATE LIMITED's App'</a></li><li class="pf-c-nav__item"><a class="pf-c-nav__link" href="/buyers/stats/applications/1409627345186">Analytics</a></li></ul></nav></div></section><main class="Main" id="content"><section class="pf-c-page__main-section pf-m-light"><div class="pf-c-content"><h1>NORTHWIND PRIVATE LIMITED's App <a class="action edit" href="/p/admin/applications/1409627345186/edit">Edit</a></h1></div></section><section class="pf-c-page__main-section"><div class="pf-l-grid pf-m-gutter pf-m-all-6-col"><div class="pf-l-grid__item"><div class="pf-l-flex pf-m-column pf-m-flex-1"><div class="pf-l-flex__item"><div class="pf-c-card"><div class="pf-c-card__body"><dl aria-label="Application details list" class="pf-c-description-list pf-m-horizontal"><div class="pf-c-description-list__group"><dt class="pf-c-description-list__term"><span class="pf-c-description-list__text">Account</span></dt><dd class="pf-c-description-list__description"><div class="pf-c-description-list__text"><a href="/buyers/accounts/2445585341561">NORTHWIND PRIVATE LIMITED</a></div></dd></div><div class="pf-c-description-list__group"><dt class="pf-c-description-list__term"><span class="pf-c-description-list__text">Description</span></dt><dd class="pf-c-description-list__description"><div class="pf-c-description-list__text">Default application created on signup.</div></dd></div><div class="pf-c-description-list__group"><dt class="pf-c-description-list__term"><span class="pf-c-description-list__text">Service</span></dt><dd class="pf-c-description-list__description"><div class="pf-c-description-list__text"><a href="/apiconfig/services/2555417728478">API</a></div></dd></div><div class="pf-c-description-list__group" id="cinstance_state"><dt class="pf-c-description-list__term"><span class="pf-c-description-list__text">State</span></dt><dd class="pf-c-description-list__description"><div class="pf-c-description-list__text">Pending<span class="pf-m-force-float-right"><script>
+//<![CDATA[
+
+  // TODO: non-intrusive Javascript
+  function toggle_accept_reject() {
+    $('#rejectBox').toggle(); $('#acceptBox').toggle();
+  }
+
+//]]>
+</script>
+<span id="acceptBox">
+  <form class="action" id="edit_cinstance_1409627345186" action="/p/admin/applications/1409627345186/accept" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="put" autocomplete="off"><input type="hidden" name="authenticity_token" value="W8WwVFyyJ60QCeoGuwpAcs5tuorPwO_-v9IlsRwVQw01rfmW5heI2OBvtQArq-khHRUHGH4XcCEc2-ZX-bUfCe" autocomplete="off">
+    <input type="submit" name="commit" value="Accept" class="outline-button-thin--positive" data-disable-with="Accept">
+    or
+    <a onclick="toggle_accept_reject()" class="outline-button-thin--negative" href="#rejectBox">Reject</a>
+</form></span>
+
+<div id="rejectBox" style="display: none;">
+  <hr>
+  <form class="edit_cinstance" id="edit_cinstance_1409627345186" action="/p/admin/applications/1409627345186/reject" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="delete" autocomplete="off"><input type="hidden" name="authenticity_token" value="BNcT4VIyz2lUmLZ5PCOodCqdXJ0GDSm3M15qmL06w7CUE4yt9trAWJY5R4LtwiOmvEexRmsSVxUgO60YIbTFw2" autocomplete="off">
+    <label>Reason for rejection? (to be appended to message dispatched to user)</label>
+    <textarea name="reason" id="reason" class="short" cols="30" rows="5"></textarea>
+
+      <a onclick="toggle_accept_reject()" class="outline-button-thin--positive" href="#">Accept</a>
+      or
+      <input type="submit" name="commit" value="Reject" class="outline-button-thin--negative" data-disable-with="Reject">
+</form></div>
+</span></div></dd></div></dl></div></div></div><div class="pf-l-flex__item" data-object="cinstance" data-url="/p/admin/applications/1409627345186.json" id="application_keys"><div class="pf-c-card"><div class="pf-c-card__title">API Credentials</div>  <table id="keys" class="pf-c-table pf-m-no-border-rows">
+    <tbody><tr>
+      <td class="pf-m-fit-content">
+        User Key
+      </td>
+      <td class="pf-m-truncate pf-m-width-max">
+        <span id="cinstance-user-key" title="***REDACTED***">***REDACTED***</span>
+      </td>
+      <td class="pf-m-fit-content">
+          <a class="fancybox action edit" data-autodimensions="true" title="Set a custom User Key" href="/p/admin/applications/1409627345186/keys/***REDACTED***/edit"></a>
+        <a data-confirm="Are you sure?" class="action refresh" rel="nofollow" data-method="put" href="/p/admin/applications/1409627345186/change_user_key">Regenerate</a>
+      </td>
+    </tr>
+  </tbody></table>
+</div></div><div class="pf-l-flex__item"><div class="pf-c-card" id="referrer_filters"><div class="pf-c-card__title">Referrer filters</div><div class="pf-c-card__body"><p>Specify allowed referrer domains or IP addresses. Wildcards (*.example.org) are also accepted.</p>
+
+<div id="referrer-filters-form">
+  <form action="/p/admin/applications/1409627345186/referrer_filters" accept-charset="UTF-8" data-remote="true" method="post"><input type="hidden" name="authenticity_token" value="84uGJHCccxhSJdp8tLn41OrSB_7EXagprkPipbzXWF00JbBhI5Fv3zLM9LieAn8BCGcVpY4-Dazd7mBdpbWAOC" autocomplete="off">
+    <input type="text" name="referrer_filter" id="referrer_filter">
+    <button type="submit" class="pf-c-button pf-m-primary action next button add">Add Filter</button>
+</form></div>
+<div id="referrer-filters-limit" style="display:none;">
+  <p class="mini_info">At most 5 referrer
+  filters are allowed.</p>
+</div>
+
+<table class="pf-c-table" role="grid">
+</table>
+</div></div></div><div class="pf-l-flex__item"><div class="pf-c-card"><div class="pf-c-card__title">Usage in last 30 days</div><div class="pf-c-card__body">
+
+<div id="mini-charts">
+    <div class="charts inlinechart" id="chart-2555417931296">
+      <div class="inline-chart-container" id="inline-chart-container-2555417931296" data-unit-pluralized="hits" data-end-point="/stats/api/applications/1409627345186/usage" data-metric-name="hits" data-title="Hits"><div class="metric-name" title="Hits">Hits</div><div class="total">0 hits</div><div class="inline-chart-graph c3" style="max-height: 84px; position: relative;"><svg width="370.3984375" height="84" style="overflow: hidden;"><defs><clipPath id="c3-1785825909611-clip"><rect width="367.3984375" height="72"></rect></clipPath><clipPath id="c3-1785825909611-clip-xaxis"><rect x="-31" y="-20" width="429.3984375" height="28"></rect></clipPath><clipPath id="c3-1785825909611-clip-yaxis"><rect x="-29" y="-4" width="21" height="96"></rect></clipPath><clipPath id="c3-1785825909611-clip-grid"><rect width="367.3984375" height="72"></rect></clipPath><clipPath id="c3-1785825909611-clip-subchart"><rect width="367.3984375"></rect></clipPath></defs><g transform="translate(1.5,4.5)"><text class="c3-text c3-empty" text-anchor="middle" dominant-baseline="middle" x="183.69921875" y="36" style="opacity: 0;"></text><rect class="c3-zoom-rect" width="367.3984375" height="72" style="opacity: 0;"></rect><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip)" class="c3-regions" style="visibility: visible;"></g><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-grid)" class="c3-grid" style="visibility: visible;"><g class="c3-xgrid-focus"><line class="c3-xgrid-focus" x1="-10" x2="-10" y1="0" y2="72" style="visibility: hidden;"></line></g></g><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip)" class="c3-chart"><g class="c3-event-rects c3-event-rects-single" style="fill-opacity: 0;"><rect class=" c3-event-rect c3-event-rect-0" x="-1.92578125" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-1" x="10.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-2" x="22.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-3" x="34.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-4" x="46.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-5" x="58.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-6" x="70.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-7" x="82.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-8" x="94.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-9" x="106.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-10" x="118.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-11" x="130.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-12" x="142.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-13" x="154.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-14" x="166.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-15" x="178.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-16" x="190.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-17" x="202.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-18" x="214.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-19" x="226.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-20" x="238.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-21" x="250.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-22" x="262.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-23" x="274.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-24" x="286.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-25" x="298.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-26" x="310.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-27" x="322.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-28" x="334.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-29" x="346.07421875" y="0" width="11.8515625" height="72"></rect><rect class=" c3-event-rect c3-event-rect-30" x="358.07421875" y="0" width="11.8515625" height="72"></rect></g><g class="c3-chart-bars"><g class="c3-chart-bar c3-target c3-target-hits" style="pointer-events: none;"><g class=" c3-shapes c3-shapes-hits c3-bars c3-bars-hits" style="cursor: pointer;"></g></g></g><g class="c3-chart-lines"><g class="c3-chart-line c3-target c3-target-hits" style="opacity: 1; pointer-events: none;"><g class=" c3-shapes c3-shapes-hits c3-lines c3-lines-hits"><path class=" c3-shape c3-shape c3-line c3-line-hits" d="M4,72L16,72L28,72L40,72L52,72L64,72L76,72L88,72L100,72L112,72L124,72L136,72L148,72L160,72L172,72L184,72L196,72L208,72L220,72L232,72L244,72L256,72L268,72L280,72L292,72L304,72L316,72L328,72L340,72L352,72L364,72" style="stroke: rgb(31, 119, 180); opacity: 1;"></path></g><g class=" c3-shapes c3-shapes-hits c3-areas c3-areas-hits"><path class=" c3-shape c3-shape c3-area c3-area-hits" d="M 4 72" style="fill: rgb(31, 119, 180); opacity: 0.2;"></path></g><g class=" c3-selected-circles c3-selected-circles-hits"></g><g class=" c3-shapes c3-shapes-hits c3-circles c3-circles-hits" style="cursor: pointer;"><circle class=" c3-shape c3-shape-0 c3-circle c3-circle-0" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="4" cy="72"></circle><circle class=" c3-shape c3-shape-1 c3-circle c3-circle-1" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="16" cy="72"></circle><circle class=" c3-shape c3-shape-2 c3-circle c3-circle-2" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="28" cy="72"></circle><circle class=" c3-shape c3-shape-3 c3-circle c3-circle-3" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="40" cy="72"></circle><circle class=" c3-shape c3-shape-4 c3-circle c3-circle-4" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="52" cy="72"></circle><circle class=" c3-shape c3-shape-5 c3-circle c3-circle-5" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="64" cy="72"></circle><circle class=" c3-shape c3-shape-6 c3-circle c3-circle-6" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="76" cy="72"></circle><circle class=" c3-shape c3-shape-7 c3-circle c3-circle-7" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="88" cy="72"></circle><circle class=" c3-shape c3-shape-8 c3-circle c3-circle-8" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="100" cy="72"></circle><circle class=" c3-shape c3-shape-9 c3-circle c3-circle-9" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="112" cy="72"></circle><circle class=" c3-shape c3-shape-10 c3-circle c3-circle-10" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="124" cy="72"></circle><circle class=" c3-shape c3-shape-11 c3-circle c3-circle-11" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="136" cy="72"></circle><circle class=" c3-shape c3-shape-12 c3-circle c3-circle-12" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="148" cy="72"></circle><circle class=" c3-shape c3-shape-13 c3-circle c3-circle-13" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="160" cy="72"></circle><circle class=" c3-shape c3-shape-14 c3-circle c3-circle-14" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="172" cy="72"></circle><circle class=" c3-shape c3-shape-15 c3-circle c3-circle-15" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="184" cy="72"></circle><circle class=" c3-shape c3-shape-16 c3-circle c3-circle-16" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="196" cy="72"></circle><circle class=" c3-shape c3-shape-17 c3-circle c3-circle-17" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="208" cy="72"></circle><circle class=" c3-shape c3-shape-18 c3-circle c3-circle-18" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="220" cy="72"></circle><circle class=" c3-shape c3-shape-19 c3-circle c3-circle-19" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="232" cy="72"></circle><circle class=" c3-shape c3-shape-20 c3-circle c3-circle-20" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="244" cy="72"></circle><circle class=" c3-shape c3-shape-21 c3-circle c3-circle-21" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="256" cy="72"></circle><circle class=" c3-shape c3-shape-22 c3-circle c3-circle-22" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="268" cy="72"></circle><circle class=" c3-shape c3-shape-23 c3-circle c3-circle-23" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="280" cy="72"></circle><circle class=" c3-shape c3-shape-24 c3-circle c3-circle-24" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="292" cy="72"></circle><circle class=" c3-shape c3-shape-25 c3-circle c3-circle-25" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="304" cy="72"></circle><circle class=" c3-shape c3-shape-26 c3-circle c3-circle-26" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="316" cy="72"></circle><circle class=" c3-shape c3-shape-27 c3-circle c3-circle-27" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="328" cy="72"></circle><circle class=" c3-shape c3-shape-28 c3-circle c3-circle-28" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="340" cy="72"></circle><circle class=" c3-shape c3-shape-29 c3-circle c3-circle-29" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="352" cy="72"></circle><circle class=" c3-shape c3-shape-30 c3-circle c3-circle-30" r="2.5" style="fill: rgb(31, 119, 180); opacity: 0;" cx="364" cy="72"></circle></g></g></g><g class="c3-chart-arcs" transform="translate(183.69921875,31)"><text class="c3-chart-arcs-title" style="text-anchor: middle; opacity: 0;"></text></g><g class="c3-chart-texts"><g class="c3-chart-text c3-target c3-target-hits" style="opacity: 1; pointer-events: none;"><g class=" c3-texts c3-texts-hits"></g></g></g></g><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-grid)" class="c3-grid c3-grid-lines"><g class="c3-xgrid-lines"></g><g class="c3-ygrid-lines"></g></g><g class="c3-axis c3-axis-x" clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-xaxis)" transform="translate(0,72)" style="visibility: hidden; opacity: 1;"><text class="c3-axis-x-label" transform="" style="text-anchor: end;" x="367.3984375" dx="-0.5em" dy="-0.5em"></text><g class="tick" transform="translate(4, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">0</tspan></text></g><g class="tick" transform="translate(16, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">1</tspan></text></g><g class="tick" transform="translate(28, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">2</tspan></text></g><g class="tick" transform="translate(40, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">3</tspan></text></g><g class="tick" transform="translate(52, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">4</tspan></text></g><g class="tick" transform="translate(64, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">5</tspan></text></g><g class="tick" transform="translate(76, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">6</tspan></text></g><g class="tick" transform="translate(88, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">7</tspan></text></g><g class="tick" transform="translate(100, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">8</tspan></text></g><g class="tick" transform="translate(112, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">9</tspan></text></g><g class="tick" transform="translate(124, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">10</tspan></text></g><g class="tick" transform="translate(136, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">11</tspan></text></g><g class="tick" transform="translate(148, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">12</tspan></text></g><g class="tick" transform="translate(160, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">13</tspan></text></g><g class="tick" transform="translate(172, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">14</tspan></text></g><g class="tick" transform="translate(184, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">15</tspan></text></g><g class="tick" transform="translate(196, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">16</tspan></text></g><g class="tick" transform="translate(208, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">17</tspan></text></g><g class="tick" transform="translate(220, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">18</tspan></text></g><g class="tick" transform="translate(232, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">19</tspan></text></g><g class="tick" transform="translate(244, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">20</tspan></text></g><g class="tick" transform="translate(256, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">21</tspan></text></g><g class="tick" transform="translate(268, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">22</tspan></text></g><g class="tick" transform="translate(280, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">23</tspan></text></g><g class="tick" transform="translate(292, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">24</tspan></text></g><g class="tick" transform="translate(304, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">25</tspan></text></g><g class="tick" transform="translate(316, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">26</tspan></text></g><g class="tick" transform="translate(328, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">27</tspan></text></g><g class="tick" transform="translate(340, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">28</tspan></text></g><g class="tick" transform="translate(352, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">29</tspan></text></g><g class="tick" transform="translate(364, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">30</tspan></text></g><path class="domain" d="M0,6V0H367.3984375V6"></path></g><g class="c3-axis c3-axis-y" clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-yaxis)" transform="translate(0,0)" style="visibility: hidden; opacity: 1;"><text class="c3-axis-y-label" transform="rotate(-90)" style="text-anchor: end;" x="0" dx="-0.5em" dy="1.2em"></text><path class="domain" d="M-6,1H0V72H-6"></path></g><g class="c3-axis c3-axis-y2" transform="translate(367.3984375,0)" style="visibility: hidden; opacity: 1;"><text class="c3-axis-y2-label" transform="rotate(-90)" style="text-anchor: end;" x="0" dx="-0.5em" dy="-0.5em"></text><g class="tick" transform="translate(0,72)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0</tspan></text></g><g class="tick" transform="translate(0,65)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.1</tspan></text></g><g class="tick" transform="translate(0,58)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.2</tspan></text></g><g class="tick" transform="translate(0,51)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.3</tspan></text></g><g class="tick" transform="translate(0,44)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.4</tspan></text></g><g class="tick" transform="translate(0,37)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.5</tspan></text></g><g class="tick" transform="translate(0,30)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.6</tspan></text></g><g class="tick" transform="translate(0,23)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.7</tspan></text></g><g class="tick" transform="translate(0,16)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.8</tspan></text></g><g class="tick" transform="translate(0,9)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">0.9</tspan></text></g><g class="tick" transform="translate(0,1)" style="opacity: 1;"><line x2="6"></line><text x="9" y="0" style="text-anchor: start;"><tspan x="9" dy="3">1</tspan></text></g><path class="domain" d="M6,1H0V72H6"></path></g></g><g transform="translate(1.5,84.5)" style="visibility: hidden;"><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-subchart)" class="c3-chart"><g class="c3-chart-bars"></g><g class="c3-chart-lines"></g></g><g clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip)" class="c3-brush" style="pointer-events: all; -webkit-tap-highlight-color: rgba(0, 0, 0, 0);"><rect class="background" x="0" width="367.3984375" style="visibility: hidden; cursor: crosshair;"></rect><rect class="extent" x="0" width="0" style="cursor: move;"></rect><g class="resize e" transform="translate(0,0)" style="cursor: ew-resize; display: none;"><rect x="-3" width="6" height="6" style="visibility: hidden;"></rect></g><g class="resize w" transform="translate(0,0)" style="cursor: ew-resize; display: none;"><rect x="-3" width="6" height="6" style="visibility: hidden;"></rect></g></g><g class="c3-axis-x" transform="translate(0,0)" clip-path="url(https://example-admin.3scale.net/p/admin/applications/1409627345186#c3-1785825909611-clip-xaxis)" style="visibility: hidden; opacity: 1;"><g class="tick" transform="translate(4, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">0</tspan></text></g><g class="tick" transform="translate(16, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">1</tspan></text></g><g class="tick" transform="translate(28, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">2</tspan></text></g><g class="tick" transform="translate(40, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">3</tspan></text></g><g class="tick" transform="translate(52, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">4</tspan></text></g><g class="tick" transform="translate(64, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">5</tspan></text></g><g class="tick" transform="translate(76, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">6</tspan></text></g><g class="tick" transform="translate(88, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">7</tspan></text></g><g class="tick" transform="translate(100, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">8</tspan></text></g><g class="tick" transform="translate(112, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">9</tspan></text></g><g class="tick" transform="translate(124, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">10</tspan></text></g><g class="tick" transform="translate(136, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">11</tspan></text></g><g class="tick" transform="translate(148, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">12</tspan></text></g><g class="tick" transform="translate(160, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">13</tspan></text></g><g class="tick" transform="translate(172, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">14</tspan></text></g><g class="tick" transform="translate(184, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">15</tspan></text></g><g class="tick" transform="translate(196, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">16</tspan></text></g><g class="tick" transform="translate(208, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">17</tspan></text></g><g class="tick" transform="translate(220, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">18</tspan></text></g><g class="tick" transform="translate(232, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">19</tspan></text></g><g class="tick" transform="translate(244, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">20</tspan></text></g><g class="tick" transform="translate(256, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">21</tspan></text></g><g class="tick" transform="translate(268, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">22</tspan></text></g><g class="tick" transform="translate(280, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">23</tspan></text></g><g class="tick" transform="translate(292, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">24</tspan></text></g><g class="tick" transform="translate(304, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">25</tspan></text></g><g class="tick" transform="translate(316, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">26</tspan></text></g><g class="tick" transform="translate(328, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">27</tspan></text></g><g class="tick" transform="translate(340, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: block;"><tspan x="0" dy=".71em" dx="0">28</tspan></text></g><g class="tick" transform="translate(352, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">29</tspan></text></g><g class="tick" transform="translate(364, 0)" style="opacity: 1;"><line x1="0" x2="0" y2="6"></line><text x="0" y="9" transform="" style="text-anchor: middle; display: none;"><tspan x="0" dy=".71em" dx="0">30</tspan></text></g><path class="domain" d="M0,6V0H367.3984375V6"></path></g></g><g transform="translate(0,84)" style="visibility: hidden;"></g><text class="c3-title" x="185.19921875" y="0"></text></svg><div class="c3-tooltip-container" style="position: absolute; pointer-events: none; display: none;"></div></div></div>    </div>
+</div>
+</div></div></div><div class="pf-l-flex__item"><div class="pf-c-card"><div class="pf-c-card__title">Current utilization</div><div class="pf-c-card__body"><div id="application-utilization">
+    <p>Overview of the current state of this application's limits</p>
+
+    <table class="pf-c-table" role="grid" aria-label="Utilization metrics table">
+      <thead>
+        <tr role="row">
+          <th role="columnheader" scope="col">Metric Name</th>
+          <th role="columnheader" scope="col">Period</th>
+          <th role="columnheader" scope="col">Values</th>
+          <th role="columnheader" scope="col">%</th>
+        </tr>
+      </thead>
+
+      <tbody>
+          <tr role="row">
+            <td role="cell" data-label="Metric Name">
+              <b>verificationendpoint</b>&nbsp;(verificationendpoint)
+            </td>
+            <td role="cell" data-label="Period">
+              per <b>eternity</b>
+            </td>
+            <td role="cell" data-label="Values" class="utilization">
+              <span class="above-0">0/0</span>
+            </td>
+            <td role="cell" data-label="%" class="utilization">
+              <span class="above-0">0.0</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Metric Name">
+              <b>Hits</b>&nbsp;(hits)
+            </td>
+            <td role="cell" data-label="Period">
+              per <b>hour</b>
+            </td>
+            <td role="cell" data-label="Values" class="utilization">
+              <span class="above-0">0/150000</span>
+            </td>
+            <td role="cell" data-label="%" class="utilization">
+              <span class="above-0">0.0</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Metric Name">
+              <b>Hits</b>&nbsp;(hits)
+            </td>
+            <td role="cell" data-label="Period">
+              per <b>day</b>
+            </td>
+            <td role="cell" data-label="Values" class="utilization">
+              <span class="above-0">0/10000000</span>
+            </td>
+            <td role="cell" data-label="%" class="utilization">
+              <span class="above-0">0.0</span>
+            </td>
+          </tr>
+          <tr role="row">
+            <td role="cell" data-label="Metric Name">
+              <b>Hits</b>&nbsp;(hits)
+            </td>
+            <td role="cell" data-label="Period">
+              per <b>month</b>
+            </td>
+            <td role="cell" data-label="Values" class="utilization">
+              <span class="above-0">0/200000000</span>
+            </td>
+            <td role="cell" data-label="%" class="utilization">
+              <span class="above-0">0.0</span>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+</div>
+</div></div></div></div></div><div class="pf-l-grid__item"><div class="pf-l-flex pf-m-column pf-m-flex-1"><div class="pf-l-flex__item"><div class="pf-c-card"><div class="pf-c-card__body"><div id="plan-widget-with-actions">
+  <h3><a href="/apiconfig/application_plans/2357355834244/edit">Application Plan: Basic</a></h3>
+
+    <div class="operations">
+        <a class="button-to action new" data-method="post" data-remote="true" href="/buyers/contracts/1409627345186/custom_application_plans">Convert to a Custom Plan</a>
+    </div>
+  <table class="plan_widget list list-checkmarks">
+
+
+    <tbody><tr><th class="header" colspan="3">Features</th></tr>
+
+      <tr class="feature enabled">
+        <th colspan="2">Unlimited Greetings</th>
+        <td>
+            <i class="included fas fa-check-circle" title="Feature is enabled for this plan"></i>
+        </td>
+      </tr>
+      <tr class="feature disabled">
+        <th colspan="2">24/7 support</th>
+        <td>
+            <i class="excluded fas fa-times-circle" title="Feature is disabled for this plan"></i>
+        </td>
+      </tr>
+      <tr class="feature disabled">
+        <th colspan="2">Unlimited calls</th>
+        <td>
+            <i class="excluded fas fa-times-circle" title="Feature is disabled for this plan"></i>
+        </td>
+      </tr>
+
+    <tr><th class="header" colspan="3">Limits</th></tr>
+
+        <tr class="usage_limit" id="metric_2555417931296_limits">
+          <th rowspan="3">
+            <span title="Hits">Hits</span>
+          </th>
+	        <td colspan="2">
+  150000 hit / hour
+</td>
+
+        </tr>
+
+            <tr class="usage_limit">
+              <td colspan="2">
+  10000000 hit / day
+</td>
+
+            </tr>
+            <tr class="usage_limit">
+              <td colspan="2">
+  200000000 hit / month
+</td>
+
+            </tr>
+
+
+      <tr><th class="header" colspan="3">Metrics</th></tr>
+          <tr class="feature unlimited_metric" id="metric_2555417935506_unlimited">
+            <th rowspan="1"> <span title="transaction endpoint">transaction endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555417935507_unlimited">
+            <th rowspan="1"> <span title="customer recipient endpoint">customer recipient endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555417935511_unlimited">
+            <th rowspan="1"> <span title="bank endpoint">bank endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555417981971_unlimited">
+            <th rowspan="1"> <span title="loan_endpoint">loan_endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555417981973_unlimited">
+            <th rowspan="1"> <span title="notification_endpoint">notification_endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418084665_unlimited">
+            <th rowspan="1"> <span title="ekopay_endpoint">ekopay_endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418106072_unlimited">
+            <th rowspan="1"> <span title="pan_verification_endpoint">pan_verification_endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418112929_unlimited">
+            <th rowspan="1"> <span title="Get Services Endpoint">Get Services Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418112930_unlimited">
+            <th rowspan="1"> <span title="Otp Request Endpoint">Otp Request Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418112966_unlimited">
+            <th rowspan="1"> <span title="VerifyUser">VerifyUser</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418112967_unlimited">
+            <th rowspan="1"> <span title="OnboardUser">OnboardUser</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418112968_unlimited">
+            <th rowspan="1"> <span title="ActivateService">ActivateService</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418113282_unlimited">
+            <th rowspan="1"> <span title="connect_request">connect_request</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418120468_unlimited">
+            <th rowspan="1"> <span title="evmsendpoint">evmsendpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418121073_unlimited">
+            <th rowspan="1"> <span title="indonepalendpoint">indonepalendpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418121814_unlimited">
+            <th rowspan="1"> <span title="user_authentication">user_authentication</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418141716_unlimited">
+            <th rowspan="1"> <span title="blockuserendpint">blockuserendpint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418228002_unlimited">
+            <th rowspan="1"> <span title="CustomerRecipientEndpointVersion2">CustomerRecipientEndpointVersion2</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418228003_unlimited">
+            <th rowspan="1"> <span title="Transaction Endpoint Version 2">Transaction Endpoint Version 2</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418228004_unlimited">
+            <th rowspan="1"> <span title="Verification Endpoint Version2">Verification Endpoint Version2</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418228192_unlimited">
+            <th rowspan="1"> <span title="Settlement Endpoint">Settlement Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418399676_unlimited">
+            <th rowspan="1"> <span title="Token">Token</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555418400215_unlimited">
+            <th rowspan="1"> <span title="UserService">UserService</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419080779_unlimited">
+            <th rowspan="1"> <span title="Agent Network Endpoint v1 (Project Infinity)">Agent Network Endpoint v1 (Project Infinity)</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419295986_unlimited">
+            <th rowspan="1"> <span title="X to Z Customer Endpoint">X to Z Customer Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419295987_unlimited">
+            <th rowspan="1"> <span title="X to Z User Endpoint">X to Z User Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419295988_unlimited">
+            <th rowspan="1"> <span title="X to Z Tools Endpoint">X to Z Tools Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419297090_unlimited">
+            <th rowspan="1"> <span title="X to Z Admin Endpoint">X to Z Admin Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+          <tr class="feature unlimited_metric" id="metric_2555419308253_unlimited">
+            <th rowspan="1"> <span title="Health Check Endpoint">Health Check Endpoint</span></th>
+            <td colspan="2"><i class="included fas fa-check-circle"></i></td>
+          </tr>
+
+</tbody></table>
+
+</div>
+</div></div></div><div class="pf-l-flex__item"><div data-application-plans="[{&quot;id&quot;:2357355955458,&quot;name&quot;:&quot;Test Appplication Plan&quot;},{&quot;id&quot;:2357356225779,&quot;name&quot;:&quot;Test Request Rate Limiting&quot;},{&quot;id&quot;:2357355862713,&quot;name&quot;:&quot;TopPartners&quot;},{&quot;id&quot;:2357355834245,&quot;name&quot;:&quot;Unlimited&quot;}]" data-path="/p/admin/applications/1409627345186/change_plan" id="change_plan_select"><article id="change_plan_card" class="pf-c-card" data-ouia-component-type="PF4/Card" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Card-1"><div class="pf-c-card__body"><form novalidate="" accept-charset="UTF-8" action="/p/admin/applications/1409627345186/change_plan" method="post" class="pf-c-form"><input name="authenticity_token" type="hidden" value="nYzS0wai8dJHeyObHALQ6_ntvmzG4uoTASe45_rSewuGqTeYxZIofXB_0azUngTj-2tgWb2JATN4sDD_CWoNfs"><input name="utf8" type="hidden" value="✓"><input name="_method" type="hidden" value="put"><div class="pf-c-form__group"><div class="pf-c-form__group-label"><label class="pf-c-form__label" for="cinstance_plan_id"><span class="pf-c-form__label-text">Change plan</span></label> </div><div class="pf-c-form__group-control"><div class="pf-c-select" data-ouia-component-type="PF4/Select" data-ouia-safe="true" data-ouia-component-id="Change plan"><div class="pf-c-select__toggle pf-m-typeahead"><div class="pf-c-select__toggle-wrapper"><input class="pf-c-form-control pf-c-select__toggle-typeahead" id="pf-select-toggle-id-0-select-typeahead" aria-label="" placeholder="Select plan" type="text" autocomplete="off" value=""></div><button id="pf-select-toggle-id-0" aria-labelledby=" pf-select-toggle-id-0" aria-expanded="false" aria-haspopup="listbox" type="button" class="pf-c-button pf-c-select__toggle-button pf-m-plain" aria-label="Options menu" tabindex="-1"><svg fill="currentColor" height="1em" width="1em" viewBox="0 0 320 512" aria-hidden="true" role="img" class="pf-c-select__toggle-arrow" style="vertical-align: -0.125em;"><path d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"></path></svg></button></div></div></div></div><div class="pf-c-form__group pf-m-action"><div class="pf-c-form__group-control"><div class="pf-c-form__actions"><button aria-disabled="true" class="pf-c-button pf-m-primary pf-m-disabled" disabled="" type="submit" data-ouia-component-type="PF4/Button" data-ouia-safe="true" data-ouia-component-id="OUIA-Generated-Button-primary-1">Change plan</button></div></div></div></form></div></article></div></div></div></div></div></section></main><hr class="pf-c-divider"><footer class="pf-c-page__main-section"><div class="pf-l-flex"><div class="pf-l-flex__item"><a target="_blank" href="//access.redhat.com/products/red-hat-3scale#support">Support</a></div><div class="pf-l-flex__item"><a target="_blank" href="//www.redhat.com/en/about/privacy-policy">Privacy</a></div><div class="pf-l-flex__item"><a target="_blank" href="//cloud.redhat.com/legal ">Terms and Conditions</a></div><div class="pf-l-flex__item pf-m-align-right"><div class="powered-by-3scale last"><span>Version 2.x - </span><a class="link--subtle" href="http://www.3scale.net" target="_blank">Powered by <span class="logo-3scale logo-3scale--svg logo-3scale--powered">3scale</span></a></div></div></div></footer></div></div><ul class="pf-c-alert-group pf-m-toast"></ul><div id="cboxOverlay" style="display: none;"></div><div id="colorbox" class="" role="dialog" tabindex="-1" style="display: none;"><div id="cboxWrapper"><div><div id="cboxTopLeft" style="float: left;"></div><div id="cboxTopCenter" style="float: left;"></div><div id="cboxTopRight" style="float: left;"></div></div><div style="clear: left;"><div id="cboxMiddleLeft" style="float: left;"></div><div id="cboxContent" style="float: left;"><div id="cboxTitle" style="float: left;"></div><div id="cboxCurrent" style="float: left;"></div><button type="button" id="cboxPrevious"></button><button type="button" id="cboxNext"></button><button type="button" id="cboxSlideshow"></button><div id="cboxLoadingOverlay" style="float: left;"></div><div id="cboxLoadingGraphic" style="float: left;"></div></div><div id="cboxMiddleRight" style="float: left;"></div></div><div style="clear: left;"><div id="cboxBottomLeft" style="float: left;"></div><div id="cboxBottomCenter" style="float: left;"></div><div id="cboxBottomRight" style="float: left;"></div></div></div><div style="position: absolute; width: 9999px; visibility: hidden; display: none; max-width: none;"></div></div><iframe id="intercom-frame" style="position: absolute !important; opacity: 0 !important; width: 1px !important; height: 1px !important; top: 0 !important; left: 0 !important; border: none !important; display: block !important; z-index: -1 !important; pointer-events: none;" aria-hidden="true" tabindex="-1" title="Intercom"></iframe><div class="intercom-lightweight-app"><style id="intercom-lightweight-app-style" type="text/css">
+  @keyframes intercom-lightweight-app-launcher {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes intercom-lightweight-app-gradient {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes intercom-lightweight-app-messenger {
+    0% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .intercom-lightweight-app {
+    position: fixed;
+    z-index: 2147483001;
+    width: 0;
+    height: 0;
+    font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  }
+
+  .intercom-lightweight-app-gradient {
+    position: fixed;
+    z-index: 2147483002;
+    width: 500px;
+    height: 500px;
+    bottom: 0;
+    right: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse at bottom right,
+      rgba(29, 39, 54, 0.16) 0%,
+      rgba(29, 39, 54, 0) 72%);
+    animation: intercom-lightweight-app-gradient 200ms ease-out;
+  }
+
+  .intercom-lightweight-app-launcher {
+    position: fixed;
+    z-index: 2147483003;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none;
+    bottom: 20px;
+    right: 20px;
+    max-width: 48px;
+    width: 48px;
+    max-height: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f16000;
+    cursor: pointer;
+    box-shadow: 0 1px 6px 0 rgba(0, 0, 0, 0.06), 0 2px 32px 0 rgba(0, 0, 0, 0.16);
+    transition: transform 167ms cubic-bezier(0.33, 0.00, 0.00, 1.00);
+    box-sizing: content-box;
+  }
+
+
+  .intercom-lightweight-app-launcher:hover {
+    transition: transform 250ms cubic-bezier(0.33, 0.00, 0.00, 1.00);
+    transform: scale(1.1)
+  }
+
+  .intercom-lightweight-app-launcher:active {
+    transform: scale(0.85);
+    transition: transform 134ms cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+
+  .intercom-lightweight-app-launcher:focus {
+    outline: none;
+
+    
+  }
+
+  .intercom-lightweight-app-launcher-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 48px;
+    height: 48px;
+    transition: transform 100ms linear, opacity 80ms linear;
+  }
+
+  .intercom-lightweight-app-launcher-icon-open {
+    
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      
+  }
+
+  .intercom-lightweight-app-launcher-icon-open svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .intercom-lightweight-app-launcher-icon-open svg path {
+    fill: rgb(255, 255, 255);
+  }
+
+  .intercom-lightweight-app-launcher-icon-self-serve {
+    
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      
+  }
+
+  .intercom-lightweight-app-launcher-icon-self-serve svg {
+    height: 44px;
+  }
+
+  .intercom-lightweight-app-launcher-icon-self-serve svg path {
+    fill: rgb(255, 255, 255);
+  }
+
+  .intercom-lightweight-app-launcher-custom-icon-open {
+    max-height: 24px;
+    max-width: 24px;
+
+    
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+      
+  }
+
+  .intercom-lightweight-app-launcher-icon-minimize {
+    
+        opacity: 0;
+        transform: rotate(-60deg) scale(0);
+      
+  }
+
+  .intercom-lightweight-app-launcher-icon-minimize svg path {
+    fill: rgb(255, 255, 255);
+  }
+
+  /* Extended launcher styles */
+  .intercom-lightweight-app-launcher.intercom-launcher-extended {
+    width: calc(180px - 30px);
+    max-width: calc(180px - 30px);
+    height: calc(45px - 26px);
+    max-height: calc(45px - 26px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 16px 12px 12px !important;
+    gap: 6px;
+    /* Use theme background instead of hardcoded gradient */
+    background: #f16000;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0px -2px 50px rgba(0, 0, 0, 0.1);
+    
+  }
+
+  .intercom-lightweight-app-launcher.intercom-launcher-extended .intercom-lightweight-app-launcher-icon {
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+
+  .intercom-lightweight-app-launcher-text {
+    /* Match text color with launcher icon */
+    color: rgb(255, 255, 255);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 140px;
+    opacity: 1;
+    transition: opacity 80ms linear;
+  }
+
+  .intercom-lightweight-app-messenger {
+    position: fixed;
+    z-index: 2147483003;
+    overflow: hidden;
+    background-color: #ffffff;
+    animation: intercom-lightweight-app-messenger 250ms cubic-bezier(0, 1, 1, 1);
+    transform-origin: bottom right;
+
+    
+        width: 400px;
+        height: calc(100% - 40px);
+        max-height: 704px;
+        min-height: 250px;
+        right: 20px;
+        bottom: 20px;
+        box-shadow: 0 5px 40px rgba(0,0,0,0.16);
+      
+
+    border-radius: 24px;
+  }
+
+  .intercom-lightweight-app-messenger-header {
+    height: 64px;
+    border-bottom: none;
+    background: #ffffff;
+  }
+
+  .intercom-lightweight-app-messenger-footer{
+    position:absolute;
+    bottom:0;
+    width: 100%;
+    height: 80px;
+    background: #ffffff;
+    font-size: 14px;
+    line-height: 21px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.05);
+  }
+
+  @media print {
+    .intercom-lightweight-app {
+      display: none;
+    }
+  }
+</style></div></body></html>

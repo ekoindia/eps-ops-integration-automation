@@ -1,0 +1,31 @@
+<!-- Trimmed from the live application page, 2026-10-14 (CSP 57890001, ids replaced).
+     3scale moved Accept from <input name="commit"> to <button name="button">, and the
+     hidden Reject form now carries a <button type="submit"> of its own. -->
+<dl class="pf-c-description-list"><div class="pf-c-description-list__group" id="cinstance_state"><dt class="pf-c-description-list__term"><span class="pf-c-description-list__text">State</span></dt><dd class="pf-c-description-list__description"><div class="pf-c-description-list__text">Pending<span class="pf-u-float-right"><script>
+//<![CDATA[
+
+  // TODO: non-intrusive Javascript
+  function toggle_accept_reject() {
+    $('#rejectBox').toggle(); $('#acceptBox').toggle();
+  }
+
+//]]>
+</script>
+<span id="acceptBox">
+  <form class="action" id="edit_cinstance_1000000000001" action="/p/admin/applications/1000000000001/accept" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="put" autocomplete="off"><input type="hidden" name="authenticity_token" value="***REDACTED***" autocomplete="off">
+    <button name="button" type="submit" class="pf-c-button pf-m-primary pf-m-small">Accept</button>
+    or
+    <a onclick="toggle_accept_reject()" class="pf-c-button pf-m-danger pf-m-small" href="#rejectBox">Reject</a>
+</form></span>
+
+<div id="rejectBox" style="display: none;">
+  <hr>
+  <form class="edit_cinstance" id="edit_cinstance_1000000000001" action="/p/admin/applications/1000000000001/reject" accept-charset="UTF-8" method="post"><input type="hidden" name="_method" value="delete" autocomplete="off"><input type="hidden" name="authenticity_token" value="***REDACTED***" autocomplete="off">
+    <label>Reason for rejection? (to be appended to message dispatched to user)</label>
+    <textarea name="reason" id="reason" class="short" cols="30" rows="5"></textarea>
+
+      <a onclick="toggle_accept_reject()" class="pf-c-button pf-m-secondary pf-m-small" href="#">Accept</a>
+      or
+      <button name="button" type="submit" class="pf-c-button pf-m-danger pf-m-small">Reject</button>
+</form></div>
+</span></div></dd></div></dl>

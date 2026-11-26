@@ -1,0 +1,10 @@
+{#
+  No blank line between the greeting and the sentence -- that matches the sent mail. An earlier
+  draft separated them, which reads as a different message shape in a threaded client.
+-#}
+Hi Team,
+Credentials have been shared.
+{%- if quoted_body %}
+
+{{ quoted_body }}
+{%- endif %}

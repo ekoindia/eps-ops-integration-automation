@@ -1,0 +1,75 @@
+# ---- secrets: never commit ----------------------------------------------
+# Broad on purpose: .env.bak.<ts>, .env.old, .env.prod must never be committable.
+# .env.example is the one deliberate exception -- it holds no values.
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*_rsa
+*_ed25519
+credentials.json
+gmail_token.json
+token.json
+*.key
+*.ppk
+id_rsa*
+id_ecdsa*
+
+# ---- rack deployment ------------------------------------------------------
+# scripts/rack_connect.py writes and removes this to test writability; a killed
+# run can leave one behind, and it must never look like a source file.
+.rack_connect_probe
+known_hosts
+.cron.lock
+*.lock
+
+# ---- runtime state & artifacts -------------------------------------------
+state/
+# The Phase 2 support corpus and the partner reference guides both left with the other repo at
+# the 2026-08-17 split, and their rules went with them. What must not leave with them is the
+# reason those rules were written the way they were:
+#
+# AN ANCHORED PATH IS LOAD-BEARING, AND SO IS KEEPING IT IN SYNC WITH THE TREE. A gitignore
+# pattern without a leading slash matches at ANY depth, so a bare `corpus/` also ignored
+# `src/eko_provision/corpus/` -- the source package. 1,348 lines of source went invisible to git
+# while their tests stayed untracked-but-visible, so a commit would have landed test modules with
+# nothing to import. Then the anchor cut the other way: when the backend moved under `server/`,
+# the rule still read `/corpus/`, silently stopped matching, and left 10,783 files of real partner
+# correspondence committable. Anchor every new data-directory rule at the root, and re-point it
+# the moment the directory moves.
+#
+# `tests/unit/test_deploy_rack.py::test_no_source_file_is_hidden_from_git` pins the source half.
+# Confidential PDFs delivered to `/docs/` are still not ours to publish:
+/docs/*.pdf
+
+logs/
+artifacts/
+screenshots/
+traces/
+*.zip
+
+# ---- python ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---- playwright -----------------------------------------------------------
+playwright-report/
+test-results/
+.auth/
+
+# ---- os / editor ----------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
