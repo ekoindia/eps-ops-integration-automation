@@ -60,6 +60,12 @@ class Trigger(StrEnum):
     #: went to. Decided by the orchestrator through
     #: `our_end.unconfirmed_partner_claim`, never by a send-gate decision.
     UNCONFIRMED_SERVER_FAULT = "unconfirmed_server_fault"
+    #: The partner reports a PAN verification failure while onboarding
+    #: retailers and the thread carries no request or response (owner,
+    #: 2026-12-07; Nexone `1a245b7b6970e053`). Decided by the orchestrator
+    #: through `app.pipeline.pan_verification.reported`, never by a send-gate
+    #: decision, and armed by its own switch.
+    PAN_VERIFICATION_FAILED = "pan_verification_failed"
 
 
 #: Send-gate decisions that mean "we could not establish enough", and so
@@ -165,11 +171,30 @@ _CATALOGUE: dict[str, str] = {
         "and the exact response you get back for that same call. A fresh "
         "mail carrying just that one call is ideal."
     ),
+    # The three below are asked only by `Trigger.PAN_VERIFICATION_FAILED` and
+    # are deliberately **not** in `ASK_KEYS`, so the composer's menu is
+    # unchanged. Each asks for a value as printed and as sent, side by side,
+    # and says nothing about which one is right.
+    "pan_holder_name": (
+        "For each affected retailer: the full name exactly as printed on the "
+        "PAN card, including every initial and the surname, and the name "
+        "exactly as your system sent it."
+    ),
+    "pan_dob": (
+        "The date of birth as printed on the PAN card, and the date of birth "
+        "your system sent."
+    ),
+    "retailer_user_code": (
+        "The retailer's Eko user code and registered mobile number."
+    ),
 }
 
 #: Rendering order, fixed so two runs over the same thread produce the same
 #: mail. Dict order would do it too; naming it says it is load-bearing.
 _ORDER = (
+    "pan_holder_name",
+    "pan_dob",
+    "retailer_user_code",
     "environment",
     "csp_code",
     "initiator_id",
@@ -184,7 +209,10 @@ _ORDER = (
 
 #: The ask menu the composer may choose from (2026-10-11): keys only, so a
 #: composed ask never carries words of the model's own. Public on purpose.
-ASK_KEYS: tuple[str, ...] = _ORDER
+#: The PAN-verification keys are excluded on purpose: adding them changed no
+#: composer behaviour, and widening the model's menu is not part of that fix.
+_TRIGGER_ONLY_KEYS = frozenset({"pan_holder_name", "pan_dob", "retailer_user_code"})
+ASK_KEYS: tuple[str, ...] = tuple(key for key in _ORDER if key not in _TRIGGER_ONLY_KEYS)
 
 
 def ask_text(key: str) -> str:
@@ -244,6 +272,18 @@ _WANTED: dict[Trigger, tuple[str, ...]] = {
         "url",
         "occurred_at",
     ),
+    # What lets a person settle a PAN verification failure: the name and date
+    # of birth as printed beside what was sent, whose account it is, and the
+    # call itself. The trigger is only taken on a thread with no request or
+    # response, so none of these is ever subtracted.
+    Trigger.PAN_VERIFICATION_FAILED: (
+        "pan_holder_name",
+        "pan_dob",
+        "retailer_user_code",
+        "csp_code",
+        "url",
+        "response",
+    ),
 }
 
 #: Why we are writing, in the partner's words. No finding, no value, no
@@ -286,6 +326,14 @@ _REASON: dict[Trigger, str] = {
         "whether the call was made to production or to UAT "
         "(staging), or which address it was sent to. Our environments are "
         "served separately, so we need these details to check the right one."
+    ),
+    # Repeats the partner's own report. The second sentence is how the check
+    # works, not a verdict on their data: it does not say anything they sent
+    # is wrong.
+    Trigger.PAN_VERIFICATION_FAILED: (
+        "You have reported that PAN verification fails during retailer "
+        "onboarding. The bank matches the retailer's details against the PAN "
+        "record, so we need the details exactly as they were sent."
     ),
 }
 

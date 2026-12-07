@@ -487,6 +487,14 @@ class Settings:
     #: told "soon" weeks late.
     holding_after_hours: int = 24
     holding_max_age_hours: int = 72
+    #: Whether a partner reporting a PAN verification failure during onboarding,
+    #: with no API request or response in the thread, gets the fixed
+    #: `Trigger.PAN_VERIFICATION_FAILED` ask (owner, 2026-12-07; Nexone,
+    #: thread `1a245b7b6970e053`). Read together with `send_replies`, never
+    #: instead of it, and **independent of `send_information_requests`** so
+    #: arming it changes no other ask. **False by default**, and off means the
+    #: path is not taken at all.
+    send_pan_verification_asks: bool = False
     #: The production-401 Developer Key sync (owner, 2026-10-07). ``off`` calls
     #: nothing; ``check`` runs the tool as a dry run and records what it would
     #: do; ``write`` lets it save or replace the key in ekodb -- and only on a
@@ -650,6 +658,7 @@ class Settings:
             holding_max_age_hours=_int(
                 env.get("HOLDING_REPLY_MAX_AGE_HOURS"), 72, "HOLDING_REPLY_MAX_AGE_HOURS"
             ),
+            send_pan_verification_asks=_bool(env.get("SEND_PAN_VERIFICATION_ASKS"), False),
             developer_key_sync=_sync_mode(env.get("DEVELOPER_KEY_SYNC")),
             developer_key_sync_tool=(
                 Path(env["DEVELOPER_KEY_SYNC_TOOL"])
