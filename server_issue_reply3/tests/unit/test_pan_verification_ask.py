@@ -134,24 +134,33 @@ def test_our_own_messages_do_not_count():
 # -- 2. the message ----------------------------------------------------------
 
 
-def test_the_ask_carries_the_three_new_questions_and_the_standard_ones():
+def test_the_ask_requests_the_call_the_response_and_the_account():
+    """What the rule engine needs to diagnose the follow-up, and nothing else.
+
+    The request with its headers, because `sendgate` treats a body shown alone
+    as an excerpt; the response, because Onboard User documents no error
+    codes; the CSP code, to identify the partner on production.
+    """
     request = build_information_request(
         trigger=Trigger.PAN_VERIFICATION_FAILED, subject="AEPS Onboarding"
     )
     assert request.applies
-    assert request.ask_keys == (
-        "pan_holder_name",
-        "pan_dob",
-        "retailer_user_code",
-        "csp_code",
-        "url",
-        "response",
-    )
+    assert request.ask_keys == ("pan_failing_request", "csp_code", "response")
     body = request.body
-    assert "exactly as printed on the PAN card, including every initial" in body
-    assert "date of birth as printed on the PAN card" in body
-    assert "Eko user code and registered mobile number" in body
+    assert "the full URL (including the host and the port), the headers" in body
+    assert "A cURL command or a copy from your server logs is fine." in body
+    assert "Please mask the values of developer_key and secret-key." in body
+    assert "first name, last name and date of birth" in body
     assert request.subject == "Re: AEPS Onboarding"
+
+
+def test_the_ask_requests_no_customer_personal_data():
+    """No date of birth, mobile number or user code is asked to be emailed."""
+    body = build_information_request(
+        trigger=Trigger.PAN_VERIFICATION_FAILED, subject="AEPS Onboarding"
+    ).body.lower()
+    for asked in ("date of birth as printed", "mobile number", "user code"):
+        assert asked not in body
 
 
 def test_the_composer_menu_is_unchanged():
@@ -216,7 +225,7 @@ def test_armed_the_partner_is_asked_once(pan_inbox, tmp_path, profile, registry)
         encoding="utf-8"
     )
     assert "PAN verification fails during retailer onboarding" in body
-    assert "including every initial and the surname" in body
+    assert "The complete request your system sends for one failing retailer" in body
 
 
 def test_independent_of_the_other_asks_switch(pan_inbox, tmp_path, profile, registry):

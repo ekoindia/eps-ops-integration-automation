@@ -171,30 +171,25 @@ _CATALOGUE: dict[str, str] = {
         "and the exact response you get back for that same call. A fresh "
         "mail carrying just that one call is ideal."
     ),
-    # The three below are asked only by `Trigger.PAN_VERIFICATION_FAILED` and
-    # are deliberately **not** in `ASK_KEYS`, so the composer's menu is
-    # unchanged. Each asks for a value as printed and as sent, side by side,
-    # and says nothing about which one is right.
-    "pan_holder_name": (
-        "For each affected retailer: the full name exactly as printed on the "
-        "PAN card, including every initial and the surname, and the name "
-        "exactly as your system sent it."
-    ),
-    "pan_dob": (
-        "The date of birth as printed on the PAN card, and the date of birth "
-        "your system sent."
-    ),
-    "retailer_user_code": (
-        "The retailer's Eko user code and registered mobile number."
+    #: Asked only by `Trigger.PAN_VERIFICATION_FAILED`, and deliberately **not**
+    #: in `ASK_KEYS`, so the composer's menu is unchanged. One artefact, in
+    #: whatever form the partner has it: the extractor reads a cURL, a Postman
+    #: transcription, a logged request envelope or header map, and a console
+    #: dump. Headers are asked for because `sendgate` treats a body shown
+    #: without them as an excerpt and will not send a correction about it; the
+    #: key values may be masked, and a masked key is judged on what is visible.
+    "pan_failing_request": (
+        "The complete request your system sends for one failing retailer: the "
+        "full URL (including the host and the port), the headers, and the full "
+        "request body. A cURL command or a copy from your server logs is fine. "
+        "Please mask the values of developer_key and secret-key."
     ),
 }
 
 #: Rendering order, fixed so two runs over the same thread produce the same
 #: mail. Dict order would do it too; naming it says it is load-bearing.
 _ORDER = (
-    "pan_holder_name",
-    "pan_dob",
-    "retailer_user_code",
+    "pan_failing_request",
     "environment",
     "csp_code",
     "initiator_id",
@@ -209,9 +204,9 @@ _ORDER = (
 
 #: The ask menu the composer may choose from (2026-10-11): keys only, so a
 #: composed ask never carries words of the model's own. Public on purpose.
-#: The PAN-verification keys are excluded on purpose: adding them changed no
-#: composer behaviour, and widening the model's menu is not part of that fix.
-_TRIGGER_ONLY_KEYS = frozenset({"pan_holder_name", "pan_dob", "retailer_user_code"})
+#: The PAN-verification key is excluded on purpose: widening the model's menu
+#: is not part of that fix.
+_TRIGGER_ONLY_KEYS = frozenset({"pan_failing_request"})
 ASK_KEYS: tuple[str, ...] = tuple(key for key in _ORDER if key not in _TRIGGER_ONLY_KEYS)
 
 
@@ -272,16 +267,14 @@ _WANTED: dict[Trigger, tuple[str, ...]] = {
         "url",
         "occurred_at",
     ),
-    # What lets a person settle a PAN verification failure: the name and date
-    # of birth as printed beside what was sent, whose account it is, and the
-    # call itself. The trigger is only taken on a thread with no request or
-    # response, so none of these is ever subtracted.
+    # What lets the rule engine diagnose the partner's follow-up: the call as
+    # sent (Onboard User's body carries the first_name, last_name and dob the
+    # bank checks), what came back, and whose account it is. The trigger is
+    # only taken on a thread with no request or response, so none of these is
+    # ever subtracted.
     Trigger.PAN_VERIFICATION_FAILED: (
-        "pan_holder_name",
-        "pan_dob",
-        "retailer_user_code",
+        "pan_failing_request",
         "csp_code",
-        "url",
         "response",
     ),
 }
@@ -327,13 +320,15 @@ _REASON: dict[Trigger, str] = {
         "(staging), or which address it was sent to. Our environments are "
         "served separately, so we need these details to check the right one."
     ),
-    # Repeats the partner's own report. The second sentence is how the check
-    # works, not a verdict on their data: it does not say anything they sent
-    # is wrong.
+    # Repeats the partner's own report, then asks them to check something.
+    # Neither sentence is a verdict on their data: it does not say anything
+    # they sent is wrong, only what the bank compares.
     Trigger.PAN_VERIFICATION_FAILED: (
         "You have reported that PAN verification fails during retailer "
-        "onboarding. The bank matches the retailer's details against the PAN "
-        "record, so we need the details exactly as they were sent."
+        "onboarding. The bank matches the retailer's name and date of birth "
+        "against the PAN record, so please also check that the first name, "
+        "last name and date of birth your system sends are exactly as printed "
+        "on the PAN card, including every initial."
     ),
 }
 
