@@ -134,18 +134,18 @@ def test_our_own_messages_do_not_count():
 # -- 2. the message ----------------------------------------------------------
 
 
-def test_the_ask_requests_the_call_the_response_and_the_account():
+def test_the_ask_requests_the_call_and_the_response():
     """What the rule engine needs to diagnose the follow-up, and nothing else.
 
     The request with its headers, because `sendgate` treats a body shown alone
     as an excerpt; the response, because Onboard User documents no error
-    codes; the CSP code, to identify the partner on production.
+    codes. No CSP code: the request's initiator_id identifies the partner.
     """
     request = build_information_request(
         trigger=Trigger.PAN_VERIFICATION_FAILED, subject="AEPS Onboarding"
     )
     assert request.applies
-    assert request.ask_keys == ("pan_failing_request", "csp_code", "response")
+    assert request.ask_keys == ("pan_failing_request", "response")
     body = request.body
     assert "the full URL (including the host and the port), the headers" in body
     assert "A cURL command or a copy from your server logs is fine." in body

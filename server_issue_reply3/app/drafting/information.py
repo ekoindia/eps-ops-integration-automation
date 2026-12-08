@@ -269,12 +269,11 @@ _WANTED: dict[Trigger, tuple[str, ...]] = {
     ),
     # What lets the rule engine diagnose the partner's follow-up: the call as
     # sent (Onboard User's body carries the first_name, last_name and dob the
-    # bank checks), what came back, and whose account it is. The trigger is
-    # only taken on a thread with no request or response, so none of these is
-    # ever subtracted.
+    # bank checks) and what came back. No CSP code: the initiator_id in the
+    # request identifies the partner. The trigger is only taken on a thread with
+    # no request or response, so neither is ever subtracted.
     Trigger.PAN_VERIFICATION_FAILED: (
         "pan_failing_request",
-        "csp_code",
         "response",
     ),
 }
