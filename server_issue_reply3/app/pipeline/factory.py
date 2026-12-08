@@ -214,6 +214,7 @@ def build(
         send_holding_replies=settings.send_holding_replies,
         holding_after_hours=settings.holding_after_hours,
         holding_max_age_hours=settings.holding_max_age_hours,
+        send_pan_verification_asks=settings.send_pan_verification_asks,
         registry=registry,
         advisories=AdvisoryRegistry.load(),
         allow_our_end_replies=allow_our_end_replies,

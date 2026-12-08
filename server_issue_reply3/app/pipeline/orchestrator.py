@@ -92,7 +92,15 @@ from app.partners.developer_keys import ThreescaleEdges
 from app.partners.models import ResolutionOutcome
 from app.partners.provisioning_store import ProvisioningStore
 from app.partners.repository import NullPartnerRepository, PartnerCredentialRepository
-from app.pipeline import ask_relevance, escalation, issue_category, ops_topic, our_end, question
+from app.pipeline import (
+    ask_relevance,
+    escalation,
+    issue_category,
+    ops_topic,
+    our_end,
+    pan_verification,
+    question,
+)
 from app.pipeline.answered import check as answered_check
 from app.pipeline.contact import contact_of
 from app.pipeline.environment import context_for
@@ -241,6 +249,10 @@ class Orchestrator:
     send_holding_replies: bool = False
     holding_after_hours: int = 24
     holding_max_age_hours: int = 72
+    #: The PAN-verification ask (2026-12-07). See `_ask_about_pan_verification`.
+    #: Read together with `send_replies`; independent of
+    #: `send_information_requests`. **False by default.**
+    send_pan_verification_asks: bool = False
     #: Every thread this run read, enriched, by id -- so `escalate` can word a
     #: notice from the thread that was decided without reading Gmail again.
     #: Mutable state on a frozen dataclass, the way `ocr_budget` is: the
@@ -888,6 +900,15 @@ class Orchestrator:
         # in scope now too, so relevance -- not the unread flag -- is the only
         # thing keeping a marketing mail out of the drafting stage.
         relevance = assess(thread, request, response)
+        if not relevance.actionable:
+            # Only threads the keyword gate turns away today, so nothing the
+            # pipeline already handles is touched. `None` falls through to
+            # exactly the path below.
+            pan_ask = self._ask_about_pan_verification(
+                thread_id, thread, request, response, degradations
+            )
+            if pan_ask is not None:
+                return pan_ask
         if not relevance.actionable and self._worth_composing(thread, request):
             # The keyword gate turned away real questions that name an API in
             # plain words ("PAN Advanced says pan_missing", "no mobile plans
@@ -1757,6 +1778,57 @@ class Orchestrator:
             return True
         return ops_topic.mentions_eko(thread)
 
+    def _ask_about_pan_verification(
+        self,
+        thread_id: str,
+        thread: Thread,
+        request: NormalizedRequest,
+        response: NormalizedResponse | None,
+        degradations: list[str],
+    ) -> ThreadOutcome | None:
+        """The fixed ask for a PAN verification failure during onboarding.
+
+        Owner, 2026-12-07 (Nexone, `1a245b7b6970e053`): a partner wrote that
+        retailer onboarding fails with "The bank could not verify this PAN",
+        with prose and a portal screenshot only. The keyword gate found no API
+        vocabulary and the ask was declined as "names no API call", so the
+        partner heard nothing but the holding reply a day later.
+
+        ``None`` -- and so exactly the old path -- unless **all** of: armed
+        (`send_replies` and `send_pan_verification_asks`), a store to claim
+        in, no request or response in the thread, the partner's own words
+        report the failure in an onboarding context, and the thread has never
+        been asked before. The last keeps the partner's follow-up on the
+        normal path, where a pasted response can be diagnosed.
+
+        No new send site: it is `_ask_for_information`, whose body states no
+        finding, with its one-per-thread claim.
+        """
+        if not (self.send_replies and self.send_pan_verification_asks):
+            return None
+        if self.state is None:
+            return None
+        if diagnosable_evidence(request, response) is not None:
+            return None
+        if not pan_verification.reported(thread):
+            return None
+        if self.state.information_request(thread_id) is not None:
+            return None
+        event(logger, "thread.pan_verification_reported", thread_id=thread_id)
+        asked = self._ask_for_information(
+            thread_id, thread, Trigger.PAN_VERIFICATION_FAILED
+        )
+        if asked is None:
+            return None
+        name, detail = asked
+        return ThreadOutcome(
+            thread_id,
+            name,
+            detail=detail,
+            subject=thread.subject,
+            degradations=tuple(degradations),
+        )
+
     def _no_request_fallback(
         self,
         thread_id: str,
@@ -2013,9 +2085,16 @@ class Orchestrator:
         #
         # Checked here rather than in `app/drafting/information.py`, which is a
         # leaf and may not import the pipeline.
-        relevance = ask_relevance.assess(
-            thread.inbound_text(),
-            endpoint_resolved=context is not None and context.endpoint is not None,
+        # Skipped for the PAN-verification ask only: `pan_verification.reported`
+        # has already established relevance, and this check is what declined
+        # that mail ("names no API call").
+        relevance = (
+            ask_relevance.AskRelevance(True)
+            if trigger is Trigger.PAN_VERIFICATION_FAILED
+            else ask_relevance.assess(
+                thread.inbound_text(),
+                endpoint_resolved=context is not None and context.endpoint is not None,
+            )
         )
         if not relevance.worth_asking:
             event(
@@ -2059,11 +2138,26 @@ class Orchestrator:
             thread_id=thread_id,
             trigger=str(trigger),
             asks=list(request.ask_keys),
-            armed=self.send_replies and self.send_information_requests,
+            armed=self.send_replies
+            and (
+                self.send_pan_verification_asks
+                if trigger is Trigger.PAN_VERIFICATION_FAILED
+                else self.send_information_requests
+            ),
             recipient_outcome=str(recipient.outcome),
         )
 
-        if not (self.send_replies and self.send_information_requests):
+        # The PAN-verification ask has its own switch, so arming it arms no
+        # other ask and arming the others does not arm it. Inline, not a
+        # helper: `test_doc_answer_arming` reads this `if` off the AST.
+        if not (
+            self.send_replies
+            and (
+                self.send_pan_verification_asks
+                if trigger is Trigger.PAN_VERIFICATION_FAILED
+                else self.send_information_requests
+            )
+        ):
             # Composed, checked, and deliberately not delivered -- the dry-run
             # shape `withheld_not_armed` already has. Deliberately **not**
             # claimed: a claim here would consume the one ask this thread gets
